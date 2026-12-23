@@ -1,0 +1,34 @@
+# Shows clips can come from:  Folder on the server | Categories | F family, A grown-ups | Series | Title to show, if different
+Aladdin|Cartoons on TV,TV Shows|F||
+Buzz Lightyear of Star Command|Cartoons on TV|F||
+DuckTales|Cartoons on TV,TV Shows|F|duck|
+Jackie Chan Adventures|Cartoons on TV|F||
+Spider-Man - The Animated Series|Cartoons on TV|F||Spider-Man
+X-Men - The Animated Series|Cartoons on TV|F|xmen|X-Men
+Men In Black - The Series|Cartoons on TV|F||Men in Black
+Back to the Future|Cartoons on TV|F||
+Fantastic Four|Cartoons on TV|F||
+Futurama|Cartoons on TV,TV Shows|F||
+Family Guy|Cartoons on TV,TV Shows|A||
+American Dad!|Cartoons on TV,TV Shows|A||
+Rick and Morty|Cartoons on TV,TV Shows|A||
+My Adventures with Superman|Cartoons on TV|F||
+Star Trek - The Next Generation|TV Shows,Space and Sci-Fi|F|trek|Star Trek: The Next Generation
+Star Trek - Strange New Worlds|TV Shows,Space and Sci-Fi|F|trek|Star Trek: Strange New Worlds
+Star Trek - Enterprise|TV Shows,Space and Sci-Fi|F|trek|Star Trek: Enterprise
+Doctor Who (2023)|TV Shows,Space and Sci-Fi|F||Doctor Who
+Quantum Leap|TV Shows,Space and Sci-Fi|F||
+Quincy, M.E|TV Shows|F||Quincy
+The Mandalorian|TV Shows,Space and Sci-Fi|F||
+The Orville|TV Shows,Space and Sci-Fi|F||
+The Lord of the Rings - The Rings of Power|TV Shows,Wizards and Quests|F||The Rings of Power
+Avatar - The Last Airbender (2024)|TV Shows|F||Avatar: The Last Airbender
+Honey, I Shrunk the Kids - The TV Show|TV Shows|F||Honey, I Shrunk the Kids
+The Traitors|TV Shows|F|traitors|
+The Rookie|TV Shows|F||
+9-1-1|TV Shows|F||
+Grey's Anatomy|TV Shows|A||
+Reacher|TV Shows|A||
+The Last of Us|TV Shows|A||
+Fallout|TV Shows,Space and Sci-Fi|A||
+Only Murders in the Building|TV Shows|A||

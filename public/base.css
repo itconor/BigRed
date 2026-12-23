@@ -1,0 +1,15 @@
+@font-face{font-family:Display;src:url(/font/display.woff2) format('woff2');font-display:block}
+@font-face{font-family:Text;font-weight:600;src:url(/font/text-600.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Text;font-weight:800;src:url(/font/text-800.woff2) format('woff2');font-display:swap}
+:root{--ink:#1a0b33;--stage:#33115e;--stage-2:#4d1a86;--cream:#fff6e6;--red:#f2263a;--red-deep:#a90f22;
+--blue:#2b78ff;--orange:#ff8213;--green:#17b862;--yellow:#ffcf1a;--muted:#c9b3e8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--stage);color:var(--cream);font:600 16px/1.4 Text,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:Display,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.face{display:block;width:100%;height:auto;overflow:visible}
+.c-blue{--c:var(--blue);--on:#fff}.c-orange{--c:var(--orange);--on:var(--ink)}.c-green{--c:var(--green);--on:var(--ink)}.c-yellow{--c:var(--yellow);--on:var(--ink)}
+[hidden]{display:none!important}

@@ -1,0 +1,7 @@
+node_modules
+minipc
+data
+test
+.git
+.env
+.DS_Store

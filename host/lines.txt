@@ -1,0 +1,114 @@
+# What the host says:  event | line
+# {name} lines are made for each player. Everything else is generated once and reused.
+# Change or add lines freely, then make the missing ones from the Setup page.
+start | Good evening, and welcome to Big Red! The quiz where knowing things finally pays off.
+start | Phones ready, buzzers ready, snacks ready? Then let's play Big Red!
+start | It's Big Red! Four rounds, one winner, and at least one family argument.
+start | Welcome to Big Red! Please keep your arms, legs and excuses inside the sofa at all times.
+round:everyone | It's Everyone In. You all answer, and every right answer is worth two hundred and fifty. No rush. Well, a bit of a rush.
+round:quick | This is Quick Draw. Everybody answers, but the fastest right answers score the most. Dither at your peril.
+round:robbery | Time for Daylight Robbery. Hit the red button first, get it right, and you can steal from anyone you like. Get it wrong, and it'll cost you.
+round:potato | And now, Hot Potato! Answer right to pass the bomb along. Whoever's holding it when it goes off is going to regret it.
+round:pies | It's Pie in the Face! First right answer gets to throw one. Two pies and you're out. Last one clean takes a thousand.
+round:stakes | High Rollers! I'll show you the category, you tell me how clever you think you are. Get it wrong and you'll pay for it.
+round:countdown | This is it. Beat the Clock! Your points are now time, and it's running out. Answer to stop your clock. Last one standing wins Big Red!
+pick:first | You're up first. Pick a category.
+pick:last | You're in last place, so you get to choose.
+pick:last | Bottom of the table! Go on, pick something you're good at.
+pick:last | You need all the help you can get. Choose a category.
+pick:winner | You won the last round, so you choose.
+pick:vote | Everybody vote! What'll it be?
+topic:70s Films | Seventies films it is.
+topic:80s Films | Eighties films! Big hair at the ready.
+topic:90s Films | Nineties films! Be kind, rewind.
+topic:2000s Films | Films from the two thousands.
+topic:2010s Films | Films from the twenty tens.
+topic:2020s Films | New films! Have you been to the pictures lately?
+topic:Superheroes | Superheroes! Capes on.
+topic:Cartoons | Cartoons! The grown-ups are in trouble now.
+topic:Wizards and Quests | Wizards and quests! Wands at the ready.
+topic:Space and Sci-Fi | Space and sci-fi! Engage.
+topic:Action Heroes | Action heroes! Mind the explosions.
+topic:Christmas Films | Christmas films! Somebody pass the chocolates.
+topic:Musicals | Musicals! No singing along. I mean it.
+topic:Scary Films | Scary films! You can hold someone's hand.
+topic:TV Shows | TV shows! All that sitting about pays off.
+topic:Cartoons on TV | Telly cartoons! Saturday mornings are back.
+topic:Telly | Telly! Your specialist subject.
+topic:Films | Films! Grab the popcorn.
+topic:Music | Music! Let's see who's been listening.
+topic:Name That Tune | Name That Tune! Ears open.
+topic:Chart Hits | Chart hits! Pop pickers, this is for you.
+topic:Northern Ireland | Northern Ireland! No excuses, now.
+topic:Geography | Geography! Where in the world?
+topic:Food and Drink | Food and drink! Try not to dribble.
+topic:Science | Science! Goggles on.
+topic:Sport | Sport! From the comfort of your sofa.
+topic:Games and Gadgets | Games and gadgets!
+topic:Animals | Animals! Wild choice.
+topic:History | History! Ask your granny.
+topic:Pot Luck | Pot luck! Anything could happen.
+clip:film | Which film is this?
+clip:film | Name the film.
+clip:film | Have a look at this. What's the film?
+clip:tv | Which TV show is this?
+clip:tv | Name the show.
+clip:year | What year did this film come out?
+bet | Place your bets!
+bet | How sure are you? Place your bets.
+toss | You've got a pie! Who's getting it?
+toss | Pie's ready. Pick your victim!
+splat | Splat! Right in the kisser.
+splat | Ooh! That's going to be in your ears for a week.
+splat | Splat! And that was the good cream, too.
+splat:out | Two pies! You're out. Go and get a towel.
+splat:out | Splat! And that's you finished.
+right:all | Everybody got it! That was clearly far too easy.
+right:all | All of you? I'm impressed. Suspicious, but impressed.
+right:all | Full marks all round. Don't get used to it.
+right:some | Some of you knew that. Some of you were brave.
+right:some | Well done if you got it. If not, act natural.
+right:some | A bit of a split in the room there.
+right:some | Points for some, character building for the rest.
+right:some | Nicely done. Mostly.
+right:one | Just the one of you! Look at you, all clever.
+right:one | One person knew that. One!
+right:one | Only one right answer. Somebody's been reading.
+nobody | Nobody? Not a single one of you?
+nobody | Oh dear. I'll pretend I didn't see that.
+nobody | None of you got it. I've seen better guesses from a goldfish.
+nobody | Silence. Beautiful, clueless silence.
+nobody | Well, that went over everyone's head.
+stolen | Ooh, that's daylight robbery!
+stolen | Taken! And not even a thank you.
+stolen | That's going to be awkward at breakfast.
+stolen | Gone! Just like that. No shame whatsoever.
+stolen:none | There was nothing there to steal! That's just sad.
+stolen:none | You've robbed an empty house, there.
+buzzwrong | No! That's not it. Anybody else?
+buzzwrong | Wrong! That'll cost you. Who wants a go?
+buzzwrong | Oh, so confident. So wrong. Next!
+boom | Bang! Well, that was messy.
+boom | And there it goes! Someone get a cloth.
+boom | Kaboom! That's going to need a hoover.
+scores | Let's have a look at the scores.
+scores | Here's how it stands. Try not to gloat.
+scores | Scores on the doors, please!
+final | That's it! It's all over! And tonight's winner is
+final | The buzzers are down, the scores are in, and the winner of Big Red is
+draw | It's a draw! After all that! Nobody wins, so everybody argues.
+tune:artist | Who is this?
+tune:artist | Name the artist.
+tune:artist | Ears open. Who's singing?
+tune:title | What's this song called?
+tune:title | Name that tune!
+tune:year | What year did this one chart?
+chart:number1 | Who was at number one that week?
+chart:highest | Which of these was highest in the chart?
+chart:year | What year were these three all in the top ten?
+chart:who | Who had a hit with this one?
+name:join | Welcome, {name}!
+name:solo | {name}!
+name:steal | {name}, who are you going to rob?
+name:boom | Oh no, {name}!
+name:win | {name}!

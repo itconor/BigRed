@@ -1,0 +1,367 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { WebSocketServer } from 'ws';
+import QRCode from 'qrcode';
+import { Game, CHARACTERS, PICKERS } from './lib/game.js';
+import { Charts } from './lib/charts.js';
+import { Music } from './lib/music.js';
+import { Questions } from './lib/questions.js';
+import { Buzzers } from './lib/buzzers.js';
+import { Voice, LOCAL_VOICES } from './lib/voice.js';
+import { Host } from './lib/host.js';
+import { Films } from './lib/films.js';
+import { cleanName } from './lib/game.js';
+import { readJson, writeJson } from './lib/util.js';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const DATA = process.env.BIGRED_DATA || path.join(ROOT, 'data');
+const PORT = +(process.env.PORT || 8420);
+fs.mkdirSync(DATA, { recursive: true });
+
+const cfgFile = path.join(DATA, 'config.json');
+const cfg = { pin: String(crypto.randomInt(1000, 10000)), url: '', mix: {}, grownUp: false, picker: 'last', ...readJson(cfgFile, {}) };
+cfg.mix = { general: true, charts: true, music: true, films: true, ...cfg.mix };
+cfg.voice = { mode: 'both', localVoice: 'bm_fable', elevenVoice: '', elevenModel: 'eleven_multilingual_v2', names: [], ...cfg.voice };
+const saveCfg = () => writeJson(cfgFile, cfg);
+saveCfg();
+
+const charts = new Charts(path.join(DATA, 'charts.json'));
+const music = new Music(path.join(DATA, 'music.json'), charts);
+const films = new Films(path.join(DATA, 'clips'), path.join(ROOT, 'library'));
+films.grownUp = cfg.grownUp === true;
+const questions = new Questions({ packDir: path.join(ROOT, 'packs'), dataDir: DATA, charts, music, films });
+Object.assign(questions.mix, cfg.mix);
+
+// ---- media: the file is only ever known by a random name, so the address gives nothing away ----
+let clip = null; // {token, file, at}
+let speech = new Map(); // address -> file, for the lines being spoken now
+const voice = new Voice({ dataDir: DATA, cfg: cfg.voice });
+const host = new Host({ file: path.join(ROOT, 'host/lines.txt'), names: path.join(ROOT, 'host/names.txt'), voice, play: (clips) => {
+  const list = clips.map((c) => { const u = `/voice/${crypto.randomBytes(9).toString('base64url')}`; return [u, c.file]; });
+  speech = new Map([...[...speech].slice(-6), ...list]);
+  toTv({ t: 'say', src: list.map(([u]) => u) });
+} });
+const toTv = (m) => { for (const ws of wss.clients) if (ws.role === 'tv' && ws.readyState === 1) ws.send(JSON.stringify(m)); };
+
+// The next question is always picked early, so its speech is ready when it's needed.
+const ahead = new Map();
+const lane = (w) => `${!!w.audio}${!!w.short}${w.topic ?? ''}`;
+function lookAhead(want) {
+  if (ahead.has(lane(want))) return;
+  const q = questions.draw(want);
+  if (q) { ahead.set(lane(want), q); voice.prepare(host.questionText(q), 0); }
+}
+function warmUp() { lookAhead({ audio: true }); lookAhead({ audio: false, short: true }); }
+const game = new Game({
+  draw: (want) => {
+    const k = lane(want), q = ahead.get(k) ?? questions.draw(want);
+    ahead.delete(k); setImmediate(lookAhead, { ...want });
+    clip = q?.audio ? { token: crypto.randomBytes(9).toString('base64url'), ...q.audio } : null;
+    return q;
+  },
+  topics: (want) => { const t = questions.topics(want); for (const topic of t) setImmediate(lookAhead, { audio: true, short: false, topic }); return t; },
+  host: (event, d) => host.say(event, d),
+});
+game.setPicker(cfg.picker);
+
+// ---- USB buzzers ----
+let buzzers = null, usbNote = 'USB support is not installed';
+try {
+  const m = await import('node-hid');
+  buzzers = new Buzzers(m.default ?? m);
+  usbNote = null;
+  buzzers.on('press', (slot, button) => usbPress(slot, button));
+  buzzers.on('problem', (m2) => { usbNote = m2; console.log('USB buzzers:', m2); send(); });
+  buzzers.on('connected', (on) => {
+    usbNote = null;
+    console.log(on ? 'USB buzzers connected' : 'USB buzzers unplugged');
+    usbChanged();
+  });
+} catch (e) { console.log('USB buzzers unavailable:', e.message); }
+
+function usbPress(slot, button) {
+  const id = `usb${slot}`;
+  const p = game.player(id);
+  if (!p?.connected) { if (button === 'red') game.join({ id, kind: 'usb', slot }); return; }
+  game.press(id, button);
+}
+// Buzzers can be here, or on the mini PC by the TV through its little helper (minipc/).
+const usbOn = () => !!buzzers?.connected || [...wss.clients].some((w) => w.role === 'bridge' && w.usb && w.readyState === 1);
+function usbChanged() {
+  const on = usbOn();
+  for (const p of game.players.filter((x) => x.kind === 'usb')) game.setConnected(p.id, on);
+  send();
+}
+function lights() {
+  const want = [0, 1, 2, 3].map((s) => {
+    const p = game.player(`usb${s}`);
+    if (!p || game.paused) return false;
+    switch (game.phase) {
+      case 'lobby': return p.ready;
+      case 'answer': return !p.out && !game.answers.has(p.id);
+      case 'buzz': return !game.tried.has(p.id);
+      case 'pick': return game.chooser ? game.chooser === p.id : !game.answers.has(p.id);
+      case 'bet': return !game.bets.has(p.id);
+      case 'drain': return !p.out && !game.answers.has(p.id);
+      case 'solo': case 'steal': case 'toss': return game.buzzer === p.id;
+      case 'potato': case 'boom': return game.holder === p.id;
+      default: return false;
+    }
+  });
+  buzzers?.setLeds(want);
+  for (const ws of wss.clients) if (ws.role === 'bridge' && ws.readyState === 1) ws.send(JSON.stringify({ t: 'leds', v: want }));
+}
+
+// ---- http ----
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac', '.ogg': 'audio/ogg', '.opus': 'audio/ogg', '.wav': 'audio/wav', '.mp4': 'video/mp4' };
+const font = (pkg, f) => path.join(ROOT, 'node_modules', '@fontsource', pkg, 'files', f);
+const PAGES = {
+  '/': 'play.html', '/tv': 'tv.html', '/setup': 'setup.html',
+  '/shared.js': 'shared.js', '/tv.js': 'tv.js', '/play.js': 'play.js', '/setup.js': 'setup.js', '/sound.js': 'sound.js',
+  '/base.css': 'base.css', '/tv.css': 'tv.css', '/play.css': 'play.css', '/setup.css': 'setup.css',
+};
+const FONTS = {
+  '/font/display.woff2': font('lilita-one', 'lilita-one-latin-400-normal.woff2'),
+  '/font/text-600.woff2': font('figtree', 'figtree-latin-600-normal.woff2'),
+  '/font/text-800.woff2': font('figtree', 'figtree-latin-800-normal.woff2'),
+};
+
+function lanAddress() {
+  const all = Object.values(os.networkInterfaces()).flat().filter((a) => a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.'));
+  const rank = (a) => (a.address.startsWith('192.168.') ? 0 : a.address.startsWith('10.') ? 1 : /^172\.(1[6-9]|2\d|3[01])\./.test(a.address) ? 2 : 3);
+  return all.sort((a, b) => rank(a) - rank(b))[0]?.address ?? 'localhost';
+}
+const playUrl = () => cfg.url || process.env.BIGRED_URL || `http://${lanAddress()}:${PORT}/`;
+
+const local = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
+  && !req.headers['x-forwarded-for'] && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? '');
+let badPins = 0;
+setInterval(() => { badPins = 0; }, 60_000).unref();
+function mayEdit(req) {
+  if (local(req)) return true;
+  if (badPins >= 10) return false;
+  if (req.headers['x-pin'] === cfg.pin) return true;
+  if (req.headers['x-pin']) badPins++;
+  return false;
+}
+const json = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(body)); };
+
+function serveFile(req, res, file, cache = 'no-cache') {
+  let st;
+  try { st = fs.statSync(file); } catch { res.writeHead(404); res.end('Not found'); return; }
+  const head = { 'Content-Type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff' };
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  let start = 0, end = st.size - 1, code = 200;
+  if (m && (m[1] || m[2])) {
+    if (m[1]) { start = +m[1]; if (m[2]) end = Math.min(end, +m[2]); } else start = Math.max(0, st.size - +m[2]);
+    if (start > end) { res.writeHead(416, { 'Content-Range': `bytes */${st.size}` }); res.end(); return; }
+    code = 206; head['Content-Range'] = `bytes ${start}-${end}/${st.size}`;
+  }
+  head['Content-Length'] = st.size ? end - start + 1 : 0;
+  res.writeHead(code, head);
+  if (req.method === 'HEAD' || !st.size) return res.end();
+  const s = fs.createReadStream(file, { start, end });
+  s.on('error', () => res.destroy());
+  res.on('close', () => s.destroy());
+  s.pipe(res);
+}
+
+const setupState = () => ({
+  root: music.root, scan: music.scan, counts: questions.counts(), errors: questions.errors, mix: questions.mix, picker: cfg.picker, grownUp: films.grownUp, films: films.counts(),
+  coverage: { have: music.coverage().have, missing: music.coverage().missing.length },
+  usb: { connected: usbOn(), note: usbNote }, url: playUrl(), customUrl: cfg.url, trivia, voice: voiceState(),
+});
+let account = null;
+// Everything worth making in advance: banter, written questions, regulars' names and the characters.
+const everyLine = () => [...host.stock(), ...questions.written().map((q) => q.text), ...[...cfg.voice.names, ...CHARACTERS].flatMap((n) => host.forName(n))];
+function voiceState() {
+  const { names, ...v } = cfg.voice, need = v.elevenVoice ? voice.missing(everyLine()) : [...new Set(everyLine())];
+  return { ...v, names: names.join(', '), voices: LOCAL_VOICES, local: { state: voice.state, pct: voice.pct, error: voice.error, waiting: voice.queue.length }, hasKey: voice.hasKey, account,
+    need: need.length, chars: need.reduce((n, t) => n + t.length, 0), batch: { ...voice.batch } };
+}
+let trivia = { running: false, message: '' };
+
+async function api(req, res, url) {
+  if (!mayEdit(req)) return json(res, 401, { error: 'pin' });
+  if (req.method === 'GET' && url.pathname === '/api/setup') return json(res, 200, setupState());
+  if (req.method === 'GET' && url.pathname === '/api/missing.csv') {
+    const q = (s) => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+    const rows = music.coverage().missing.map((s) => ({ ...s, y: Math.min(...s.years) })).sort((a, b) => a.y - b.y || a.artist.localeCompare(b.artist));
+    res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="chart-hits-to-find.csv"' });
+    return res.end(`Year,Artist,Title\r\n${rows.map((r) => `${r.y},${q(r.artist)},${q(r.title)}`).join('\r\n')}\r\n`);
+  }
+  // Only our own pages can send this header, which stops other websites posting here.
+  if (req.method !== 'POST' || req.headers['x-bigred'] !== '1') return json(res, 405, { error: 'Not allowed' });
+  let raw = '';
+  for await (const c of req) { raw += c; if (raw.length > 20_000) return json(res, 413, { error: 'Too big' }); }
+  let b; try { b = JSON.parse(raw || '{}'); } catch { return json(res, 400, { error: 'Bad request' }); }
+  switch (url.pathname) {
+    case '/api/scan':
+      if (typeof b.root !== 'string' || !path.isAbsolute(b.root.trim())) return json(res, 400, { error: 'Enter the full path of the folder, such as D:\\Music or /home/me/Music' });
+      if (music.scan.running) return json(res, 409, { error: 'A scan is already running' });
+      music.rescan(b.root.trim()).then(() => console.log(`Music: ${music.tracks.length} songs`));
+      break;
+    case '/api/mix':
+      for (const k of ['general', 'charts', 'music', 'films']) if (typeof b[k] === 'boolean') questions.mix[k] = b[k];
+      if (typeof b.grownUp === 'boolean') films.grownUp = cfg.grownUp = b.grownUp;
+      ahead.clear(); cfg.mix = { ...questions.mix }; saveCfg(); break;
+    case '/api/picker': if (PICKERS.includes(b.picker)) { cfg.picker = b.picker; game.setPicker(b.picker); saveCfg(); } break;
+    case '/api/url':
+      if (b.url && !/^https?:\/\/[^\s"'<>]+$/.test(b.url)) return json(res, 400, { error: 'That is not a web address' });
+      cfg.url = b.url || ''; saveCfg(); await makeQr(); send(); break;
+    case '/api/forget': questions.forget(); break;
+    case '/api/voice': {
+      const v = cfg.voice;
+      if (['both', 'local', 'off'].includes(b.mode)) v.mode = b.mode;
+      if (Object.hasOwn(LOCAL_VOICES, b.localVoice ?? '')) { v.localVoice = b.localVoice; voice.queue = []; }
+      if (typeof b.elevenVoice === 'string' && /^[A-Za-z0-9_-]{0,64}$/.test(b.elevenVoice)) v.elevenVoice = b.elevenVoice;
+      if (typeof b.names === 'string') v.names = [...new Set(b.names.split(/[,\n]/).map(cleanName).filter(Boolean))].slice(0, 400);
+      voice.retry(); saveCfg(); break; }
+    case '/api/voice/key':
+      // The key is only ever typed on the game machine itself, never sent across the network.
+      if (!local(req)) return json(res, 403, { error: 'For safety the key can’t be sent over the network. Type it at http://localhost:' + PORT + '/setup on the game machine, or put ELEVENLABS_API_KEY in the .env file if it runs in a container.' });
+      if (typeof b.key !== 'string' || (b.key && !/^[\w-]{10,200}$/.test(b.key.trim()))) return json(res, 400, { error: 'That does not look like an API key' });
+      voice.setKey(b.key.trim()); account = null; break;
+    case '/api/voice/account':
+      try { account = await voice.account(); } catch (e) { return json(res, 502, { error: e.message }); } break;
+    case '/api/voice/generate':
+      if (voice.batch.running) return json(res, 409, { error: 'Already making lines' });
+      voice.generate(everyLine()).catch((e) => { voice.batch.message = e.message; }); break;
+    case '/api/voice/stop': voice.batch.stop = true; break;
+    case '/api/voice/try': {
+      const t = 'Welcome to Big Red! Fingers on buzzers, and no conferring.';
+      voice.prepare(t, 0); for (let i = 0; i < 100 && !voice.clip(t) && voice.state !== 'failed'; i++) await new Promise((r) => setTimeout(r, 200));
+      const c = voice.clip(t); if (!c) return json(res, 503, { error: voice.error ? `The local voice isn’t working: ${voice.error}` : 'The voice is still getting ready. Try again in a minute.' });
+      const u = `/voice/${crypto.randomBytes(9).toString('base64url')}`; speech.set(u, c.file); return json(res, 200, { src: u }); }
+    case '/api/packs': questions.loadPacks(); break;
+    case '/api/trivia':
+      if (trivia.running) return json(res, 409, { error: 'Already fetching' });
+      trivia = { running: true, message: 'Fetching…' };
+      questions.fetchTrivia().then((n) => { trivia = { running: false, message: `Added ${n} questions` }; }, (e) => { trivia = { running: false, message: `Could not fetch: ${e.message}` }; });
+      break;
+    default: return json(res, 404, { error: 'Not found' });
+  }
+  json(res, 200, setupState());
+}
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://x');
+  const p = url.pathname;
+  if (p.startsWith('/api/')) return api(req, res, url).catch((e) => { console.error(e); if (!res.headersSent) json(res, 500, { error: 'Something went wrong' }); });
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+  if (PAGES[p]) {
+    res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss:");
+    return serveFile(req, res, path.join(ROOT, 'public', PAGES[p]));
+  }
+  if (FONTS[p]) return serveFile(req, res, FONTS[p], 'max-age=604800');
+  if (p.startsWith('/media/') && clip && p.slice(7) === clip.token) return serveFile(req, res, clip.file, 'no-store');
+  if (speech.has(p)) return serveFile(req, res, speech.get(p), 'no-store');
+  res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found');
+});
+
+// ---- live connection ----
+const wss = new WebSocketServer({ server, path: '/live', maxPayload: 4096,
+  verifyClient: ({ req }) => { try { return !req.headers.origin || new URL(req.headers.origin).host === req.headers.host; } catch { return false; } } });
+// Changes whenever the screens do, so pages left open know to refresh after an update.
+const BUILD = crypto.createHash('sha256').update(fs.readdirSync(path.join(ROOT, 'public')).sort().map((f) => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8')).join('')).digest('hex').slice(0, 10);
+let qr = '';
+async function makeQr() { qr = await QRCode.toString(playUrl(), { type: 'svg', margin: 1, color: { dark: '#1a0b33', light: '#ffffff' } }); }
+
+const captain = () => game.players.find((p) => p.kind === 'phone' && p.connected)?.id ?? null;
+function send() {
+  lights();
+  const cap = captain();
+  const tv = JSON.stringify({ t: 'state', ...game.view(), url: playUrl(), qr: game.phase === 'lobby' ? qr : null, usb: usbOn(),
+    clip: clip && game.q?.audio ? { src: `/media/${clip.token}`, at: clip.at, video: !!clip.video } : null });
+  for (const ws of wss.clients) {
+    if (ws.readyState !== 1) continue;
+    if (ws.role === 'tv') ws.send(tv);
+    else if (ws.role === 'play') ws.send(JSON.stringify({ t: 'state', ...game.view(ws.pid), captain: cap === ws.pid, full: !game.player(ws.pid) && game.players.length >= 8 }));
+  }
+}
+// One screen update per burst of changes, always after the state has settled.
+let queued = false;
+game.on('change', () => { if (!queued) { queued = true; queueMicrotask(() => { queued = false; send(); }); } });
+game.on('sound', (name) => toTv({ t: 'sound', name }));
+let known = '';
+game.on('change', () => {
+  const names = game.players.map((p) => p.name).join('|');
+  if (names === known) return;
+  known = names;
+  if (game.players.length) { warmUp(); for (const p of game.players) for (const t of host.forName(p.name)) voice.prepare(t, 1); for (const t of host.stock()) voice.prepare(t, 5); }
+});
+
+const pidOf = (key) => `ph${crypto.createHash('sha256').update(key).digest('hex').slice(0, 12)}`;
+const online = (pid) => [...wss.clients].some((w) => w.role === 'play' && w.pid === pid && w.readyState === 1);
+
+function control(m) {
+  if (m.do === 'start') game.start();
+  else if (m.do === 'pause') game.pause();
+  else if (m.do === 'skip') game.skip();
+  else if (m.do === 'end') game.toLobby();
+  else if (m.do === 'picker') { game.setPicker(m.value); cfg.picker = game.picker; saveCfg(); }
+  // Never show this clip again, and move on.
+  else if (m.do === 'bin') { if (clip?.video && game.q?.audio) { films.bin(clip.file); game.skip(); } }
+  else if (m.do === 'length') game.setLength(m.value);
+  else if (m.do === 'rename') game.rename(m.id, m.name);
+  else if (m.do === 'remove') game.leave(m.id);
+}
+wss.on('connection', (ws) => {
+  ws.alive = true;
+  ws.on('pong', () => { ws.alive = true; });
+  ws.on('error', () => {});
+  ws.on('message', (raw) => {
+    let m; try { m = JSON.parse(raw); } catch { return; }
+    if (!m || typeof m !== 'object') return;
+    if (m.t === 'hello' && !ws.role) {
+      if (m.role === 'tv') ws.role = 'tv';
+      else if (m.role === 'bridge') { ws.role = 'bridge'; ws.usb = false; }
+      else if (m.role === 'play' && typeof m.key === 'string' && m.key.length >= 16) {
+        ws.role = 'play'; ws.pid = pidOf(m.key);
+        if (game.player(ws.pid)) game.setConnected(ws.pid, true);
+      } else return;
+      ws.send(JSON.stringify({ t: 'build', v: BUILD }));
+      send();
+    } else if (ws.role === 'play') {
+      if (m.t === 'join') { if (!game.join({ id: ws.pid, kind: 'phone', name: m.name })) send(); }
+      else if (m.t === 'press') game.press(ws.pid, m.b, Number.isInteger(m.qn) ? m.qn : null);
+      else if (m.t === 'name') game.rename(ws.pid, m.name);
+      else if (m.t === 'leave') game.leave(ws.pid);
+      else if (m.t === 'control' && captain() === ws.pid) control(m);
+    } else if (ws.role === 'bridge') {
+      if (m.t === 'usbstate') { ws.usb = m.on === true; usbChanged(); }
+      else if (m.t === 'usb' && ws.usb && Number.isInteger(m.slot) && m.slot >= 0 && m.slot < 4) usbPress(m.slot, m.b);
+    } else if (ws.role === 'tv') {
+      if (m.t === 'control') control(m);
+      // The TV's own browser can read the buzzers when this server cannot.
+      else if (m.t === 'usb' && !usbOn() && Number.isInteger(m.slot) && m.slot >= 0 && m.slot < 4) usbPress(m.slot, m.b);
+    }
+  });
+  ws.on('close', () => {
+    if (ws.role === 'bridge') return usbChanged();
+    if (ws.role !== 'play') return;
+    // Phones blink off when the screen locks; give them a moment before benching anyone.
+    setTimeout(() => { if (!online(ws.pid)) game.setConnected(ws.pid, false); }, 6000).unref();
+  });
+});
+setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 10_000).unref();
+
+server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Is the game already running?` : e.message); process.exit(1); });
+await makeQr();
+server.listen(PORT, () => {
+  buzzers?.start();
+  const c = questions.counts();
+  console.log(`\nBig Red is running
+  TV:      http://localhost:${PORT}/tv
+  Phones:  ${playUrl()}
+  Setup:   http://localhost:${PORT}/setup   (from another machine use PIN ${cfg.pin})
+  ${c.own + c.opentdb} questions, ${c.weeks} chart weeks, ${c.tracks} songs\n`);
+  for (const e of questions.errors) console.log('Question pack problem:', e);
+});
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { buzzers?.setLeds([false, false, false, false]); buzzers?.stop(); voice.stop(); process.exit(0); });
+export { CHARACTERS };

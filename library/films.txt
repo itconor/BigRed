@@ -1,0 +1,202 @@
+# Films clips can come from:  Folder on the server | Categories (commas) | F family, A grown-ups (15) | Series | Title to show, if different | Year, if the folder has it wrong
+Close Encounters of the Third Kind (1977)|Space and Sci-Fi|F||
+Grease (1978)|Musicals|F||
+Willy Wonka & the Chocolate Factory (1971)|Musicals|F||
+Alien (1979)|Space and Sci-Fi,Scary Films|A|alien|
+Mad Max (1979)|Action Heroes|A|madmax|
+Superman II (1980)|80s Films,Superheroes|F|superman|
+Nine to Five (1980)|80s Films|F||9 to 5
+Raiders of the Lost Ark (1981)|80s Films,Action Heroes|F|indy|
+Chariots of Fire (1981)|80s Films|F||
+Blade Runner (1982)|80s Films,Space and Sci-Fi|A|blade|
+Poltergeist (1982)|80s Films,Scary Films|A||
+Tron (1982)|80s Films,Space and Sci-Fi|F|tron|
+Trading Places (1983)|80s Films|A||
+Gremlins (1984)|80s Films,Christmas Films|F||
+Indiana Jones and the Temple of Doom (1984)|80s Films,Action Heroes|F|indy|
+This Is Spinal Tap (1984)|80s Films|A||
+Clue (1985)|80s Films|F||
+Santa Claus The Movie (1985)|80s Films,Christmas Films|F||Santa Claus: The Movie
+Aliens (1986)|80s Films,Space and Sci-Fi,Action Heroes|A|alien|
+Masters of the Universe (1987)|80s Films|F||
+Predator (1987)|80s Films,Action Heroes|A|predator|
+Spaceballs (1987)|80s Films,Space and Sci-Fi|F||
+The Lost Boys (1987)|80s Films,Scary Films|A||
+The Princess Bride (1987)|80s Films|F||
+The Running Man (1987)|80s Films,Action Heroes|A|running|
+Beetlejuice (1988)|80s Films|F|beetle|
+Die Hard (1988)|80s Films,Action Heroes,Christmas Films|A|diehard|
+Scrooged (1988)|80s Films,Christmas Films|F||
+Willow (1988)|80s Films,Wizards and Quests|F||
+Back to the Future Part II (1989)|80s Films,Space and Sci-Fi|F|bttf|
+Ghostbusters II (1989)|80s Films|F|ghost|
+Indiana Jones and the Last Crusade (1989)|80s Films,Action Heroes|F|indy|
+National Lampoon's Christmas Vacation (1989)|80s Films,Christmas Films|F||
+The 'Burbs (1989)|80s Films|F||
+The Karate Kid Part III (1989)|80s Films|F|karate|
+The Little Mermaid (1989)|80s Films,Cartoons|F||
+Back to the Future Part III (1990)|90s Films,Space and Sci-Fi|F|bttf|
+Dances with Wolves (1990)|90s Films|A||
+Days of Thunder (1990)|90s Films|F||
+Die Hard 2 (1990)|90s Films,Action Heroes,Christmas Films|A|diehard|
+Edward Scissorhands (1990)|90s Films|F||
+Home Alone (1990)|90s Films,Christmas Films|F|homealone|
+Teenage Mutant Ninja Turtles (1990)|90s Films,Superheroes|F||
+Father of the Bride (1991)|90s Films|F||
+The Commitments (1991)|90s Films,Musicals|A||
+A Few Good Men (1992)|90s Films|A||
+Home Alone 2 Lost in New York (1992)|90s Films,Christmas Films|F|homealone|Home Alone 2: Lost in New York
+The Muppet Christmas Carol (1992)|90s Films,Christmas Films,Musicals|F||
+Addams Family Values (1993)|90s Films|F||
+Groundhog Day (1993)|90s Films|F||
+Hocus Pocus (1993)|90s Films|F|hocus|
+Tombstone (1993)|90s Films|A||
+Miracle on 34th Street (1994)|90s Films,Christmas Films|F||
+Naked Gun 33⅓ The Final Insult (1994)|90s Films|A||Naked Gun 33⅓
+Star Trek Generations (1994)|90s Films,Space and Sci-Fi|F|trek|Star Trek: Generations
+The Mask (1994)|90s Films|F||
+The Santa Clause (1994)|90s Films,Christmas Films|F|santac|
+Apollo 13 (1995)|90s Films,Space and Sci-Fi|F||
+Batman Forever (1995)|90s Films,Superheroes|F|batman|
+Casper (1995)|90s Films|F||
+Clueless (1995)|90s Films|F||
+Die Hard With a Vengeance (1995)|90s Films,Action Heroes|A|diehard|
+Mortal Kombat (1995)|90s Films,Action Heroes|A||
+Toy Story (1995)|90s Films,Cartoons|F|toy|
+Happy Gilmore (1996)|90s Films|F|gilmore|
+Jingle All the Way (1996)|90s Films,Christmas Films|F||
+Matilda (1996)|90s Films|F||
+Mission Impossible (1996)|90s Films,Action Heroes|F|mission|Mission: Impossible
+Star Trek First Contact (1996)|90s Films,Space and Sci-Fi|F|trek|Star Trek: First Contact
+Anaconda (1997)|90s Films,Scary Films|A||
+The Fifth Element (1997)|90s Films,Space and Sci-Fi|F||
+The Lost World Jurassic Park (1997)|90s Films|F|jurassic|The Lost World: Jurassic Park
+Titanic (1997)|90s Films|F||
+Jack Frost (1998)|90s Films,Christmas Films|F||
+There's Something About Mary (1998)|90s Films|A||
+10 Things I Hate About You (1999)|90s Films|F||
+The Sixth Sense (1999)|90s Films,Scary Films|A||
+Toy Story 2 (1999)|90s Films,Cartoons|F|toy|
+Chicken Run (2000)|2000s Films,Cartoons|F||
+How the Grinch Stole Christmas (2000)|2000s Films,Christmas Films|F|grinch|The Grinch (Jim Carrey)
+Meet the Parents (2000)|2000s Films|F|fockers|
+Mission Impossible II (2000)|2000s Films,Action Heroes|A|mission|Mission: Impossible II
+Snatch (2000)|2000s Films|A||
+Bridget Jones's Diary (2001)|2000s Films|A||
+Harry Potter and the Philosopher's Stone (2001)|2000s Films,Wizards and Quests|F|potter|
+Jurassic Park III (2001)|2000s Films|F|jurassic|
+Legally Blonde (2001)|2000s Films|F||
+Shrek (2001)|2000s Films,Cartoons|F|shrek|
+The Lord of the Rings The Fellowship of the Ring (2001)|2000s Films,Wizards and Quests|F|rings|The Fellowship of the Ring
+Harry Potter and the Chamber of Secrets (2002)|2000s Films,Wizards and Quests|F|potter|
+Lilo & Stitch (2002)|2000s Films,Cartoons|F|stitch|
+The Lord of the Rings The Two Towers (2002)|2000s Films,Wizards and Quests|F|rings|The Two Towers
+The Santa Clause 2 (2002)|2000s Films,Christmas Films|F|santac|
+Elf (2003)|2000s Films,Christmas Films|F||
+Freaky Friday (2003)|2000s Films|F||
+Love Actually (2003)|2000s Films,Christmas Films|A||
+Peter Pan (2003)|2000s Films|F||
+The Haunted Mansion (2003)|2000s Films|F||
+Christmas with the Kranks (2004)|2000s Films,Christmas Films|F||
+Harry Potter and the Prisoner of Azkaban (2004)|2000s Films,Wizards and Quests|F|potter|
+Mean Girls (2004)|2000s Films|F||
+Meet the Fockers (2004)|2000s Films|F|fockers|
+National Treasure (2004)|2000s Films,Action Heroes|F||
+Spider-Man 2 (2004)|2000s Films,Superheroes|F|spider|
+The Polar Express (2004)|2000s Films,Christmas Films,Cartoons|F||
+Troy (2004)|2000s Films|A||
+Harry Potter and the Goblet of Fire (2005)|2000s Films,Wizards and Quests|F|potter|
+Star Wars Episode III - Revenge of the Sith (2005)|2000s Films,Space and Sci-Fi|F||Star Wars: Revenge of the Sith
+War of the Worlds (2005)|2000s Films,Space and Sci-Fi|F||
+Casino Royale (2006)|2000s Films,Action Heroes|F||
+Deck the Halls (2006)|2000s Films,Christmas Films|F||
+Superman Returns (2006)|2000s Films,Superheroes|F|superman|
+The Devil Wears Prada (2006)|2000s Films|F||
+The Holiday (2006)|2000s Films,Christmas Films|F||
+Enchanted (2007)|2000s Films,Musicals|F||
+Harry Potter and the Order of the Phoenix (2007)|2000s Films,Wizards and Quests|F|potter|
+Spider-Man 3 (2007)|2000s Films,Superheroes|F|spider|
+Fantastic Four Rise of the Silver Surfer (2007)|2000s Films,Superheroes|F||Fantastic Four: Rise of the Silver Surfer
+Indiana Jones and the Kingdom of the Crystal Skull (2008)|2000s Films,Action Heroes|F|indy|
+Tropic Thunder (2008)|2000s Films|A||
+Twilight (2008)|2000s Films|F||
+A Christmas Carol (2009)|2000s Films,Christmas Films,Cartoons|F||
+Harry Potter and the Half-Blood Prince (2009)|2000s Films,Wizards and Quests|F|potter|
+Nativity! (2009)|2000s Films,Christmas Films|F||
+Star Trek (2009)|2000s Films,Space and Sci-Fi|F|trek|
+Diary of a Wimpy Kid (2010)|2010s Films|F||
+Harry Potter and the Deathly Hallows Part 1 (2010)|2010s Films,Wizards and Quests|F|potter|
+How to Train Your Dragon (2010)|2010s Films,Cartoons|F|dragon|
+Percy Jackson & the Olympians The Lightning Thief (2010)|2010s Films,Wizards and Quests|F||Percy Jackson and the Lightning Thief
+Toy Story 3 (2010)|2010s Films,Cartoons|F|toy|
+TRON Legacy (2010)|2010s Films,Space and Sci-Fi|F|tron|TRON: Legacy
+Arthur Christmas (2011)|2010s Films,Christmas Films,Cartoons|F||
+Harry Potter and the Deathly Hallows Part 2 (2011)|2010s Films,Wizards and Quests|F|potter|
+Fast Five (2011)|2010s Films,Action Heroes|F|fast|
+Hop (2011)|2010s Films,Cartoons|F||
+Puss in Boots (2011)|2010s Films,Cartoons|F|shrek|
+The Amazing Spider-Man (2012)|2010s Films,Superheroes|F|spider|
+The Hobbit An Unexpected Journey (2012)|2010s Films,Wizards and Quests|F|rings|The Hobbit: An Unexpected Journey
+The Hunger Games (2012)|2010s Films|F|hunger|
+Man of Steel (2013)|2010s Films,Superheroes|F|superman|
+Now You See Me (2013)|2010s Films|F|nysm|
+The Great Gatsby (2013)|2010s Films|F||
+We're the Millers (2013)|2010s Films|A||
+How to Train Your Dragon 2 (2014)|2010s Films,Cartoons|F|dragon|
+Interstellar (2014)|2010s Films,Space and Sci-Fi|F||
+John Wick (2014)|2010s Films,Action Heroes|A|wick|
+The Amazing Spider-Man 2 (2014)|2010s Films,Superheroes|F|spider|
+The Grand Budapest Hotel (2014)|2010s Films|A||
+The Maze Runner (2014)|2010s Films,Space and Sci-Fi|F||
+Creed (2015)|2010s Films|F||
+Furious 7 (2015)|2010s Films,Action Heroes|F|fast|
+Jurassic World (2015)|2010s Films|F|jurassic|
+Mission Impossible - Rogue Nation (2015)|2010s Films,Action Heroes|F|mission|Mission: Impossible – Rogue Nation
+The Martian (2015)|2010s Films,Space and Sci-Fi|F||
+Independence Day Resurgence (2016)|2010s Films,Space and Sci-Fi|F||Independence Day: Resurgence
+La La Land (2016)|2010s Films,Musicals|F||
+Moana (2016)|2010s Films,Cartoons,Musicals|F|moana|
+Zootopia (2016)|2010s Films,Cartoons|F|zoo|Zootropolis
+Coco (2017)|2010s Films,Cartoons|F||
+Jumanji Welcome to the Jungle (2017)|2010s Films,Action Heroes|F||Jumanji: Welcome to the Jungle
+Spider-Man Homecoming (2017)|2010s Films,Superheroes|F|spider|Spider-Man: Homecoming
+Aquaman (2018)|2010s Films,Superheroes|F|aquaman|
+Avengers Infinity War (2018)|2010s Films,Superheroes|F|mcu|Avengers: Infinity War
+Mission Impossible - Fallout (2018)|2010s Films,Action Heroes|F|mission|Mission: Impossible – Fallout
+The Christmas Chronicles (2018)|2010s Films,Christmas Films|F||
+The Grinch (2018)|2010s Films,Christmas Films,Cartoons|F|grinch|The Grinch (cartoon)
+Avengers Endgame (2019)|2010s Films,Superheroes|F|mcu|Avengers: Endgame
+Captain Marvel (2019)|2010s Films,Superheroes|F|mcu|
+How to Train Your Dragon The Hidden World (2019)|2010s Films,Cartoons|F|dragon|How to Train Your Dragon: The Hidden World
+Last Christmas (2019)|2010s Films,Christmas Films|F||
+Spider-Man Far from Home (2019)|2010s Films,Superheroes|F|spider|Spider-Man: Far from Home
+Toy Story 4 (2019)|2010s Films,Cartoons|F|toy|
+Black Widow (2021)|2020s Films,Superheroes|F|mcu|
+Ghostbusters Afterlife (2021)|2020s Films|F|ghost|Ghostbusters: Afterlife
+Godzilla vs. Kong (2021)|2020s Films|F||
+Spider-Man No Way Home (2021)|2020s Films,Superheroes|F|spider|Spider-Man: No Way Home
+PAW Patrol The Movie (2021)|2020s Films,Cartoons|F||PAW Patrol: The Movie
+Avatar The Way of Water (2022)|2020s Films,Space and Sci-Fi|F||Avatar: The Way of Water
+Elvis (2022)|2020s Films,Musicals|F||
+Glass Onion A Knives Out Mystery (2022)|2020s Films|F||Glass Onion
+Puss in Boots The Last Wish (2022)|2020s Films,Cartoons|F|shrek|Puss in Boots: The Last Wish
+Elemental (2023)|2020s Films,Cartoons|F||
+The Marvels (2023)|2020s Films,Superheroes|F|mcu|
+The Super Mario Bros. Movie (2023)|2020s Films,Cartoons|F||
+Trolls Band Together (2023)|2020s Films,Cartoons,Musicals|F||
+Dune Part Two (2023)|2020s Films,Space and Sci-Fi|F||Dune: Part Two|2024
+Despicable Me 4 (2024)|2020s Films,Cartoons|F||
+Ghostbusters Frozen Empire (2024)|2020s Films|F|ghost|Ghostbusters: Frozen Empire
+Kung Fu Panda 4 (2024)|2020s Films,Cartoons|F||
+Moana 2 (2024)|2020s Films,Cartoons,Musicals|F|moana|
+Paddington in Peru (2024)|2020s Films|F||
+Sonic the Hedgehog 3 (2024)|2020s Films|F||
+Twisters (2024)|2020s Films|F||
+Wicked (2024)|2020s Films,Musicals|F|wicked|
+A Minecraft Movie (2025)|2020s Films|F||
+Happy Gilmore 2 ()|2020s Films|F|gilmore|
+Superman (2025)|2020s Films,Superheroes|F|superman|
+Freakier Friday (2025)|2020s Films|F||
+Jurassic World Rebirth (2025)|2020s Films|F|jurassic|Jurassic World: Rebirth
+Zootopia 2 (2025)|2020s Films,Cartoons|F|zoo|Zootropolis 2
+F1 (2025)|2020s Films|F||F1: The Movie

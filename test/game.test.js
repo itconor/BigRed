@@ -1,0 +1,163 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Game, T } from '../lib/game.js';
+
+class Clock {
+  constructor() { this.t = 0; this.q = []; this.n = 0; }
+  now() { return this.t; }
+  set(fn, ms) { const h = { at: this.t + ms, fn, n: this.n++ }; this.q.push(h); return h; }
+  clear(h) { this.q = this.q.filter((x) => x !== h); }
+  run(ms) {
+    const end = this.t + ms;
+    for (;;) { const h = this.q.filter((x) => x.at <= end).sort((a, b) => a.at - b.at || a.n - b.n)[0]; if (!h) break; this.clear(h); this.t = h.at; h.fn(); }
+    this.t = end;
+  }
+}
+const Q = () => ({ text: 'Q', category: 'C', options: ['a', 'b', 'c', 'd'], correct: 2 });
+function setup(n, round) {
+  const clock = new Clock();
+  const g = new Game({ draw: Q, clock, rnd: () => 0.5 });
+  for (let i = 0; i < n; i++) g.join({ id: `p${i}`, kind: 'phone', name: `P${i}` });
+  if (round) { g.start(); g.plan = [round]; g.roundNo = -1; g._nextRound(); clock.run(T.intro); }
+  return { g, clock, score: (i) => g.player(`p${i}`).score };
+}
+
+test('all ready starts the game, and un-readying stops the countdown', () => {
+  const { g, clock } = setup(2);
+  g.press('p0', 'red'); g.press('p1', 'red'); g.press('p1', 'red');
+  clock.run(T.countdown + 10); assert.equal(g.phase, 'lobby');
+  g.press('p1', 'red'); clock.run(T.countdown); assert.equal(g.phase, 'intro');
+});
+test('one player only gets the rounds that work alone', () => {
+  const { g } = setup(1); g.start(); assert.deepEqual(g.plan, ['everyone', 'quick', 'stakes']);
+});
+test('everyone in: flat points, first answer sticks', () => {
+  const { g, clock, score } = setup(2, 'everyone'); clock.run(T.read);
+  g.press('p0', 2); g.press('p1', 1); 
+  assert.equal(g.phase, 'reveal'); assert.equal(score(0), 250); assert.equal(score(1), 0);
+});
+test('quick draw pays by speed among right answers only', () => {
+  const { g, clock, score } = setup(3, 'quick'); clock.run(T.read);
+  g.press('p1', 0); g.press('p2', 2); g.press('p2', 0); g.press('p0', 2);
+  assert.deepEqual([score(0), score(1), score(2)], [300, 0, 400]);
+});
+test('a press for an old question is dropped', () => {
+  const { g, clock } = setup(2, 'everyone'); clock.run(T.read);
+  g.press('p0', 2, g.qn - 1); assert.equal(g.answers.size, 0);
+});
+test('the answer never leaves the server before the reveal', () => {
+  const { g, clock } = setup(2, 'everyone');
+  assert.equal(g.view('p0').question.correct, null); assert.equal(g.view().question.options, null);
+  clock.run(T.read); assert.equal(g.view().question.correct, null); assert.ok(g.view().question.options);
+  g.press('p0', 1); assert.equal(g.view('p1').players[0].choice, null);
+  g.press('p1', 1); assert.equal(g.view().question.correct, 2);
+});
+test('robbery: wrong buzz costs, others get a go, thief takes from the chosen victim', () => {
+  const { g, clock, score } = setup(3, 'robbery');
+  g.player('p0').score = 1000; g.player('p1').score = 250; clock.run(T.read);
+  g.press('p0', 'red'); g.press('p1', 'red'); assert.equal(g.buzzer, 'p0');
+  g.press('p0', 0); assert.equal(score(0), 800); assert.equal(g.phase, 'buzz');
+  g.press('p0', 'red'); assert.equal(g.phase, 'buzz');
+  g.press('p2', 'red'); g.press('p2', 2); assert.equal(g.phase, 'steal');
+  assert.deepEqual(g.victims, ['p0', 'p1']);
+  g.press('p2', 1); assert.equal(score(1), 0); assert.equal(score(2), 350); assert.equal(g.result.amount, 250);
+});
+test('robbery: everyone wrong ends the question', () => {
+  const { g, clock } = setup(2, 'robbery'); clock.run(T.read);
+  g.press('p0', 'red'); clock.run(T.solo); g.press('p1', 'red'); g.press('p1', 0);
+  assert.equal(g.phase, 'reveal'); assert.equal(g.result.kind, 'nobody');
+});
+test('potato: right passes it on, wrong keeps it, bang costs the holder', () => {
+  const { g, clock, score } = setup(2, 'potato');
+  assert.equal(g.holder, 'p0'); g.press('p1', 2); assert.equal(g.phase, 'potato');
+  g.press('p0', 2); assert.equal(g.holder, 'p1'); clock.run(T.passed);
+  g.press('p1', 0); assert.equal(g.holder, 'p1');
+  g.player('p1').score = 900; clock.run(T.fuseMax);
+  g.player('p1'); assert.equal(score(1), 600); assert.equal(score(0), 100);
+});
+test('pause freezes every clock, including the fuse', () => {
+  const { g, clock } = setup(2, 'potato'); clock.run(3000); g.pause();
+  const left = g.timeLeft('fuse').left; clock.run(600000); assert.equal(g.phase, 'potato'); g.press('p0', 2); assert.equal(g.answers.size, 0);
+  g.pause(); assert.equal(g.timeLeft('fuse').left, left); clock.run(T.potato - 3000 + 1); assert.equal(g.phase, 'passed');
+});
+test('players dropping off never stall the game', () => {
+  for (const r of ['everyone', 'robbery', 'potato']) {
+    const { g, clock } = setup(3, r); if (r !== 'potato') clock.run(T.read);
+    if (r === 'everyone') { g.press('p0', 2); g.press('p1', 2); g.setConnected('p2', false); assert.equal(g.phase, 'reveal'); }
+    if (r === 'robbery') { g.press('p0', 'red'); g.setConnected('p0', false); assert.equal(g.phase, 'buzz'); }
+    if (r === 'potato') { g.leave('p0'); assert.equal(g.holder, 'p1'); g.setConnected('p2', false); clock.run(1); }
+  }
+});
+test('200 random games always reach the end', () => {
+  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < 200; k++) {
+    const clock = new Clock(); const g = new Game({ draw: Q, clock, rnd, topics: () => ['A', 'B', 'C', 'D'] }); g.setPicker(['last', 'winner', 'vote'][k % 3]); g.setLength(['short', 'medium', 'long'][k % 5 % 3]); const n = 1 + Math.floor(rnd() * 8);
+    for (let i = 0; i < n; i++) g.join({ id: `p${i}`, kind: 'phone' });
+    g.start(); let guard = 0;
+    while (g.phase !== 'final' && guard++ < 20000) {
+      const id = `p${Math.floor(rnd() * n)}`; const x = rnd();
+      if (x < 0.004) g.leave(id); else if (x < 0.02) g.setConnected(id, false); else if (x < 0.06) g.setConnected(id, true);
+      else if (x < 0.07) g.pause(); else g.press(id, rnd() < 0.3 ? 'red' : Math.floor(rnd() * 4));
+      if (g.paused && rnd() < 0.3) g.pause();
+      clock.run(rnd() * 3000);
+      for (const p of g.players) assert.ok(p.score >= 0 && Number.isInteger(p.score));
+    }
+    if (g.players.length) assert.ok(g.players.some((p) => p.place === 1), 'somebody has to win');
+    assert.equal(g.phase, 'final', `game ${k} stuck in ${g.phase}`);
+  }
+});
+test('skip always gets to the end, bombs included', () => {
+  const { g } = setup(4); g.start(); let n = 0;
+  while (g.phase !== 'final' && n++ < 250) g.skip();
+  assert.equal(g.phase, 'final'); assert.equal(g.timers.size, 0);
+  g.skip(); assert.equal(g.phase, 'lobby');
+});
+
+function chooser(n, { picker = 'last', scores = [] } = {}) {
+  const clock = new Clock(); const asked = [];
+  const g = new Game({ draw: (w) => { asked.push(w.topic); return Q(); }, clock, rnd: () => 0.5, topics: () => ['Films', 'Sport', 'Food', 'Music'] });
+  for (let i = 0; i < n; i++) g.join({ id: `p${i}`, kind: 'phone' });
+  g.setPicker(picker); g.start(); g.plan = ['everyone', 'quick']; scores.forEach((x, i) => { g.players[i].score = x; });
+  return { g, clock, asked };
+}
+test('last place picks the category, nobody else can, and it lasts three questions', () => {
+  const { g, clock, asked } = chooser(3, { scores: [500, 100, 900] }); clock.run(T.intro);
+  assert.equal(g.phase, 'pick'); assert.equal(g.chooser, 'p1'); assert.equal(g.view().question, null);
+  g.press('p0', 0); assert.equal(g.phase, 'pick'); g.press('p1', 2); assert.equal(g.phase, 'picked'); assert.equal(g.topic, 'Food');
+  for (let i = 0; i < 3; i++) { clock.run(i ? T.reveal : T.picked); assert.equal(g.phase, 'read'); clock.run(T.read); for (const p of g.players) g.press(p.id, 0); }
+  assert.deepEqual(asked, ['Food', 'Food', 'Food']); clock.run(T.reveal); assert.equal(g.phase, 'pick');
+});
+test('nobody picks: one is chosen for them', () => { const { g, clock } = chooser(2); clock.run(T.intro + T.pick); assert.equal(g.phase, 'picked'); assert.ok(g.topic); });
+test('the picker leaving does not stall the game', () => { const { g, clock } = chooser(3, { scores: [5, 0, 9] }); clock.run(T.intro); g.leave('p1'); assert.equal(g.phase, 'picked'); });
+test('voting: most votes wins, ends once everyone is in', () => {
+  const { g, clock } = chooser(3, { picker: 'vote' }); clock.run(T.intro); assert.equal(g.chooser, null);
+  g.press('p0', 3); g.press('p0', 1); g.press('p1', 1); assert.equal(g.phase, 'pick'); g.press('p2', 1); assert.equal(g.topic, 'Sport');
+});
+test('winner mode: whoever won the last round picks', () => {
+  const { g, clock } = chooser(3, { picker: 'winner' }); clock.run(T.intro); g.press(g.chooser, 0);
+  g.player('p2').score += 700; g.inRound = 99; clock.run(T.picked); assert.equal(g.phase, 'scores'); clock.run(T.scores + T.intro); assert.equal(g.chooser, 'p2');
+});
+test('high rollers: right wins the bet, wrong or silent loses it, no bet means the smallest', () => {
+  const { g, clock, score } = setup(3, 'stakes'); for (const p of g.players) p.score = 1000;
+  assert.equal(g.phase, 'bet'); g.press('p0', 0); g.press('p1', 1); assert.equal(g.view('p2').players[0].bet, null); clock.run(T.bet); clock.run(T.read);
+  g.press('p0', 2); g.press('p1', 0); clock.run(T.answer); assert.deepEqual([0, 1, 2].map(score), [1500, 750, 950]);
+  clock.run(T.reveal); assert.equal(g.phase, 'bet');
+});
+test('pies: first right answer throws, two hits is out, last one clean scores 1000', () => {
+  const { g, clock, score } = setup(3, 'pies'); const round = (hit) => { clock.run(T.read); g.press('p0', 2); assert.equal(g.phase, 'toss'); g.press('p1', 0); g.press('p0', g.victims.indexOf(hit)); assert.equal(g.result.kind, 'splat'); clock.run(T.reveal); };
+  round('p1'); round('p1'); assert.ok(g.player('p1').out); clock.run(T.read); g.press('p1', 2); assert.equal(g.phase, 'answer', 'someone who is out cannot answer');
+  g.press('p0', 2); assert.deepEqual(g.victims, ['p2']); g.press('p0', 0); clock.run(T.reveal); round('p2');
+  assert.deepEqual([0, 1, 2].map(score), [1000, 250, 500]);
+});
+test('countdown: points become time, answering stops your clock, last one standing wins on place not points', () => {
+  const { g, clock } = setup(3); g.start(); g.plan = ['countdown']; g.roundNo = -1; g.players.forEach((p, i) => { p.score = [2000, 1000, 0][i]; }); g._nextRound(); clock.run(T.intro);
+  assert.deepEqual(g.players.map((p) => p.fuel), [30000, 21000, 12000]); clock.run(1400); assert.equal(g.phase, 'drain'); assert.equal(g.view().question.correct, null);
+  clock.run(1000); g.press('p2', 2); clock.run(1000); g.press('p1', 0); assert.equal(g.view().players[2].fuel, 11000);
+  g.press('p0', 2); assert.equal(g.phase, 'reveal'); assert.deepEqual(g.players.map((p) => p.fuel), [28000, 15000, 13000]);
+  clock.run(T.countReveal + 1400); g.press('p2', 2); clock.run(15000); assert.ok(g.player('p1').out); clock.run(13000); assert.ok(g.player('p0').out);
+  assert.equal(g.phase, 'reveal'); clock.run(T.countReveal); assert.equal(g.phase, 'final'); assert.deepEqual(g.players.map((p) => p.place), [2, 3, 1]);
+});
+test('pausing the countdown stops every clock', () => {
+  const { g, clock } = setup(2); g.start(); g.plan = ['countdown']; g.roundNo = -1; g._nextRound(); clock.run(T.intro + 1400 + 500); g.pause(); const f = g.view().players[0].fuel; clock.run(99999);
+  assert.equal(g.view().players[0].fuel, f); assert.equal(g.view().players[0].draining, false); g.pause(); assert.equal(g.phase, 'drain');
+});

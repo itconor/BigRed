@@ -1,0 +1,17 @@
+services:
+  bigred:
+    build: .
+    container_name: bigred
+    restart: unless-stopped
+    init: true
+    ports: ["8420:8420"]
+    env_file: .env
+    # The voice is the only heavy part; keep it from crowding out the server's other jobs.
+    cpus: 2
+    mem_limit: 2g
+    volumes:
+      - ./data:/app/data
+      - ./packs:/app/packs:ro
+      - ./host:/app/host:ro
+      - ./library:/app/library:ro
+      - ${MUSIC_DIR:-./music}:/music:ro   # in Setup, scan /music

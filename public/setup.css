@@ -1,0 +1,6 @@
+body{background:var(--cream);color:var(--ink)}main{max-width:720px;margin:auto;padding:28px 18px 60px}h1{font-size:48px}h2{font-size:28px;margin-bottom:8px}
+section{padding:22px 0;border-bottom:3px solid var(--ink)}p{margin:8px 0;max-width:65ch}label{display:block;font-weight:800}
+h3{font-size:21px;margin-top:22px}label{margin-top:10px}input:not([type=checkbox]),select{display:block;width:100%;margin-top:6px;padding:12px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+button{background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;font-weight:800;margin-top:10px;min-height:44px}button:disabled{opacity:.45}
+.tick{display:flex;gap:10px;align-items:center;padding:7px 0}.tick input{width:22px;height:22px;accent-color:var(--red)}.row{display:flex;flex-wrap:wrap;gap:0 10px}
+a{color:var(--red-deep)}#qerr,#msg.bad{color:var(--red-deep)}:focus-visible{outline-color:var(--blue)}code{background:#0000000f;padding:1px 5px;border-radius:4px}

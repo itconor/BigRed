@@ -1,0 +1,15 @@
+node_modules/
+data/
+music/
+.env
+.DS_Store
+
+# Never publish clips, voice recordings or keys, wherever they end up
+*.mp4
+*.mkv
+*.mp3
+*.wav
+.env.*
+!.env.example
+*.key
+*.pem
