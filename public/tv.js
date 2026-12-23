@@ -49,7 +49,7 @@ function draw() {
 const SCENES = {
   lobby: () => `<div class="lobby"><div><h1>Big <em>Red</em></h1><ol><li><kbd>Phones:</kbd> scan the code to join</li><li><kbd>Buzzers:</kbd> hit the red button to join, blue and orange change character, green and yellow change your noise</li><li><kbd>Ready?</kbd> Hit red. When everyone’s lit up, we’re off.</li></ol><p class="count"></p></div><div class="ticket">${s.qr ?? ''}<p>${esc(s.url)}</p></div></div>`,
   intro: () => `<div class="intro"><small>Round ${s.round.no} of ${s.round.of}</small><h1>${esc(s.round.name)}</h1><p>${esc(s.round.how)}</p></div>`,
-  ask: () => `<div class="ask ${s.question.hasVideo ? 'film' : s.question.hasAudio ? 'song' : ''}"><div class="q"><div class="cat">${esc(s.question.category)}</div><h1 class="${s.question.text.length > 95 ? 'long' : ''}">${esc(s.question.text)}</h1></div>${s.question.hasAudio ? `<div class="tune ${s.question.trick ?? ''}"><div class="record"></div><div class="eq">${'<i></i>'.repeat(14)}</div></div>` : ''}${s.question.hasVideo ? '<div class="screen"></div>' : ''}<div class="status ${s.round?.id === 'potato' ? 'fuse' : ''}"><div class="clock"><i></i></div><p></p></div><div class="opts">${COLOURS.map((c) => `<div class="opt wait c-${c}"><span></span><div class="who"></div></div>`).join('')}</div></div>`,
+  ask: () => `<div class="ask ${s.question.hasVideo ? 'film' : s.question.hasAudio ? 'song' : ''}"><div class="q"><div class="cat">${esc(s.question.category)}</div><h1 class="${s.question.text.length > 95 ? 'long' : s.question.text.length > 24 ? 'mid' : ''}">${esc(s.question.text)}</h1></div>${s.question.hasAudio ? `<div class="tune ${s.question.trick ?? ''}"><div class="record"></div><div class="eq">${'<i></i>'.repeat(14)}</div></div>` : ''}${s.question.hasVideo ? '<div class="screen"></div>' : ''}<div class="status ${s.round?.id === 'potato' ? 'fuse' : ''}"><div class="clock"><i></i></div><p></p></div><div class="opts">${COLOURS.map((c) => `<div class="opt wait c-${c}"><span></span><div class="who"></div></div>`).join('')}</div></div>`,
   pick: () => `<div class="pick"><h1></h1><div class="topics">${COLOURS.map((c, i) => s.choices[i] ? `<div class="topic c-${c}"><b>${esc(s.choices[i])}</b><span class="who"></span></div>` : '').join('')}</div><div class="status"><div class="clock"><i></i></div><p></p></div></div>`,
   picked: () => SCENES.pick(),
   bet: () => `<div class="pick"><small>The category is</small><h1>${esc(s.topic ?? 'Pot Luck')}</h1><div class="topics bets">${COLOURS.map((c, i) => `<div class="topic c-${c}"><b>${money(s.bets[i])}</b></div>`).join('')}</div><div class="status"><div class="clock"><i></i></div><p>Place your bets</p></div></div>`,
@@ -115,15 +115,22 @@ function podiums() {
   fuel(); if (stage) tags();
 }
 // Podiums sink as each player's time runs out.
+let low = Infinity, ticked = 0;
 function fuel() {
   const on = s?.round?.id === 'countdown' && s.phase !== 'intro';
   document.body.classList.toggle('sinking', on);
+  low = Infinity;
   if (!on) return;
   for (const el of pods.querySelectorAll('[data-fuel]')) {
     const left = Math.max(0, +el.dataset.fuel - (el.dataset.run && !s.paused ? performance.now() - got : 0));
     el.style.setProperty('--h', Math.min(1, left / 32000).toFixed(4));
     const t = el.querySelector('.fuel'); if (t) t.textContent = (left / 1000).toFixed(1);
+    if (el.dataset.run && !s.paused && left > 0) low = Math.min(low, left);
   }
+  // Tick while anybody's clock is running, faster as the shortest one gets close.
+  if (low === Infinity) { ticked = 0; return; }
+  const gap = low < 2500 ? 200 : low < 6000 ? 400 : 800;
+  if (performance.now() - ticked >= gap - 25) { ticked = performance.now(); play('tick'); }
 }
 setInterval(() => { if (s) fuel(); }, 50);
 
@@ -170,7 +177,7 @@ function music() {
 
 // ---- clocks ----
 setInterval(() => {
-  if (!s?.time) { $('panic').style.opacity = 0; return; }
+  if (!s?.time) { $('panic').style.opacity = low < 3200 ? 0.35 + 0.65 * (1 - (low % 1000) / 1000) : 0; return; }
   const left = Math.max(0, s.time.left - (s.paused ? 0 : performance.now() - got)), sec = Math.ceil(left / 1000);
   const c = scene.querySelector('.clock');
   if (c) { c.style.setProperty('--p', `${(left / s.time.total) * 100}%`); c.classList.toggle('low', left < 4000 && s.phase !== 'read'); if (c.dataset.n !== String(sec)) { c.dataset.n = sec; c.classList.remove('beat'); void c.offsetWidth; c.classList.add('beat'); } c.firstChild.textContent = s.phase === 'read' ? '' : sec; }

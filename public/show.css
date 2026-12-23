@@ -28,12 +28,13 @@ body:not(.three) .pod .place{display:none}
 .ask .q{background:linear-gradient(180deg,#3b1a78f2,#210c4af2);border:calc(.3*var(--u)) solid #ffcf1a;border-radius:calc(1.8*var(--u));padding:calc(1.5*var(--u)) calc(2*var(--u)) calc(1.7*var(--u));box-shadow:0 calc(.7*var(--u)) 0 #12052888,inset 0 calc(.25*var(--u)) 0 #ffffff30,0 0 calc(4*var(--u)) #ffcf1a30;animation:drop .5s cubic-bezier(.2,1.3,.4,1)}
 @keyframes drop{from{transform:translateY(calc(-9*var(--u))) rotateX(70deg);opacity:0}}
 .ask h1{font-size:calc(3.5*var(--u))}
-.ask.film,.ask.song{grid-template:"q s" auto "f o" auto / auto 1fr;align-self:start;align-items:center;gap:calc(1*var(--u)) calc(2.4*var(--u))}
+.ask.film,.ask.song{grid-template:"q s" auto "f o" auto / calc(44*var(--u)) minmax(0,1fr);align-self:start;align-items:center;gap:calc(1*var(--u)) calc(2.4*var(--u))}
 .ask.film .clock,.ask.song .clock{width:calc(6*var(--u));height:calc(6*var(--u))}.ask.film .clock i,.ask.song .clock i{font-size:calc(3.1*var(--u))}.ask.film .status,.ask.song .status{font-size:calc(1.9*var(--u));line-height:1.2}
 .ask.film .q,.ask.song .q{display:flex;align-items:baseline;gap:calc(2*var(--u));padding:calc(.7*var(--u)) calc(2*var(--u))}
 .ask.film h1,.ask.song h1{font-size:calc(2.9*var(--u));margin:0;order:-1;flex:1}
 .ask .screen{grid-area:f;margin:0;width:calc(43*var(--u));border-width:calc(.5*var(--u));border-radius:calc(1.6*var(--u));box-shadow:0 0 0 calc(.35*var(--u)) #7a3f00,0 0 calc(5*var(--u)) #ffcf1a66;animation:drop .5s cubic-bezier(.2,1.3,.4,1)}
 body:not(.three) .ask .screen{width:calc(49*var(--u))}
+body:not(.three) .ask.film{grid-template-columns:calc(49*var(--u)) minmax(0,1fr)}
 .ask.film .status,.ask.song .status{min-height:calc(6*var(--u))}
 .tune{grid-area:f;display:grid;place-items:center;width:calc(43*var(--u));height:calc(24*var(--u));position:relative}
 .tune .record{width:calc(19*var(--u));margin:0;box-shadow:0 0 calc(4*var(--u)) #ff3fa480;z-index:1}.tune.fast .record{animation-duration:.5s}.tune.slow .record{animation-duration:6s}.tune.back .record{animation-direction:reverse}
@@ -91,3 +92,7 @@ body:not(.three) .ask .screen{width:calc(49*var(--u))}
 .ask.film .opt,.ask.song .opt{min-height:calc(5.2*var(--u))}.ask.film .opts,.ask.song .opts{gap:calc(.9*var(--u))}
 .opt .who .face{width:calc(4.2*var(--u))!important;margin-left:calc(-2.1*var(--u))!important}
 .three .boom{margin-top:calc(-2*var(--u))}.three .boom h1{line-height:.9;margin:0}
+/* The leader stands tall on this one, so the title keeps out of the way at the top. */
+.three[data-phase=scores] #scene h1{position:fixed;top:calc(1.6*var(--u));left:0;right:0;text-align:center;font-size:calc(5.4*var(--u));margin:0}
+/* Two lines at most, or the answers end up over the contestants. */
+.ask.film h1.mid,.ask.song h1.mid{font-size:calc(2.3*var(--u));line-height:1.12}.ask.film .q:has(.mid) .cat,.ask.song .q:has(.mid) .cat{font-size:calc(1.6*var(--u))}
