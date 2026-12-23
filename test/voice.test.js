@@ -72,3 +72,11 @@ test('names match however they are typed, and tricky ones are said properly', ()
   assert.equal(h.spoken('Róisín'), 'Rosheen'); assert.equal(h.spoken('niamh'), 'Neave'); assert.equal(h.spoken('mary-kate'), 'Mary-Kate');
   assert.equal(h.spoken('DJ'), 'DJ'); assert.equal(h.spoken('McCoy'), 'McCoy'); assert.ok(h.forName('AOIFE').includes('Welcome, Eefa!'));
 });
+test('the recordings that come with the game are used, after your own voice and before the local one', () => {
+  const r = rig({ elevenVoice: '' }); r.v.bundled = fs.mkdtempSync(path.join(os.tmpdir(), 'bigred-b-'));
+  fs.writeFileSync(path.join(r.v.bundled, `${keyOf('A')}.mp3`), Buffer.alloc(16000));
+  r.v.prepare('A'); assert.equal(r.v.clip('A').ms, 1000); assert.deepEqual(r.v.missing(['A', 'B']), ['B']);
+  // Somebody who picks their own voice can still make every line in it.
+  r.v.cfg.elevenVoice = 'v1'; assert.deepEqual(r.v.missing(['A', 'B']), ['A', 'B']); assert.equal(r.v.clip('A').ms, 1000);
+  r.eleven('A'); assert.equal(r.v.clip('A').ms, 2000);
+});

@@ -37,7 +37,7 @@ The first phone to join is the captain and has the same controls in its menu.
 
 ## Questions
 - `packs/*.txt`: your own, one per line, `Category | Question | Right | Wrong | Wrong | Wrong`
-- Open Trivia DB (Setup button): CC BY-SA 4.0, opentdb.com
+- Open Trivia DB (Setup button): CC BY-SA 4.0, opentdb.com. Some of the recordings in `voice/` read its questions, under the same licence
 - `data/charts.json`: UK chart weeks exported from The Dial. Private: don't publish it.
 - Film and TV clips: see below
 - Music: Setup, then **Find my music**. Tags are used first, then file names like `Artist - Title`, then folders. A folder called `90s` puts its songs in that decade. In Docker, set `MUSIC_DIR` in `.env`; it is mounted read-only. With no music, the game still asks written questions from `library/songs.txt`
@@ -61,7 +61,9 @@ If the films are on another machine, `tools/make-clips.py --host user@server --f
 
 ## The host
 Lines are in `host/lines.txt`, and names that need help being said right are in `host/names.txt`. The local voice (Kokoro, Apache 2.0) downloads about 92 MB the first time, then works offline.
-For ElevenLabs: Setup, add your key and pick a voice, list the names of people who play, then make the missing lines.
+The host's lines come with the game, in `voice/`: every built-in line and question, plus 150 common names. They were made with ElevenLabs. Anything else, such as another name, is made by the local voice.
+
+To use an ElevenLabs voice of your own: Setup, add your key and pick a voice, list the names of people who play, then make the missing lines.
 Some voices gasp at the end of every line; `python3 tools/trim-voice.py` cuts that off new clips and keeps the originals in `data/voice/untrimmed`.
 Clips are kept in `data/voice`; copy the `data` folder to move them (it also holds your key, in `data/elevenlabs.json`).
 

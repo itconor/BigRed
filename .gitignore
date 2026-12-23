@@ -11,6 +11,8 @@ music/
 *.mkv
 *.mp3
 *.wav
+# ...except the host's lines, which come with the game
+!/voice/*.mp3
 .env.*
 !.env.example
 *.key

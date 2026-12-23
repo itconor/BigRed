@@ -12,6 +12,7 @@ COPY public public
 COPY packs packs
 COPY host host
 COPY library library
+COPY voice voice
 RUN mkdir data && chown node:node data
 USER node
 EXPOSE 8420

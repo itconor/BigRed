@@ -42,7 +42,7 @@ Object.assign(questions.mix, cfg.mix);
 // ---- media: the file is only ever known by a random name, so the address gives nothing away ----
 let clip = null; // {token, file, at}
 let speech = new Map(); // address -> file, for the lines being spoken now
-const voice = new Voice({ dataDir: DATA, cfg: cfg.voice });
+const voice = new Voice({ dataDir: DATA, cfg: cfg.voice, bundled: path.join(ROOT, 'voice') });
 const host = new Host({ file: path.join(ROOT, 'host/lines.txt'), names: path.join(ROOT, 'host/names.txt'), voice, play: (clips) => {
   const list = clips.map((c) => { const u = `/voice/${crypto.randomBytes(9).toString('base64url')}`; return [u, c.file]; });
   speech = new Map([...[...speech].slice(-6), ...list]);
@@ -189,7 +189,7 @@ let account = null;
 // Everything worth making in advance: banter, written questions, regulars' names and the characters.
 const everyLine = () => [...host.stock(), ...questions.written().map((q) => q.text), ...[...cfg.voice.names, ...CHARACTERS].flatMap((n) => host.forName(n))];
 function voiceState() {
-  const { names, ...v } = cfg.voice, need = v.elevenVoice ? voice.missing(everyLine()) : [...new Set(everyLine())];
+  const { names, ...v } = cfg.voice, need = voice.missing(everyLine());
   return { ...v, names: names.join(', '), voices: LOCAL_VOICES, local: { state: voice.state, pct: voice.pct, error: voice.error, waiting: voice.queue.length }, hasKey: voice.hasKey, account,
     need: need.length, chars: need.reduce((n, t) => n + t.length, 0), batch: { ...voice.batch } };
 }
