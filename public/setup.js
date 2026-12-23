@@ -9,10 +9,11 @@ const n = (x) => x.toLocaleString('en-GB');
 function show(d) {
   $('pin').hidden = true; $('all').hidden = false;
   const c = d.counts, s = d.scan;
-  $('mstat').textContent = s.running ? `Scanning: ${n(s.done)} of ${n(s.found)} files` : s.error ? `Scan failed: ${s.error}.` : c.tracks ? `${n(c.tracks)} songs ready${s.skipped ? `, ${n(s.skipped)} skipped (no artist or title tag, or under 45 seconds)` : ''}.` : 'No music added yet.';
-  $('cov').textContent = c.weeks ? `You have ${n(d.coverage.have)} of the ${n(d.coverage.have + d.coverage.missing)} chart hits the game knows about.` : 'No chart data on this machine.';
-  $('csv').disabled = !c.weeks;
-  $('qstat').textContent = `${n(c.own)} built in, ${n(c.opentdb)} from Open Trivia DB, ${n(c.weeks)} chart weeks. ${n(c.used)} already asked.`;
+  const m = d.coverage;
+  $('mscan').disabled = s.running; $('mstat').className = s.error ? 'bad' : '';
+  $('mstat').textContent = s.running ? `Looking: ${n(s.done)} of ${n(s.found)} files` : s.error ? `${s.error}.` : c.tracks ? `You have ${n(m.have)} of our ${n(m.of)} well-known songs${m.other ? `, plus ${n(m.other)} others the game can still play` : ''}.${s.skipped ? ` ${n(s.skipped)} files were left out: too short, karaoke, or no way to tell what they are.` : ''}${c.tracks < 8 ? ' It needs at least 8 to start playing music.' : ''}` : 'No music added yet.';
+  $('cov').textContent = 'Name files “Artist - Title” if they have no tags.'; $('csv').disabled = m.have === m.of;
+  $('qstat').textContent = `${n(c.own)} built in, ${n(c.opentdb)} from Open Trivia DB, ${n(c.songs)} songs, ${n(c.weeks)} chart weeks. ${n(c.used)} already asked.`;
   $('qerr').textContent = d.errors.join(' · '); $('tstat').textContent = d.trivia.message; $('trivia').disabled = d.trivia.running;
   $('usb').textContent = d.usb.connected ? 'USB buzzers are connected.' : `No USB buzzers found${d.usb.note ? ` (${d.usb.note})` : ''}. Plug them in and they’ll be picked up within a few seconds.`;
   $('urlnow').textContent = `Phones are told to use ${d.url}`;
@@ -26,21 +27,44 @@ function show(d) {
     const list = v.account?.voices ?? (v.elevenVoice ? [{ id: v.elevenVoice, name: 'Current voice' }] : []);
     $('velw').hidden = !list.length; $('vel').replaceChildren(new Option('Choose a voice', ''), ...list.map((x) => new Option(x.name, x.id))); $('vel').value = v.elevenVoice;
   }
-  $('fstat').textContent = d.films.clips ? `${n(d.films.clips)} clips from ${n(d.films.titles)} films and shows, ${n(d.films.grownUp)} of them for grown-ups.` : 'No film clips yet. See the README to make them.';
+  $('fstat').textContent = d.films.clips ? `${n(d.films.clips)} clips from ${n(d.films.titles)} films and shows${d.films.grownUp ? `, ${n(d.films.grownUp)} of them for grown-ups` : ''}.` : 'No clips yet.';
+  showFinder(d.finder);
   $('grown').checked = d.grownUp; if (document.activeElement !== $('picker')) $('picker').value = d.picker;
   $('vkeyv').placeholder = v.hasKey ? 'A key is saved' : ''; $('vacct').disabled = !v.hasKey;
   $('vneed').textContent = v.need ? `${n(v.need)} lines to make, ${n(v.chars)} characters.${v.account && v.account.left !== null ? ` Your plan has ${n(v.account.left)} credits left.` : ''}` : 'Every line is made.';
   $('vgo').disabled = B.running || !v.hasKey || !v.elevenVoice || !v.need; $('vstop').hidden = !B.running;
   $('vmsg').textContent = B.running ? `Making ${n(B.done)} of ${n(B.total)}…` : B.message;
   if (first) {
-    $('vnamesv').value = v.names; $('root').value = d.root; $('urlv').value = d.customUrl; first = false; }
+    $('vnamesv').value = v.names; $('root').value = d.root; $('urlv').value = d.customUrl; $('ffilm').value = d.finder.roots.film; $('ftv').value = d.finder.roots.tv; first = false; }
+}
+let maybes = '';
+function showFinder(f) {
+  const s = f.scan, B = f.batch, on = s.running || B.running;
+  $('fscan').disabled = on; $('fmake').hidden = B.running || !f.scanned; $('fstop').hidden = !B.running;
+  $('ffound').className = s.error ? 'bad' : '';
+  $('ffound').textContent = s.running ? `Looking: ${n(s.seen)} videos so far` : s.error ? `${s.error}.` : !f.scanned ? ''
+    : `You have ${[f.roots.film && `${n(f.film.got)} of our ${n(f.film.of)} films`, f.roots.tv && `${n(f.tv.got)} of our ${n(f.tv.of)} shows`].filter(Boolean).join(' and ')}.${f.other ? ` ${n(f.other)} other titles aren’t on our list, so they’re left out.` : ''}${f.either.length ? ` ${n(f.either.length)} could be one of two films, such as ${f.either[0]}: add the year to the name to use ${f.either.length === 1 ? 'it' : 'them'}.` : ''}`;
+  const names = JSON.stringify(f.maybe);
+  if (names !== maybes) {
+    maybes = names; $('fuse').checked = false; $('fmaybe').querySelector('summary').textContent = `${n(f.maybe.length)} more with no year in the name`;
+    $('fmaybe').querySelector('ul').replaceChildren(...f.maybe.map((m) => Object.assign(document.createElement('li'), { textContent: `${m.title}: ${m.file}` })));
+  }
+  $('fmaybe').hidden = !f.maybe.length || on;
+  $('fheld').textContent = f.scanned && f.held ? `${n(f.held)} are for grown-ups. To make clips from those too, tick the grown-ups box under Questions.` : '';
+  const c = $('fuse').checked ? f.clipsWithMaybe : f.clips;
+  $('fmake').textContent = c ? `Make ${n(c)} ${c === 1 ? 'clip' : 'clips'}` : 'All clips made'; $('fmake').disabled = on || !c;
+  $('fmsg').textContent = B.running ? `${B.waiting ? 'Waiting for the game to finish.' : `Making clips${B.now ? `: ${B.now}` : ''}.`} ${n(B.done)} of ${n(B.total)} done. You can close this page.` : B.message;
 }
 const say = (t, bad = false) => { $('msg').textContent = t; $('msg').className = bad ? 'bad' : ''; };
 const act = (path, body, done) => call(path, body).then((d) => { show(d); say(done); }, (e) => { if (e.message !== 'pin') say(e.message, true); });
 const load = () => call('/api/setup').then((d) => { show(d); busy ??= setInterval(load, 2000); }, () => {});
 $('pin').onsubmit = (e) => { e.preventDefault(); pin = $('pinv').value; sessionStorage.setItem('pin', pin); load(); };
-$('scan').onsubmit = (e) => { e.preventDefault(); act('/api/scan', { root: $('root').value }, 'Scan started.'); };
+$('scan').onsubmit = (e) => { e.preventDefault(); act('/api/scan', { root: $('root').value }, 'Looking for music.'); };
 $('url').onsubmit = (e) => { e.preventDefault(); act('/api/url', { url: $('urlv').value.trim() }, 'Address saved.'); };
+$('find').onsubmit = (e) => { e.preventDefault(); act('/api/films/scan', { film: $('ffilm').value, tv: $('ftv').value }, 'Looking for films.'); };
+$('fmake').onclick = () => act('/api/films/make', { maybe: $('fuse').checked }, 'Started.');
+$('fstop').onclick = () => act('/api/films/stop', {}, 'Stopping.');
+$('fuse').onchange = load;
 $('trivia').onclick = () => act('/api/trivia', {}, 'Fetching, about 20 seconds.');
 $('forget').onclick = () => act('/api/forget', {}, 'Every question can come up again.');
 $('packs').onclick = () => act('/api/packs', {}, 'Question packs reloaded.');
@@ -58,6 +82,6 @@ $('vtry').onclick = () => { say('Getting the voice ready…'); call('/api/voice/
 document.querySelectorAll('[data-mix]').forEach((x) => { x.onchange = () => act('/api/mix', { [x.dataset.mix]: x.checked }, 'Saved.'); });
 $('csv').onclick = async () => {
   const r = await fetch('/api/missing.csv', { headers: { 'X-Pin': pin } }); if (!r.ok) return say('Could not make the list', true);
-  const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'chart-hits-to-find.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'songs-to-find.csv'; a.click();
 };
 load();

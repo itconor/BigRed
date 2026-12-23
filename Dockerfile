@@ -1,7 +1,9 @@
 FROM node:22-bookworm-slim
 WORKDIR /app
 # The voice runs on the CPU; without this the installer fetches several hundred MB of GPU files.
-ENV NODE_ENV=production ONNXRUNTIME_NODE_INSTALL_CUDA=skip
+ENV NODE_ENV=production BIGRED_DOCKER=1 ONNXRUNTIME_NODE_INSTALL_CUDA=skip
+# ffmpeg cuts the film clips.
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY server.js ./

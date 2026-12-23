@@ -9,11 +9,13 @@ import QRCode from 'qrcode';
 import { Game, CHARACTERS, PICKERS } from './lib/game.js';
 import { Charts } from './lib/charts.js';
 import { Music } from './lib/music.js';
+import { Songbook } from './lib/songbook.js';
 import { Questions } from './lib/questions.js';
 import { Buzzers } from './lib/buzzers.js';
 import { Voice, LOCAL_VOICES } from './lib/voice.js';
 import { Host } from './lib/host.js';
 import { Films } from './lib/films.js';
+import { ClipMaker } from './lib/clipmaker.js';
 import { cleanName } from './lib/game.js';
 import { readJson, writeJson } from './lib/util.js';
 
@@ -30,10 +32,11 @@ const saveCfg = () => writeJson(cfgFile, cfg);
 saveCfg();
 
 const charts = new Charts(path.join(DATA, 'charts.json'));
-const music = new Music(path.join(DATA, 'music.json'), charts);
+const book = new Songbook(path.join(ROOT, 'library/songs.txt'));
+const music = new Music(path.join(DATA, 'music.json'), charts, book);
 const films = new Films(path.join(DATA, 'clips'), path.join(ROOT, 'library'));
 films.grownUp = cfg.grownUp === true;
-const questions = new Questions({ packDir: path.join(ROOT, 'packs'), dataDir: DATA, charts, music, films });
+const questions = new Questions({ packDir: path.join(ROOT, 'packs'), dataDir: DATA, charts, music, films, book });
 Object.assign(questions.mix, cfg.mix);
 
 // ---- media: the file is only ever known by a random name, so the address gives nothing away ----
@@ -49,7 +52,7 @@ const toTv = (m) => { for (const ws of wss.clients) if (ws.role === 'tv' && ws.r
 
 // The next question is always picked early, so its speech is ready when it's needed.
 const ahead = new Map();
-const lane = (w) => `${!!w.audio}${!!w.short}${w.topic ?? ''}`;
+const lane = (w) => `${!!w.audio}${!!w.short}${!!w.music}${w.topic ?? ''}`;
 function lookAhead(want) {
   if (ahead.has(lane(want))) return;
   const q = questions.draw(want);
@@ -63,10 +66,15 @@ const game = new Game({
     clip = q?.audio ? { token: crypto.randomBytes(9).toString('base64url'), ...q.audio } : null;
     return q;
   },
-  topics: (want) => { const t = questions.topics(want); for (const topic of t) setImmediate(lookAhead, { audio: true, short: false, topic }); return t; },
+  topics: (want) => { const t = questions.topics(want); for (const topic of t) setImmediate(lookAhead, { ...want, short: false, topic }); return t; },
+  music: () => questions.mix.music && music.ready,
   host: (event, d) => host.say(event, d),
 });
 game.setPicker(cfg.picker);
+const maker = new ClipMaker({ dataDir: DATA, films, playing: () => !['lobby', 'final'].includes(game.phase) && game.players.some((p) => p.connected) });
+// In a container the films are always in the same two places.
+for (const [k, d] of [['film', '/films'], ['tv', '/tv']]) if (!maker.found.at && process.env.BIGRED_DOCKER && fs.existsSync(d) && fs.readdirSync(d).length) maker.found.roots[k] = d;
+if (!music.root && process.env.BIGRED_DOCKER && fs.existsSync('/music') && fs.readdirSync('/music').length) music.root = '/music';
 
 // ---- USB buzzers ----
 let buzzers = null, usbNote = 'USB support is not installed';
@@ -117,13 +125,14 @@ function lights() {
 }
 
 // ---- http ----
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac', '.ogg': 'audio/ogg', '.opus': 'audio/ogg', '.wav': 'audio/wav', '.mp4': 'video/mp4' };
 const font = (pkg, f) => path.join(ROOT, 'node_modules', '@fontsource', pkg, 'files', f);
+const pub = (f) => path.join(ROOT, 'public', f), three = (f) => path.join(ROOT, 'node_modules/three/build', f);
 const PAGES = {
-  '/': 'play.html', '/tv': 'tv.html', '/setup': 'setup.html',
-  '/shared.js': 'shared.js', '/tv.js': 'tv.js', '/play.js': 'play.js', '/setup.js': 'setup.js', '/sound.js': 'sound.js',
-  '/base.css': 'base.css', '/tv.css': 'tv.css', '/play.css': 'play.css', '/setup.css': 'setup.css',
+  '/': pub('play.html'), '/tv': pub('tv.html'), '/setup': pub('setup.html'), '/three.js': three('three.module.js'), '/three.core.js': three('three.core.js'),
+  ...Object.fromEntries(fs.readdirSync(pub('')).filter((f) => /\.(js|css)$/.test(f)).map((f) => [`/${f}`, pub(f)])),
+  ...Object.fromEntries((fs.existsSync(pub('faces')) ? fs.readdirSync(pub('faces')) : []).filter((f) => f.endsWith('.webp')).map((f) => [`/faces/${f}`, pub(`faces/${f}`)])),
 };
 const FONTS = {
   '/font/display.woff2': font('lilita-one', 'lilita-one-latin-400-normal.woff2'),
@@ -172,8 +181,8 @@ function serveFile(req, res, file, cache = 'no-cache') {
 }
 
 const setupState = () => ({
-  root: music.root, scan: music.scan, counts: questions.counts(), errors: questions.errors, mix: questions.mix, picker: cfg.picker, grownUp: films.grownUp, films: films.counts(),
-  coverage: { have: music.coverage().have, missing: music.coverage().missing.length },
+  root: music.root, scan: music.scan, counts: questions.counts(), errors: questions.errors, mix: questions.mix, picker: cfg.picker, grownUp: films.grownUp, films: films.counts(), finder: maker.state(),
+  coverage: (({ have, of, other }) => ({ have, of, other }))(music.coverage()),
   usb: { connected: usbOn(), note: usbNote }, url: playUrl(), customUrl: cfg.url, trivia, voice: voiceState(),
 });
 let account = null;
@@ -191,8 +200,8 @@ async function api(req, res, url) {
   if (req.method === 'GET' && url.pathname === '/api/setup') return json(res, 200, setupState());
   if (req.method === 'GET' && url.pathname === '/api/missing.csv') {
     const q = (s) => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
-    const rows = music.coverage().missing.map((s) => ({ ...s, y: Math.min(...s.years) })).sort((a, b) => a.y - b.y || a.artist.localeCompare(b.artist));
-    res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="chart-hits-to-find.csv"' });
+    const rows = music.coverage().missing.map((s) => ({ ...s, y: s.year })).sort((a, b) => a.y - b.y || a.artist.localeCompare(b.artist));
+    res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="songs-to-find.csv"' });
     return res.end(`Year,Artist,Title\r\n${rows.map((r) => `${r.y},${q(r.artist)},${q(r.title)}`).join('\r\n')}\r\n`);
   }
   // Only our own pages can send this header, which stops other websites posting here.
@@ -204,12 +213,27 @@ async function api(req, res, url) {
     case '/api/scan':
       if (typeof b.root !== 'string' || !path.isAbsolute(b.root.trim())) return json(res, 400, { error: 'Enter the full path of the folder, such as D:\\Music or /home/me/Music' });
       if (music.scan.running) return json(res, 409, { error: 'A scan is already running' });
-      music.rescan(b.root.trim()).then(() => console.log(`Music: ${music.tracks.length} songs`));
+      music.rescan(b.root.trim()).then(() => { ahead.clear(); console.log(`Music: ${music.tracks.length} songs`); });
       break;
     case '/api/mix':
       for (const k of ['general', 'charts', 'music', 'films']) if (typeof b[k] === 'boolean') questions.mix[k] = b[k];
       if (typeof b.grownUp === 'boolean') films.grownUp = cfg.grownUp = b.grownUp;
       ahead.clear(); cfg.mix = { ...questions.mix }; saveCfg(); break;
+    case '/api/films/scan': {
+      const roots = {};
+      for (const k of ['film', 'tv']) {
+        const r = typeof b[k] === 'string' ? b[k].trim() : '';
+        if (r && !path.isAbsolute(r)) return json(res, 400, { error: 'Enter the full path of the folder, such as D:\\Films or /home/me/Films' });
+        roots[k] = r;
+      }
+      if (!roots.film && !roots.tv) return json(res, 400, { error: 'Enter a folder first' });
+      if (maker.scan.running || maker.batch.running) return json(res, 409, { error: 'Still busy with the last one' });
+      maker.rescan(roots).then(() => console.log(maker.scan.error ? `Films: ${maker.scan.error}` : `Films: found ${maker.found.got.length} of our titles`));
+      break; }
+    case '/api/films/make':
+      if (maker.scan.running || maker.batch.running) return json(res, 409, { error: 'Still busy with the last one' });
+      maker.make(b.maybe === true).then(() => console.log('Film clips:', maker.batch.message)); break;
+    case '/api/films/stop': maker.stop(); break;
     case '/api/picker': if (PICKERS.includes(b.picker)) { cfg.picker = b.picker; game.setPicker(b.picker); saveCfg(); } break;
     case '/api/url':
       if (b.url && !/^https?:\/\/[^\s"'<>]+$/.test(b.url)) return json(res, 400, { error: 'That is not a web address' });
@@ -256,7 +280,7 @@ const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
   if (PAGES[p]) {
     res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss:");
-    return serveFile(req, res, path.join(ROOT, 'public', PAGES[p]));
+    return serveFile(req, res, PAGES[p], /^\/(three|faces)/.test(p) ? 'max-age=604800' : 'no-cache');
   }
   if (FONTS[p]) return serveFile(req, res, FONTS[p], 'max-age=604800');
   if (p.startsWith('/media/') && clip && p.slice(7) === clip.token) return serveFile(req, res, clip.file, 'no-store');
@@ -268,7 +292,7 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({ server, path: '/live', maxPayload: 4096,
   verifyClient: ({ req }) => { try { return !req.headers.origin || new URL(req.headers.origin).host === req.headers.host; } catch { return false; } } });
 // Changes whenever the screens do, so pages left open know to refresh after an update.
-const BUILD = crypto.createHash('sha256').update(fs.readdirSync(path.join(ROOT, 'public')).sort().map((f) => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8')).join('')).digest('hex').slice(0, 10);
+const BUILD = crypto.createHash('sha256').update(fs.readdirSync(path.join(ROOT, 'public')).filter((f) => f.includes('.')).sort().map((f) => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8')).join('')).digest('hex').slice(0, 10);
 let qr = '';
 async function makeQr() { qr = await QRCode.toString(playUrl(), { type: 'svg', margin: 1, color: { dark: '#1a0b33', light: '#ffffff' } }); }
 
@@ -277,7 +301,7 @@ function send() {
   lights();
   const cap = captain();
   const tv = JSON.stringify({ t: 'state', ...game.view(), url: playUrl(), qr: game.phase === 'lobby' ? qr : null, usb: usbOn(),
-    clip: clip && game.q?.audio ? { src: `/media/${clip.token}`, at: clip.at, video: !!clip.video } : null });
+    clip: clip && game.q?.audio ? { src: `/media/${clip.token}`, at: clip.at, video: !!clip.video, trick: clip.trick ?? null } : null });
   for (const ws of wss.clients) {
     if (ws.readyState !== 1) continue;
     if (ws.role === 'tv') ws.send(tv);
@@ -363,5 +387,5 @@ server.listen(PORT, () => {
   ${c.own + c.opentdb} questions, ${c.weeks} chart weeks, ${c.tracks} songs\n`);
   for (const e of questions.errors) console.log('Question pack problem:', e);
 });
-for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { buzzers?.setLeds([false, false, false, false]); buzzers?.stop(); voice.stop(); process.exit(0); });
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { buzzers?.setLeds([false, false, false, false]); buzzers?.stop(); voice.stop(); maker.stop(); process.exit(0); });
 export { CHARACTERS };

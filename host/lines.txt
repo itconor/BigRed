@@ -6,6 +6,7 @@ start | Phones ready, buzzers ready, snacks ready? Then let's play Big Red!
 start | It's Big Red! Four rounds, one winner, and at least one family argument.
 start | Welcome to Big Red! Please keep your arms, legs and excuses inside the sofa at all times.
 round:everyone | It's Everyone In. You all answer, and every right answer is worth two hundred and fifty. No rush. Well, a bit of a rush.
+round:intro | It's Beat the Intro! Every song starts at five hundred points and drops by the second. Know it? Hit it!
 round:quick | This is Quick Draw. Everybody answers, but the fastest right answers score the most. Dither at your peril.
 round:robbery | Time for Daylight Robbery. Hit the red button first, get it right, and you can steal from anyone you like. Get it wrong, and it'll cost you.
 round:potato | And now, Hot Potato! Answer right to pass the bomb along. Whoever's holding it when it goes off is going to regret it.
@@ -112,3 +113,18 @@ name:solo | {name}!
 name:steal | {name}, who are you going to rob?
 name:boom | Oh no, {name}!
 name:win | {name}!
+tune:fast | Somebody's sat on the fast forward button. Who is it?
+tune:slow | Oh dear, the batteries are going. What's the song?
+tune:back | I've put this one on backwards. What's the song?
+tune:also | Same voice, different song. Which one's theirs?
+topic:50s Music | The fifties! Quiffs at the ready.
+topic:60s Music | The swinging sixties. Groovy.
+topic:70s Music | Seventies music! Flares on.
+topic:80s Music | Eighties music! More hairspray, please.
+topic:90s Music | Nineties music! Press play and record.
+topic:2000s Music | The two thousands. Ringtones and regret.
+topic:2010s Music | The twenty tens. Turn it up!
+topic:2020s Music | Brand new music. Ask a teenager.
+topic:Christmas Songs | Christmas songs! You've heard these in every shop since October.
+topic:Northern Irish Music | Music from Northern Ireland! No pressure, then.
+topic:Songs from the Screen | Songs from films. Sing along if you must.

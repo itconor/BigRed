@@ -35,4 +35,35 @@ const FX = {
   boom: () => { noise(0, 1.7, 1.5, 2600, 50); tone(110, 0, 1, { type: 'sine', vol: 1.2, to: 28 }); },
   final: () => { [523, 523, 523, 698, 880, 784, 698, 880, 1047].forEach((f, i) => tone(f, i * 0.15, i === 8 ? 1.2 : 0.18, { vol: 0.35 })); noise(1.2, 1.6, 0.35, 9000, 1500); },
 };
-export function play(name) { if (awake()) FX[name]?.(); }
+// The buzzer noises, in the same order as NOISES in lib/game.js.
+const wob = (f, at, len, depth, rate, o = {}) => { for (let i = 0; i < len * rate; i++) tone(f + (i % 2 ? depth : -depth), at + i / rate, 1.25 / rate, o); };
+const NOISE = [
+  () => FX.buzz(),
+  () => { for (const [a, l] of [[0, 0.16], [0.2, 0.16], [0.4, 0.62]]) for (const f of [466, 470, 587, 698]) tone(f, a, l, { type: 'sawtooth', vol: 0.24, to: f * 0.985 }); },
+  () => { for (const a of [0, 0.24]) { tone(620, a, 0.17, { type: 'sawtooth', vol: 0.5, to: 330 }); tone(1240, a, 0.12, { vol: 0.16, to: 700 }); noise(a, 0.1, 0.25, 2600, 900); } },
+  () => { for (let i = 0; i < 9; i++) tone(170 + (i % 2 ? 210 : 0) * (1 - i / 9), i * 0.055, 0.09, { type: 'sine', vol: 0.95 - i * 0.08, to: 380 - i * 14 }); },
+  () => { for (let i = 0; i < 2; i++) { tone(620, i * 0.44, 0.23, { type: 'triangle', vol: 0.7, to: 1180 }); tone(1180, i * 0.44 + 0.22, 0.23, { type: 'triangle', vol: 0.7, to: 620 }); } },
+  () => { for (const a of [0, 0.13, 0.26]) tone(2300, a, 0.16, { type: 'sawtooth', vol: 0.4, to: 130 }); },
+  () => { tone(165, 0, 0.3, { type: 'sawtooth', vol: 0.55, to: 228 }); tone(228, 0.26, 0.75, { type: 'sawtooth', vol: 0.6, to: 128 }); tone(114, 0.05, 0.9, { vol: 0.24, to: 80 }); },
+  () => { for (const [f, a] of [[784, 0], [622, 0.34]]) { tone(f, a, 0.85, { type: 'sine', vol: 0.9 }); tone(f * 2.76, a, 0.3, { type: 'sine', vol: 0.25 }); } },
+  () => { [294, 277, 262].forEach((f, i) => tone(f, i * 0.24, 0.25, { type: 'sawtooth', vol: 0.45 })); wob(245, 0.72, 0.7, 7, 14, { type: 'sawtooth', vol: 0.42 }); },
+  () => { for (let i = 0; i < 17; i++) tone(125 - i * 3 + Math.random() * 45, i * 0.034, 0.05, { type: 'sawtooth', vol: 0.7 - i * 0.025, to: 62 }); noise(0, 0.6, 0.28, 700, 200); },
+  () => { [440, 880, 330, 1175, 587, 988].forEach((f, i) => tone(f, i * 0.085, 0.09, { vol: 0.34 })); },
+  () => { for (const a of [0, 0.27]) { tone(430, a, 0.15, { type: 'sawtooth', vol: 0.65, to: 175 }); noise(a, 0.12, 0.6, 1900, 500); } },
+];
+FX.clap = () => { for (let i = 0; i < 70; i++) { const a = Math.random() ** 1.3 * 2.1; noise(a, 0.045, 0.16 * (1 - a / 2.6), 5200, 1400); } };
+FX.whoosh = () => { noise(0, 0.42, 0.5, 400, 6500); };
+FX.coins = () => { for (let i = 0; i < 9; i++) tone(1500 + Math.random() * 1400, i * 0.07, 0.12, { type: 'triangle', vol: 0.3 }); };
+export function play(name) { if (!awake()) return; if (name.startsWith('noise:')) NOISE[+name.slice(6)]?.(); else FX[name]?.(); }
+
+// A song played backwards. The browser can only do that with the whole thing in memory.
+let back = null;
+export function stopBackwards() { try { back?.node?.stop(); } catch { /* already over */ } back = null; }
+export async function backwards(src, at) {
+  stopBackwards(); const me = back = { src }; await wake();
+  const b = await ctx.decodeAudioData(await (await fetch(src)).arrayBuffer()); if (back !== me) return;
+  const n = Math.min(b.length, b.sampleRate * 26), from = Math.floor((b.length - n) * at), out2 = ctx.createBuffer(b.numberOfChannels, n, b.sampleRate);
+  for (let c = 0; c < b.numberOfChannels; c++) { const x = b.getChannelData(c), y = out2.getChannelData(c); for (let i = 0; i < n; i++) y[i] = x[from + n - 1 - i]; }
+  me.node = ctx.createBufferSource(); me.gain = ctx.createGain(); me.gain.gain.value = muted ? 0 : me.vol ?? 0.9; me.node.buffer = out2; me.node.connect(me.gain).connect(ctx.destination); me.node.start();
+}
+export function backVolume(v) { if (!back) return; back.vol = v; if (back.gain) back.gain.gain.value = muted ? 0 : v; }

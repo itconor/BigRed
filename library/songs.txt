@@ -1,0 +1,1028 @@
+# The songbook: songs most people in the UK and Ireland will know.
+# Year it first came out | Artist | Title | tags (christmas, ni = from Northern Ireland, screen = from a film or show,
+# noyear = never ask when it came out, because it was a hit at more than one time)
+# Songs you own are matched to these by name. Add your own lines in the same format.
+1957 | Elvis Presley | Jailhouse Rock
+1957 | Elvis Presley | All Shook Up
+1958 | Chuck Berry | Johnny B. Goode
+1957 | Jerry Lee Lewis | Great Balls of Fire
+1954 | Bill Haley and His Comets | Rock Around the Clock
+1957 | Buddy Holly | Peggy Sue
+1955 | Little Richard | Tutti Frutti
+1961 | Ben E. King | Stand by Me
+1961 | Elvis Presley | Can't Help Falling in Love
+1963 | Johnny Cash | Ring of Fire
+1963 | The Beatles | She Loves You
+1963 | The Beatles | I Want to Hold Your Hand
+1964 | The Beatles | A Hard Day's Night
+1965 | The Beatles | Help!
+1965 | The Beatles | Yesterday
+1967 | The Beatles | All You Need Is Love
+1968 | The Beatles | Hey Jude
+1969 | The Beatles | Here Comes the Sun
+1970 | The Beatles | Let It Be
+1964 | The Kinks | You Really Got Me
+1967 | The Kinks | Waterloo Sunset
+1964 | The Animals | The House of the Rising Sun
+1964 | Roy Orbison | Oh, Pretty Woman
+1965 | The Rolling Stones | (I Can't Get No) Satisfaction
+1966 | The Rolling Stones | Paint It Black
+1965 | The Righteous Brothers | Unchained Melody
+1965 | Tom Jones | It's Not Unusual
+1968 | Tom Jones | Delilah
+1965 | Nina Simone | Feeling Good
+1966 | The Beach Boys | Good Vibrations
+1963 | The Beach Boys | Surfin' U.S.A.
+1966 | The Beach Boys | God Only Knows
+1966 | Nancy Sinatra | These Boots Are Made for Walkin'
+1966 | The Monkees | I'm a Believer
+1967 | The Monkees | Daydream Believer
+1966 | The Troggs | Wild Thing
+1964 | Dusty Springfield | I Only Want to Be with You
+1968 | Dusty Springfield | Son of a Preacher Man
+1967 | Aretha Franklin | Respect
+1967 | Procol Harum | A Whiter Shade of Pale
+1967 | Jimi Hendrix | Purple Haze
+1967 | Van Morrison | Brown Eyed Girl | ni
+1970 | Van Morrison | Moondance | ni
+1989 | Van Morrison | Have I Told You Lately | ni
+1964 | Them | Gloria | ni
+1968 | Louis Armstrong | What a Wonderful World
+1968 | Otis Redding | (Sittin' On) The Dock of the Bay
+1968 | Marvin Gaye | I Heard It Through the Grapevine
+1971 | Marvin Gaye | What's Going On
+1967 | Marvin Gaye and Tammi Terrell | Ain't No Mountain High Enough
+1969 | Frank Sinatra | My Way
+1964 | Frank Sinatra | Fly Me to the Moon
+1980 | Frank Sinatra | Theme from New York, New York | noyear
+1969 | Neil Diamond | Sweet Caroline
+1969 | David Bowie | Space Oddity
+1969 | Elvis Presley | Suspicious Minds
+1969 | The Jackson 5 | I Want You Back
+1970 | The Jackson 5 | ABC
+1964 | Martha and the Vandellas | Dancing in the Street
+1964 | The Supremes | Baby Love
+1965 | Four Tops | I Can't Help Myself
+1964 | The Temptations | My Girl
+1968 | Simon and Garfunkel | Mrs. Robinson
+1970 | Simon and Garfunkel | Bridge over Troubled Water
+1969 | Creedence Clearwater Revival | Bad Moon Rising
+1968 | Steppenwolf | Born to Be Wild
+1970 | Mungo Jerry | In the Summertime
+1970 | Free | All Right Now
+1970 | Black Sabbath | Paranoid
+1970 | Dave Edmunds | I Hear You Knocking
+1971 | John Lennon | Imagine
+1971 | T. Rex | Get It On
+1972 | T. Rex | Children of the Revolution
+1971 | Rod Stewart | Maggie May
+1975 | Rod Stewart | Sailing
+1978 | Rod Stewart | Da Ya Think I'm Sexy?
+1971 | Led Zeppelin | Stairway to Heaven
+1969 | Led Zeppelin | Whole Lotta Love
+1971 | John Denver | Take Me Home, Country Roads
+1971 | Don McLean | American Pie
+1971 | Bill Withers | Ain't No Sunshine
+1977 | Bill Withers | Lovely Day
+1972 | David Bowie | Starman
+1977 | David Bowie | "Heroes"
+1983 | David Bowie | Let's Dance
+1971 | David Bowie | Life on Mars?
+1972 | Elton John | Rocket Man
+1970 | Elton John | Your Song
+1971 | Elton John | Tiny Dancer
+1976 | Elton John and Kiki Dee | Don't Go Breaking My Heart
+1983 | Elton John | I'm Still Standing
+1973 | Elton John | Goodbye Yellow Brick Road
+1972 | Stevie Wonder | Superstition
+1976 | Stevie Wonder | Sir Duke
+1980 | Stevie Wonder | Happy Birthday | noyear
+1984 | Stevie Wonder | I Just Called to Say I Love You
+1972 | Lou Reed | Perfect Day
+1972 | Lou Reed | Walk on the Wild Side
+1972 | Deep Purple | Smoke on the Water
+1972 | Thin Lizzy | Whiskey in the Jar
+1976 | Thin Lizzy | The Boys Are Back in Town
+1973 | Slade | Cum On Feel the Noize
+1972 | Roberta Flack | Killing Me Softly with His Song
+1973 | Dolly Parton | Jolene
+1980 | Dolly Parton | 9 to 5 | screen
+1983 | Kenny Rogers and Dolly Parton | Islands in the Stream
+1978 | Kenny Rogers | The Gambler
+1973 | Pink Floyd | Money
+1975 | Pink Floyd | Wish You Were Here
+1979 | Pink Floyd | Another Brick in the Wall
+1973 | Suzi Quatro | Can the Can
+1974 | Lynyrd Skynyrd | Sweet Home Alabama
+1974 | ABBA | Waterloo
+1975 | ABBA | Mamma Mia
+1976 | ABBA | Dancing Queen
+1977 | ABBA | Take a Chance on Me
+1979 | ABBA | Gimme! Gimme! Gimme! (A Man After Midnight)
+1980 | ABBA | Super Trouper
+1980 | ABBA | The Winner Takes It All
+1974 | Carl Douglas | Kung Fu Fighting
+1974 | Bay City Rollers | Shang-a-Lang
+1975 | Bay City Rollers | Bye Bye Baby
+1975 | Queen | Bohemian Rhapsody
+1974 | Queen | Killer Queen
+1977 | Queen | We Are the Champions
+1977 | Queen | We Will Rock You
+1978 | Queen | Don't Stop Me Now
+1980 | Queen | Another One Bites the Dust
+1984 | Queen | Radio Ga Ga
+1984 | Queen | I Want to Break Free
+1981 | Queen and David Bowie | Under Pressure
+1975 | Bruce Springsteen | Born to Run
+1984 | Bruce Springsteen | Dancing in the Dark
+1975 | Hot Chocolate | You Sexy Thing
+1975 | KC and the Sunshine Band | That's the Way (I Like It)
+1976 | Candi Staton | Young Hearts Run Free
+1976 | Boney M. | Daddy Cool
+1978 | Boney M. | Rasputin
+1978 | Boney M. | Rivers of Babylon
+1976 | Eagles | Hotel California
+1976 | Fleetwood Mac | Go Your Own Way
+1977 | Fleetwood Mac | Dreams
+1977 | Fleetwood Mac | The Chain
+1987 | Fleetwood Mac | Everywhere
+1977 | Bee Gees | Stayin' Alive | screen
+1977 | Bee Gees | How Deep Is Your Love | screen
+1978 | Bee Gees | Night Fever | screen
+1977 | Donna Summer | I Feel Love
+1979 | Donna Summer | Hot Stuff
+1977 | Sex Pistols | God Save the Queen
+1977 | Meat Loaf | Bat Out of Hell
+1977 | Meat Loaf | Paradise by the Dashboard Light
+1993 | Meat Loaf | I'd Do Anything for Love (But I Won't Do That)
+1977 | Billy Joel | Just the Way You Are
+1983 | Billy Joel | Uptown Girl
+1973 | Billy Joel | Piano Man
+1989 | Billy Joel | We Didn't Start the Fire
+1977 | Baccara | Yes Sir, I Can Boogie
+1977 | Ian Dury | Sex and Drugs and Rock and Roll
+1978 | Ian Dury and the Blockheads | Hit Me with Your Rhythm Stick
+1978 | Kate Bush | Wuthering Heights
+1985 | Kate Bush | Running Up That Hill | noyear
+1978 | Blondie | Heart of Glass
+1980 | Blondie | Call Me
+1980 | Blondie | The Tide Is High
+1999 | Blondie | Maria
+1978 | John Travolta and Olivia Newton-John | You're the One That I Want | screen
+1978 | John Travolta and Olivia Newton-John | Summer Nights | screen
+1978 | Village People | Y.M.C.A.
+1978 | Gerry Rafferty | Baker Street
+1978 | Electric Light Orchestra | Mr. Blue Sky
+1979 | Electric Light Orchestra | Don't Bring Me Down
+1978 | The Undertones | Teenage Kicks | ni
+1979 | Stiff Little Fingers | Alternative Ulster | ni
+1978 | Chic | Le Freak
+1979 | Chic | Good Times
+1978 | Gloria Gaynor | I Will Survive
+1978 | Earth, Wind & Fire | September
+1979 | Earth, Wind & Fire | Boogie Wonderland
+1979 | Sister Sledge | We Are Family
+1979 | The Clash | London Calling
+1982 | The Clash | Should I Stay or Should I Go
+1979 | The Police | Message in a Bottle
+1978 | The Police | Roxanne
+1983 | The Police | Every Breath You Take
+1979 | The Boomtown Rats | I Don't Like Mondays
+1979 | The Buggles | Video Killed the Radio Star
+1979 | The Specials | A Message to You Rudy
+1981 | The Specials | Ghost Town
+1979 | Madness | One Step Beyond
+1980 | Madness | Baggy Trousers
+1982 | Madness | Our House
+1982 | Madness | House of Fun
+1979 | AC/DC | Highway to Hell
+1980 | AC/DC | Back in Black
+1990 | AC/DC | Thunderstruck
+1979 | Michael Jackson | Don't Stop 'Til You Get Enough
+1982 | Michael Jackson | Billie Jean
+1982 | Michael Jackson | Beat It
+1982 | Michael Jackson | Thriller
+1987 | Michael Jackson | Bad
+1987 | Michael Jackson | Smooth Criminal
+1991 | Michael Jackson | Black or White
+1995 | Michael Jackson | Earth Song
+1979 | Kool & the Gang | Ladies' Night
+1980 | Kool & the Gang | Celebration
+1980 | Joy Division | Love Will Tear Us Apart
+1983 | New Order | Blue Monday
+1980 | Diana Ross | Upside Down
+1980 | Diana Ross | I'm Coming Out
+1980 | Adam and the Ants | Antmusic
+1981 | Adam and the Ants | Prince Charming
+1981 | Adam and the Ants | Stand and Deliver
+1980 | Irene Cara | Fame | screen
+1983 | Irene Cara | Flashdance... What a Feeling | screen
+1981 | Soft Cell | Tainted Love
+1981 | The Human League | Don't You Want Me
+1981 | Phil Collins | In the Air Tonight
+1981 | Kim Wilde | Kids in America
+1981 | Journey | Don't Stop Believin'
+1981 | Bucks Fizz | Making Your Mind Up
+1981 | Shakin' Stevens | This Ole House
+1981 | Depeche Mode | Just Can't Get Enough
+1989 | Depeche Mode | Personal Jesus
+1990 | Depeche Mode | Enjoy the Silence
+1982 | Dexys Midnight Runners | Come On Eileen
+1982 | Survivor | Eye of the Tiger | screen
+1982 | Toto | Africa
+1978 | Toto | Hold the Line
+1982 | Duran Duran | Rio
+1982 | Duran Duran | Hungry Like the Wolf
+1982 | Culture Club | Do You Really Want to Hurt Me
+1983 | Culture Club | Karma Chameleon
+1982 | A Flock of Seagulls | I Ran (So Far Away)
+1982 | Joan Jett and the Blackhearts | I Love Rock 'n' Roll
+1982 | Marvin Gaye | Sexual Healing
+1982 | Yazoo | Only You
+1983 | Eurythmics | Sweet Dreams (Are Made of This)
+1983 | Bonnie Tyler | Total Eclipse of the Heart
+1984 | Bonnie Tyler | Holding Out for a Hero | screen
+1983 | Spandau Ballet | True
+1983 | Spandau Ballet | Gold
+1983 | UB40 | Red Red Wine
+1983 | Cyndi Lauper | Girls Just Want to Have Fun
+1984 | Cyndi Lauper | Time After Time
+1983 | Tina Turner | Let's Stay Together
+1984 | Tina Turner | What's Love Got to Do with It
+1989 | Tina Turner | The Best
+1970 | Ike and Tina Turner | Proud Mary
+1983 | U2 | Sunday Bloody Sunday
+1987 | U2 | With or Without You
+1987 | U2 | I Still Haven't Found What I'm Looking For
+2000 | U2 | Beautiful Day
+1984 | U2 | Pride (In the Name of Love)
+1983 | Lionel Richie | All Night Long (All Night)
+1984 | Lionel Richie | Hello
+1984 | Wham! | Wake Me Up Before You Go-Go
+1984 | George Michael | Careless Whisper
+1987 | George Michael | Faith
+1984 | Frankie Goes to Hollywood | Relax
+1984 | Frankie Goes to Hollywood | The Power of Love
+1984 | Prince | Purple Rain
+1984 | Prince | When Doves Cry
+1982 | Prince | 1999
+1986 | Prince | Kiss
+1983 | Madonna | Holiday
+1984 | Madonna | Like a Virgin
+1985 | Madonna | Into the Groove
+1986 | Madonna | Papa Don't Preach
+1989 | Madonna | Like a Prayer
+1990 | Madonna | Vogue
+1998 | Madonna | Ray of Light
+2005 | Madonna | Hung Up
+1984 | Alphaville | Forever Young
+1984 | Bronski Beat | Smalltown Boy
+1984 | Nena | 99 Luftballons
+1984 | Van Halen | Jump
+1984 | Ray Parker Jr. | Ghostbusters | screen
+1984 | Kenny Loggins | Footloose | screen
+1986 | Kenny Loggins | Danger Zone | screen
+1984 | Bryan Adams | Summer of '69
+1991 | Bryan Adams | (Everything I Do) I Do It for You | screen
+1984 | The Smiths | How Soon Is Now?
+1983 | The Smiths | This Charming Man
+1984 | Chaka Khan | I Feel for You
+1985 | a-ha | Take On Me
+1985 | Simple Minds | Don't You (Forget About Me) | screen
+1985 | Tears for Fears | Everybody Wants to Rule the World
+1984 | Tears for Fears | Shout
+1985 | Dire Straits | Money for Nothing
+1978 | Dire Straits | Sultans of Swing
+1985 | Dire Straits | Walk of Life
+1985 | Whitney Houston | How Will I Know
+1987 | Whitney Houston | I Wanna Dance with Somebody (Who Loves Me)
+1992 | Whitney Houston | I Will Always Love You | screen
+1985 | Starship | We Built This City
+1987 | Starship | Nothing's Gonna Stop Us Now | screen
+1985 | Huey Lewis and the News | The Power of Love | screen
+1985 | Katrina and the Waves | Walking on Sunshine | noyear
+1985 | Pet Shop Boys | West End Girls
+1987 | Pet Shop Boys | It's a Sin
+1987 | Pet Shop Boys | Always on My Mind
+1986 | Europe | The Final Countdown
+1986 | Bon Jovi | Livin' on a Prayer
+1986 | Bon Jovi | You Give Love a Bad Name
+1994 | Bon Jovi | Always
+2000 | Bon Jovi | It's My Life
+1986 | Peter Gabriel | Sledgehammer
+1986 | Berlin | Take My Breath Away | screen
+1986 | Chris de Burgh | The Lady in Red
+1986 | The Bangles | Walk Like an Egyptian
+1989 | The Bangles | Eternal Flame
+1986 | Run-DMC and Aerosmith | Walk This Way
+1986 | Paul Simon | You Can Call Me Al
+1986 | The Communards | Don't Leave Me This Way
+1986 | The Housemartins | Happy Hour
+1986 | Status Quo | In the Army Now
+1977 | Status Quo | Rockin' All Over the World
+1987 | Rick Astley | Never Gonna Give You Up
+1987 | Bill Medley and Jennifer Warnes | (I've Had) The Time of My Life | screen
+1987 | Guns N' Roses | Sweet Child o' Mine
+1987 | Guns N' Roses | Welcome to the Jungle
+1987 | Guns N' Roses | Paradise City
+1991 | Guns N' Roses | November Rain
+1987 | M/A/R/R/S | Pump Up the Volume
+1987 | T'Pau | China in Your Hand
+1987 | Belinda Carlisle | Heaven Is a Place on Earth
+1987 | INXS | Need You Tonight
+1987 | Def Leppard | Pour Some Sugar on Me
+1987 | Whitesnake | Here I Go Again | noyear
+1987 | The Pogues | The Irish Rover
+1987 | Kylie Minogue | I Should Be So Lucky
+1987 | Kylie Minogue | The Loco-Motion
+2000 | Kylie Minogue | Spinning Around
+2001 | Kylie Minogue | Can't Get You Out of My Head
+2023 | Kylie Minogue | Padam Padam
+1988 | Kylie Minogue and Jason Donovan | Especially for You
+1988 | The Proclaimers | I'm Gonna Be (500 Miles)
+1987 | The Proclaimers | Letter from America
+1988 | Bobby McFerrin | Don't Worry, Be Happy
+1988 | Tracy Chapman | Fast Car
+1988 | Yazz | The Only Way Is Up
+1988 | Erasure | A Little Respect
+1986 | Erasure | Sometimes
+1988 | Bomb the Bass | Beat Dis
+1988 | Salt-N-Pepa | Push It | noyear
+1993 | Salt-N-Pepa | Shoop
+1988 | Enya | Orinoco Flow
+1988 | The Beautiful South | Song for Whoever
+1996 | The Beautiful South | Rotterdam
+1989 | Black Box | Ride on Time
+1989 | The B-52's | Love Shack
+1989 | The Stone Roses | Fools Gold
+1989 | The Stone Roses | I Am the Resurrection
+1989 | Roxette | The Look
+1989 | Cher | If I Could Turn Back Time
+1998 | Cher | Believe
+1989 | Simply Red | If You Don't Know Me by Now
+1985 | Simply Red | Holding Back the Years
+1990 | Vanilla Ice | Ice Ice Baby
+1990 | MC Hammer | U Can't Touch This
+1990 | Sinéad O'Connor | Nothing Compares 2 U
+1990 | Deee-Lite | Groove Is in the Heart
+1990 | Happy Mondays | Step On
+1990 | The La's | There She Goes | noyear
+1990 | EMF | Unbelievable
+1990 | Snap! | The Power
+1992 | Snap! | Rhythm Is a Dancer
+1990 | New Kids on the Block | Step by Step
+1990 | Adamski | Killer
+1991 | R.E.M. | Losing My Religion
+1992 | R.E.M. | Everybody Hurts
+1991 | Nirvana | Smells Like Teen Spirit
+1991 | Nirvana | Come as You Are
+1991 | Metallica | Enter Sandman
+1991 | Metallica | Nothing Else Matters
+1991 | Right Said Fred | I'm Too Sexy
+1991 | Chesney Hawkes | The One and Only | screen
+1991 | James | Sit Down
+1993 | James | Laid
+1991 | The KLF | 3 a.m. Eternal | noyear
+1991 | The Prodigy | Charly
+1996 | The Prodigy | Firestarter
+1996 | The Prodigy | Breathe
+1991 | Crystal Waters | Gypsy Woman (She's Homeless)
+1991 | Red Hot Chili Peppers | Under the Bridge
+1999 | Red Hot Chili Peppers | Californication
+1992 | House of Pain | Jump Around
+1992 | Billy Ray Cyrus | Achy Breaky Heart
+1992 | Rage Against the Machine | Killing in the Name
+1992 | Radiohead | Creep
+1997 | Radiohead | Karma Police
+1992 | The Cure | Friday I'm in Love
+1987 | The Cure | Just Like Heaven
+1992 | Take That | Could It Be Magic
+1993 | Take That | Relight My Fire
+1995 | Take That | Back for Good
+2006 | Take That | Patience
+2007 | Take That | Rule the World | screen
+2008 | Take That | Greatest Day
+1992 | The Shamen | Ebeneezer Goode
+1993 | Haddaway | What Is Love
+1993 | Culture Beat | Mr. Vain
+1993 | 2 Unlimited | No Limit
+1993 | The Cranberries | Linger
+1994 | The Cranberries | Zombie
+1992 | The Cranberries | Dreams | noyear
+1993 | 4 Non Blondes | What's Up?
+1993 | Ace of Base | All That She Wants
+1993 | Ace of Base | The Sign
+1993 | Aerosmith | Cryin'
+1998 | Aerosmith | I Don't Want to Miss a Thing | screen
+1993 | Mr Blobby | Mr Blobby | christmas
+1993 | M People | Moving On Up
+1994 | M People | Search for the Hero
+1994 | D:Ream | Things Can Only Get Better | ni, noyear
+1994 | Oasis | Live Forever
+1994 | Oasis | Supersonic
+1995 | Oasis | Wonderwall
+1995 | Oasis | Don't Look Back in Anger
+1995 | Oasis | Roll with It
+1995 | Oasis | Champagne Supernova
+1994 | Blur | Girls & Boys
+1994 | Blur | Parklife
+1995 | Blur | Country House
+1997 | Blur | Song 2
+1995 | Pulp | Common People
+1995 | Pulp | Disco 2000
+1994 | Wet Wet Wet | Love Is All Around | screen
+1994 | Whigfield | Saturday Night
+1994 | Ini Kamoze | Here Comes the Hotstepper
+1994 | Green Day | Basket Case
+2004 | Green Day | American Idiot
+2004 | Green Day | Boulevard of Broken Dreams
+1994 | TLC | Waterfalls
+1999 | TLC | No Scrubs
+1994 | Corona | The Rhythm of the Night
+1994 | Boyzone | Love Me for a Reason
+1996 | Boyzone | Words
+1997 | Boyzone | Picture of You | screen
+1995 | Ash | Girl from Mars | ni
+1996 | Ash | Oh Yeah | ni
+2001 | Ash | Shining Light | ni
+2001 | Ash | Burn Baby Burn | ni
+1995 | Supergrass | Alright
+1995 | Coolio | Gangsta's Paradise | screen
+1995 | Robson & Jerome | Unchained Melody | noyear
+1995 | Edwyn Collins | A Girl Like You
+1995 | Seal | Kiss from a Rose | screen
+1995 | N-Trance | Set You Free
+1995 | Livin' Joy | Dreamer
+1995 | Shaggy | Boombastic
+2000 | Shaggy | It Wasn't Me
+1995 | Alanis Morissette | Ironic
+1995 | Alanis Morissette | You Oughta Know
+1995 | Everything but the Girl | Missing
+1996 | Spice Girls | Wannabe
+1996 | Spice Girls | Say You'll Be There
+1996 | Spice Girls | 2 Become 1
+1997 | Spice Girls | Spice Up Your Life
+1997 | Spice Girls | Who Do You Think You Are
+1997 | Spice Girls | Stop
+1996 | Baddiel, Skinner and the Lightning Seeds | Three Lions
+1996 | Manic Street Preachers | A Design for Life
+1998 | Manic Street Preachers | If You Tolerate This Your Children Will Be Next
+1996 | Ocean Colour Scene | The Day We Caught the Train
+1996 | Fugees | Killing Me Softly
+1996 | Fugees | Ready or Not
+1996 | Mark Morrison | Return of the Mack
+1996 | Los del Rio | Macarena | noyear
+1996 | Gina G | Ooh Aah... Just a Little Bit
+1996 | Jamiroquai | Virtual Insanity
+1999 | Jamiroquai | Canned Heat
+1996 | Underworld | Born Slippy .NUXX | screen
+1996 | The Cardigans | Lovefool
+1996 | Robert Miles | Children
+1995 | Faithless | Insomnia
+1996 | Backstreet Boys | Everybody (Backstreet's Back)
+1999 | Backstreet Boys | I Want It That Way
+1996 | Peter Andre | Mysterious Girl
+1997 | Aqua | Barbie Girl
+1997 | Aqua | Doctor Jones
+1997 | Hanson | MMMBop
+1997 | Chumbawamba | Tubthumping
+1997 | The Verve | Bitter Sweet Symphony
+1997 | The Verve | The Drugs Don't Work
+1997 | Robbie Williams | Angels
+1997 | Robbie Williams | Let Me Entertain You
+1998 | Robbie Williams | Millennium
+2000 | Robbie Williams | Rock DJ
+2003 | Robbie Williams | Feel
+1997 | Natalie Imbruglia | Torn
+1997 | Eternal | I Wanna Be the Only One
+1997 | Celine Dion | My Heart Will Go On | screen
+1996 | Celine Dion | It's All Coming Back to Me Now
+1997 | Shania Twain | That Don't Impress Me Much
+1997 | Shania Twain | Man! I Feel Like a Woman!
+1997 | Shania Twain | You're Still the One
+1997 | The Chemical Brothers | Block Rockin' Beats
+1999 | The Chemical Brothers | Hey Boy Hey Girl
+1997 | Daft Punk | Around the World
+2000 | Daft Punk | One More Time
+2013 | Daft Punk | Get Lucky
+1997 | Will Smith | Men in Black | screen
+1998 | Will Smith | Gettin' Jiggy wit It
+1998 | B*Witched | C'est la Vie
+1998 | Steps | 5, 6, 7, 8
+1998 | Steps | Tragedy
+1998 | Fatboy Slim | The Rockafeller Skank
+1998 | Fatboy Slim | Praise You
+1998 | Fatboy Slim | Right Here, Right Now
+1998 | The Corrs | Runaway
+2000 | The Corrs | Breathless
+1998 | Stardust | Music Sounds Better with You
+1998 | Goo Goo Dolls | Iris | screen
+1998 | Britney Spears | ...Baby One More Time
+2000 | Britney Spears | Oops!... I Did It Again
+2003 | Britney Spears | Toxic
+1998 | Christina Aguilera | Genie in a Bottle
+2002 | Christina Aguilera | Beautiful
+1998 | Vengaboys | We Like to Party! (The Vengabus)
+1999 | Vengaboys | Boom, Boom, Boom, Boom!!
+1998 | Billie | Because We Want To
+1998 | Five | When the Lights Go Out
+1999 | Five | Keep On Movin'
+1998 | Another Level | Freak Me
+1998 | Sixpence None the Richer | Kiss Me
+1998 | New Radicals | You Get What You Give
+1998 | Beastie Boys | Intergalactic
+1998 | Eagle-Eye Cherry | Save Tonight
+1997 | Divine Comedy | Something for the Weekend | ni
+1999 | The Divine Comedy | National Express | ni
+1999 | S Club 7 | Bring It All Back
+2000 | S Club 7 | Reach
+2001 | S Club 7 | Don't Stop Movin'
+1999 | Westlife | Swear It Again
+1999 | Westlife | Flying Without Wings
+2002 | Westlife | World of Our Own
+2005 | Westlife | You Raise Me Up
+1999 | Ricky Martin | Livin' la Vida Loca
+1999 | Lou Bega | Mambo No. 5 (A Little Bit of...)
+1999 | Eiffel 65 | Blue (Da Ba Dee)
+1999 | Geri Halliwell | Mi Chico Latino
+2001 | Geri Halliwell | It's Raining Men | screen
+1982 | The Weather Girls | It's Raining Men
+1999 | Destiny's Child | Say My Name
+2000 | Destiny's Child | Independent Women | screen
+2001 | Destiny's Child | Survivor
+1999 | Travis | Why Does It Always Rain on Me?
+1999 | Stereophonics | Pick a Part That's New
+2005 | Stereophonics | Dakota
+2001 | Stereophonics | Have a Nice Day
+1999 | ATB | 9 PM (Till I Come)
+1999 | Smash Mouth | All Star
+1999 | Santana | Smooth
+1999 | Basement Jaxx | Red Alert
+2001 | Basement Jaxx | Where's Your Head At
+1999 | Blink-182 | All the Small Things
+1999 | Moloko | Sing It Back
+2000 | Eminem | The Real Slim Shady
+2000 | Eminem | Stan
+2002 | Eminem | Without Me
+2002 | Eminem | Lose Yourself | screen
+2000 | *NSYNC | Bye Bye Bye
+2000 | Craig David | 7 Days
+2000 | Craig David | Fill Me In
+2000 | Sonique | It Feels So Good | noyear
+2000 | Spiller | Groovejet (If This Ain't Love)
+2000 | Baha Men | Who Let the Dogs Out
+2000 | Coldplay | Yellow
+2002 | Coldplay | The Scientist
+2002 | Coldplay | Clocks
+2005 | Coldplay | Fix You
+2008 | Coldplay | Viva la Vida
+2011 | Coldplay | Paradise
+2014 | Coldplay | A Sky Full of Stars
+2000 | OutKast | Ms. Jackson
+2003 | OutKast | Hey Ya!
+2000 | Linkin Park | In the End
+2000 | Papa Roach | Last Resort
+2000 | Wheatus | Teenage Dirtbag
+2000 | Modjo | Lady (Hear Me Tonight)
+2000 | LeAnn Rimes | Can't Fight the Moonlight | screen
+2000 | Ronan Keating | Life Is a Rollercoaster
+1999 | Ronan Keating | When You Say Nothing at All | screen
+2000 | Dido | Thank You
+2003 | Dido | White Flag
+2000 | Pink | There You Go
+2001 | Pink | Get the Party Started
+2008 | Pink | So What
+2010 | Pink | Raise Your Glass
+2001 | Hear'Say | Pure and Simple
+2001 | Atomic Kitten | Whole Again
+2001 | DJ Otzi | Hey Baby
+2001 | Gorillaz | Clint Eastwood
+2005 | Gorillaz | Feel Good Inc.
+2001 | Sophie Ellis-Bextor | Murder on the Dancefloor
+2001 | Afroman | Because I Got High
+2001 | Daniel Bedingfield | Gotta Get Thru This
+2001 | Alien Ant Farm | Smooth Criminal
+2001 | Shakira | Whenever, Wherever
+2006 | Shakira | Hips Don't Lie
+2010 | Shakira | Waka Waka (This Time for Africa)
+2001 | Missy Elliott | Get Ur Freak On
+2001 | Nickelback | How You Remind Me
+2005 | Nickelback | Rockstar | noyear
+2002 | Sugababes | Round Round
+2005 | Sugababes | Push the Button
+2000 | Sugababes | Overload
+2002 | Girls Aloud | Sound of the Underground
+2004 | Girls Aloud | Love Machine
+2008 | Girls Aloud | The Promise
+2002 | Will Young | Evergreen
+2003 | Will Young | Leave Right Now
+2002 | Gareth Gates | Unchained Melody
+2002 | Las Ketchup | The Ketchup Song (Aserejé)
+2002 | Nelly and Kelly Rowland | Dilemma
+2002 | Avril Lavigne | Complicated
+2002 | Avril Lavigne | Sk8er Boi
+2002 | Justin Timberlake | Cry Me a River
+2003 | Justin Timberlake | Rock Your Body
+2016 | Justin Timberlake | Can't Stop the Feeling! | screen
+2002 | Vanessa Carlton | A Thousand Miles
+2002 | Liberty X | Just a Little
+2002 | Snow Patrol | Run | ni, noyear
+2006 | Snow Patrol | Chasing Cars | ni
+2003 | Snow Patrol | Chocolate | ni
+2003 | Snow Patrol | Spitting Games | ni
+2006 | Snow Patrol | Signal Fire | ni
+2003 | The White Stripes | Seven Nation Army
+2003 | Beyoncé | Crazy in Love
+2008 | Beyoncé | Single Ladies (Put a Ring on It)
+2008 | Beyoncé | Halo
+2006 | Beyoncé | Irreplaceable
+2003 | The Darkness | I Believe in a Thing Called Love
+2003 | Black Eyed Peas | Where Is the Love?
+2009 | Black Eyed Peas | I Gotta Feeling
+2009 | Black Eyed Peas | Boom Boom Pow
+2003 | 50 Cent | In da Club
+2003 | Evanescence | Bring Me to Life | screen
+2003 | Busted | Year 3000
+2002 | Busted | What I Go to School For
+2003 | Blu Cantrell | Breathe
+2004 | Christina Milian | Dip It Low
+2003 | Fountains of Wayne | Stacy's Mom
+2003 | Jet | Are You Gonna Be My Girl
+2003 | Kelis | Milkshake
+2003 | Maroon 5 | This Love
+2003 | Maroon 5 | She Will Be Loved
+2011 | Maroon 5 | Moves Like Jagger
+2003 | Muse | Time Is Running Out
+2006 | Muse | Supermassive Black Hole
+2004 | The Killers | Mr. Brightside
+2004 | The Killers | Somebody Told Me
+2006 | The Killers | When You Were Young
+2008 | The Killers | Human
+2004 | Franz Ferdinand | Take Me Out
+2004 | Usher | Yeah!
+2004 | Usher | Burn
+2004 | McFly | Five Colours in Her Hair
+2005 | McFly | All About You
+2004 | Natasha Bedingfield | Unwritten
+2004 | Natasha Bedingfield | These Words
+2004 | Scissor Sisters | Take Your Mama
+2006 | Scissor Sisters | I Don't Feel Like Dancin'
+2004 | Keane | Somewhere Only We Know
+2004 | O-Zone | Dragostea Din Tei
+2004 | Eric Prydz | Call on Me
+2004 | Peter Kay | Is This the Way to Amarillo
+1971 | Tony Christie | (Is This the Way to) Amarillo
+2004 | Gwen Stefani | What You Waiting For?
+1995 | No Doubt | Don't Speak
+2005 | Kaiser Chiefs | I Predict a Riot
+2007 | Kaiser Chiefs | Ruby
+2005 | James Blunt | You're Beautiful
+2005 | Arctic Monkeys | I Bet You Look Good on the Dancefloor
+2006 | Arctic Monkeys | When the Sun Goes Down
+2013 | Arctic Monkeys | Do I Wanna Know?
+2005 | Kelly Clarkson | Since U Been Gone
+2011 | Kelly Clarkson | Stronger (What Doesn't Kill You)
+2005 | Kanye West | Gold Digger
+2007 | Kanye West | Stronger
+2005 | The Pussycat Dolls | Don't Cha
+2005 | Rihanna | Pon de Replay
+2007 | Rihanna | Umbrella
+2007 | Rihanna | Don't Stop the Music
+2010 | Rihanna | Only Girl (In the World)
+2011 | Rihanna | We Found Love
+2012 | Rihanna | Diamonds
+2005 | Foo Fighters | Best of You
+1997 | Foo Fighters | Everlong
+2002 | Foo Fighters | Times Like These
+2005 | KT Tunstall | Black Horse and the Cherry Tree
+2005 | KT Tunstall | Suddenly I See
+2005 | Daniel Powter | Bad Day
+2005 | Bodyrockers | I Like the Way
+2005 | Crazy Frog | Axel F
+2005 | Fall Out Boy | Sugar, We're Goin Down
+2005 | Chris Brown | Run It!
+2006 | Amy Winehouse | Rehab
+2006 | Amy Winehouse | Back to Black
+2007 | Mark Ronson and Amy Winehouse | Valerie
+2006 | Lily Allen | Smile
+2008 | Lily Allen | The Fear
+2006 | Gnarls Barkley | Crazy
+2006 | Nelly Furtado | Maneater
+2006 | Nelly Furtado | Promiscuous
+2000 | Nelly Furtado | I'm Like a Bird
+2006 | Leona Lewis | A Moment Like This
+2007 | Leona Lewis | Bleeding Love
+2006 | My Chemical Romance | Welcome to the Black Parade
+2006 | Panic! at the Disco | I Write Sins Not Tragedies
+2005 | The Fray | How to Save a Life
+2006 | The Fratellis | Chelsea Dagger
+2006 | The Kooks | Naïve
+2006 | The Feeling | Fill My Little World
+2006 | Razorlight | America
+2006 | Corinne Bailey Rae | Put Your Records On
+2006 | Paolo Nutini | Last Request
+2006 | Sandi Thom | I Wish I Was a Punk Rocker (With Flowers in My Hair)
+2006 | Bob Sinclar | World, Hold On
+2006 | Take That | Shine
+2006 | Fedde Le Grand | Put Your Hands Up for Detroit
+2007 | Mika | Grace Kelly
+2007 | Timbaland and OneRepublic | Apologize
+2013 | OneRepublic | Counting Stars
+2006 | Plain White T's | Hey There Delilah
+2007 | Avril Lavigne | Girlfriend
+2007 | Alicia Keys | No One
+2001 | Alicia Keys | Fallin'
+2007 | Soulja Boy | Crank That (Soulja Boy)
+2007 | Adele | Chasing Pavements
+2010 | Adele | Rolling in the Deep
+2011 | Adele | Someone Like You
+2012 | Adele | Skyfall | screen
+2015 | Adele | Hello
+2021 | Adele | Easy on Me
+2007 | Duffy | Mercy
+2007 | Estelle and Kanye West | American Boy
+2007 | MGMT | Kids | noyear
+2008 | MGMT | Electric Feel
+2007 | The Wombats | Let's Dance to Joy Division
+2008 | Kings of Leon | Sex on Fire
+2008 | Kings of Leon | Use Somebody
+2008 | Katy Perry | I Kissed a Girl
+2008 | Katy Perry | Hot n Cold
+2010 | Katy Perry | California Gurls
+2010 | Katy Perry | Firework
+2010 | Katy Perry | Teenage Dream
+2013 | Katy Perry | Roar
+2008 | Lady Gaga | Just Dance
+2008 | Lady Gaga | Poker Face
+2009 | Lady Gaga | Bad Romance
+2009 | Lady Gaga | Paparazzi
+2011 | Lady Gaga | Born This Way
+2018 | Lady Gaga and Bradley Cooper | Shallow | screen
+2008 | Flo Rida | Low
+2008 | Dizzee Rascal | Dance wiv Me
+2009 | Dizzee Rascal | Bonkers
+2008 | The Script | The Man Who Can't Be Moved
+2008 | The Script | Breakeven
+2012 | The Script | Hall of Fame
+2008 | The Ting Tings | That's Not My Name
+2008 | Elbow | One Day Like This
+2008 | Taylor Swift | Love Story
+2008 | Taylor Swift | You Belong with Me
+2014 | Taylor Swift | Shake It Off
+2014 | Taylor Swift | Blank Space
+2019 | Taylor Swift | Cruel Summer
+2022 | Taylor Swift | Anti-Hero
+2008 | Jason Mraz | I'm Yours
+2008 | Alexandra Burke | Hallelujah
+2008 | Empire of the Sun | Walking on a Dream
+2009 | Florence and the Machine | You've Got the Love
+2008 | Florence and the Machine | Dog Days Are Over
+2009 | Cheryl Cole | Fight for This Love
+2009 | JLS | Beat Again
+2009 | La Roux | In for the Kill
+2009 | La Roux | Bulletproof
+2009 | Lily Allen | Not Fair
+2009 | Jay-Z and Alicia Keys | Empire State of Mind
+2009 | Kesha | Tik Tok
+2009 | David Guetta and Akon | Sexy Chick
+2011 | David Guetta and Sia | Titanium
+2009 | Owl City | Fireflies
+2009 | Miley Cyrus | Party in the U.S.A.
+2013 | Miley Cyrus | Wrecking Ball
+2023 | Miley Cyrus | Flowers
+2009 | Mumford & Sons | Little Lion Man
+2009 | Mumford & Sons | The Cave
+2012 | Mumford & Sons | I Will Wait
+2009 | Train | Hey, Soul Sister
+2009 | Edward Maya | Stereo Love
+2010 | Bruno Mars | Just the Way You Are
+2010 | Bruno Mars | Grenade
+2012 | Bruno Mars | Locked Out of Heaven
+2024 | Rosé and Bruno Mars | APT.
+2010 | CeeLo Green | Forget You
+2010 | Tinie Tempah | Pass Out
+2010 | Plan B | She Said
+2010 | Yolanda Be Cool and DCUP | We No Speak Americano
+2010 | Swedish House Mafia | One
+2012 | Swedish House Mafia | Don't You Worry Child
+2010 | Example | Kickstarts
+2010 | Two Door Cinema Club | What You Know | ni
+2010 | Two Door Cinema Club | Something Good Can Work | ni
+2010 | Two Door Cinema Club | Undercover Martyn | ni
+2012 | Two Door Cinema Club | Sleep Alone | ni
+2010 | Robyn | Dancing on My Own
+2010 | Justin Bieber | Baby
+2015 | Justin Bieber | Sorry
+2015 | Justin Bieber | Love Yourself
+2010 | Nicki Minaj | Super Bass
+2012 | Nicki Minaj | Starships
+2011 | LMFAO | Party Rock Anthem
+2011 | LMFAO | Sexy and I Know It
+2011 | Jessie J | Price Tag
+2011 | Ed Sheeran | The A Team
+2014 | Ed Sheeran | Sing
+2014 | Ed Sheeran | Thinking Out Loud
+2017 | Ed Sheeran | Shape of You
+2017 | Ed Sheeran | Galway Girl
+2017 | Ed Sheeran | Perfect | noyear
+2017 | Ed Sheeran | Castle on the Hill
+2021 | Ed Sheeran | Bad Habits
+2011 | One Direction | What Makes You Beautiful
+2013 | One Direction | Story of My Life
+2013 | One Direction | Best Song Ever
+2011 | Gotye | Somebody That I Used to Know
+2011 | Foster the People | Pumped Up Kicks
+2011 | Avicii | Levels
+2013 | Avicii | Wake Me Up
+2013 | Avicii | Hey Brother
+2011 | Carly Rae Jepsen | Call Me Maybe
+2011 | Lana Del Rey | Video Games
+2011 | Olly Murs | Heart Skips a Beat
+2012 | Olly Murs | Troublemaker
+2011 | Christina Perri | A Thousand Years | screen
+2011 | Fun. | We Are Young
+2012 | PSY | Gangnam Style
+2012 | Macklemore & Ryan Lewis | Thrift Shop
+2012 | Macklemore & Ryan Lewis | Can't Hold Us
+2012 | Icona Pop | I Love It
+2012 | Emeli Sandé | Next to Me
+2012 | Imagine Dragons | Radioactive
+2017 | Imagine Dragons | Believer
+2017 | Imagine Dragons | Thunder
+2012 | The Lumineers | Ho Hey
+2012 | Rudimental | Feel the Love
+2012 | Bastille | Pompeii
+2012 | Passenger | Let Her Go
+2012 | Baauer | Harlem Shake
+2013 | Robin Thicke | Blurred Lines
+2013 | Pharrell Williams | Happy | screen
+2013 | Lorde | Royals
+2013 | Ylvis | The Fox (What Does the Fox Say?)
+2013 | John Newman | Love Me Again
+2013 | Ellie Goulding | Burn
+2015 | Ellie Goulding | Love Me like You Do | screen
+2013 | Naughty Boy and Sam Smith | La La La
+2014 | Sam Smith | Stay with Me
+2015 | Sam Smith | Writing's on the Wall | screen
+2013 | Hozier | Take Me to Church
+2024 | Hozier | Too Sweet
+2013 | Kodaline | All I Want
+2013 | John Legend | All of Me
+2013 | Clean Bandit | Rather Be
+2016 | Clean Bandit | Rockabye
+2013 | Idina Menzel | Let It Go | screen
+2014 | Mark Ronson and Bruno Mars | Uptown Funk
+2014 | Meghan Trainor | All About That Bass
+2014 | Sia | Chandelier
+2014 | George Ezra | Budapest
+2018 | George Ezra | Shotgun
+2018 | George Ezra | Paradise
+2014 | Vance Joy | Riptide
+2014 | Ariana Grande | Problem
+2018 | Ariana Grande | Thank U, Next
+2014 | Walk the Moon | Shut Up and Dance
+2014 | Hozier | Someone New
+2014 | James Bay | Hold Back the River
+2014 | Echosmith | Cool Kids
+2015 | Major Lazer | Lean On
+2015 | Drake | Hotline Bling
+2016 | Drake | One Dance
+2018 | Drake | God's Plan
+2015 | Little Mix | Black Magic
+2016 | Little Mix | Shout Out to My Ex
+2011 | Little Mix | Wings | noyear
+2015 | Jess Glynne | Hold My Hand
+2015 | The Weeknd | Can't Feel My Face
+2016 | The Weeknd | Starboy
+2019 | The Weeknd | Blinding Lights
+2015 | Lukas Graham | 7 Years
+2015 | Twenty One Pilots | Stressed Out
+2015 | Sigala | Easy Love
+2015 | DNCE | Cake by the Ocean
+2016 | The Chainsmokers | Closer
+2016 | Rag'n'Bone Man | Human
+2016 | James Arthur | Say You Won't Let Go
+2016 | Zara Larsson | Lush Life
+2017 | Luis Fonsi | Despacito
+2017 | Camila Cabello | Havana
+2019 | Shawn Mendes and Camila Cabello | Señorita
+2017 | Dua Lipa | New Rules
+2019 | Dua Lipa | Don't Start Now
+2020 | Dua Lipa | Levitating
+2017 | Post Malone | Rockstar
+2018 | Post Malone and Swae Lee | Sunflower | screen
+2017 | Kendrick Lamar | Humble
+2024 | Kendrick Lamar | Not Like Us
+2017 | Hugh Jackman and the cast of The Greatest Showman | The Greatest Show | screen
+2017 | Keala Settle | This Is Me | screen
+2017 | Portugal. The Man | Feel It Still
+2017 | Marshmello and Bastille | Happier
+2018 | Lewis Capaldi | Someone You Loved
+2019 | Lewis Capaldi | Before You Go
+2018 | Dermot Kennedy | Power Over Me
+2018 | Calvin Harris and Dua Lipa | One Kiss
+2007 | Calvin Harris | Acceptable in the 80s
+2011 | Calvin Harris | Feel So Close
+2018 | Billie Eilish | When the Party's Over
+2019 | Billie Eilish | Bad Guy
+2023 | Billie Eilish | What Was I Made For? | screen
+2024 | Billie Eilish | Birds of a Feather
+2019 | Lil Nas X | Old Town Road
+2019 | Lizzo | Juice
+2017 | Lizzo | Truth Hurts | noyear
+2019 | Harry Styles | Watermelon Sugar
+2017 | Harry Styles | Sign of the Times
+2022 | Harry Styles | As It Was
+2019 | Tones and I | Dance Monkey | noyear
+2019 | Stormzy | Vossi Bop
+2019 | Joel Corry | Head & Heart
+2019 | Nathan Evans | Wellerman
+2020 | Cardi B | WAP
+2020 | BTS | Dynamite
+2020 | Glass Animals | Heat Waves
+2021 | Olivia Rodrigo | Drivers License
+2021 | Olivia Rodrigo | Good 4 U
+2021 | Måneskin | I Wanna Be Your Slave
+2021 | Sam Fender | Seventeen Going Under
+2019 | CKay | Love Nwantiti | noyear
+2021 | Elton John and Dua Lipa | Cold Heart
+2021 | Cast of Encanto | We Don't Talk About Bruno | screen
+2022 | Sam Ryder | Space Man
+2022 | LF System | Afraid to Feel
+2022 | Lizzo | About Damn Time
+2022 | David Guetta and Bebe Rexha | I'm Good (Blue)
+2022 | Raye | Escapism
+2023 | Raye | Prada
+2023 | Dave and Central Cee | Sprinter
+2023 | Noah Kahan | Stick Season
+2023 | Sabrina Carpenter | Nonsense
+2024 | Sabrina Carpenter | Espresso
+2024 | Sabrina Carpenter | Please Please Please
+2024 | Chappell Roan | Good Luck, Babe!
+2020 | Chappell Roan | Pink Pony Club | noyear
+2024 | Charli XCX | 360
+2024 | Benson Boone | Beautiful Things
+2024 | Teddy Swims | Lose Control
+2024 | Shaboozey | A Bar Song (Tipsy)
+2024 | Beyoncé | Texas Hold 'Em
+2025 | Lola Young | Messy
+2025 | Alex Warren | Ordinary
+2025 | HUNTR/X | Golden | screen
+1942 | Bing Crosby | White Christmas | christmas
+1957 | Bobby Helms | Jingle Bell Rock | christmas
+1958 | Brenda Lee | Rockin' Around the Christmas Tree | christmas
+1961 | Nat King Cole | The Christmas Song | christmas
+1963 | Andy Williams | It's the Most Wonderful Time of the Year | christmas
+1963 | Darlene Love | Christmas (Baby Please Come Home) | christmas
+1963 | The Ronettes | Sleigh Ride | christmas
+1970 | José Feliciano | Feliz Navidad | christmas
+1971 | John Lennon and Yoko Ono | Happy Xmas (War Is Over) | christmas
+1973 | Slade | Merry Xmas Everybody | christmas
+1973 | Wizzard | I Wish It Could Be Christmas Everyday | christmas
+1974 | Mud | Lonely This Christmas | christmas
+1974 | Showaddywaddy | Hey Mister Christmas | christmas
+1974 | The Wombles | Wombling Merry Christmas | christmas
+1975 | Greg Lake | I Believe in Father Christmas | christmas
+1976 | Johnny Mathis | When a Child Is Born | christmas
+1977 | Bing Crosby and David Bowie | Peace on Earth / Little Drummer Boy | christmas
+1978 | Boney M. | Mary's Boy Child / Oh My Lord | christmas
+1979 | Paul McCartney | Wonderful Christmastime | christmas
+1980 | Jona Lewie | Stop the Cavalry | christmas
+1981 | The Waitresses | Christmas Wrapping | christmas
+1982 | David Essex | A Winter's Tale | christmas
+1983 | The Pretenders | 2000 Miles | christmas
+1984 | Band Aid | Do They Know It's Christmas? | christmas
+1984 | Wham! | Last Christmas | christmas
+1984 | Queen | Thank God It's Christmas | christmas
+1985 | Aled Jones | Walking in the Air | christmas, screen
+1985 | Shakin' Stevens | Merry Christmas Everyone | christmas
+1985 | Bruce Springsteen | Santa Claus Is Comin' to Town | christmas
+1987 | The Pogues and Kirsty MacColl | Fairytale of New York | christmas
+1987 | Mel & Kim | Rockin' Around the Christmas Tree | christmas
+1988 | Chris Rea | Driving Home for Christmas | christmas
+1988 | Cliff Richard | Mistletoe and Wine | christmas
+1990 | Cliff Richard | Saviour's Day | christmas
+1994 | East 17 | Stay Another Day | christmas
+1994 | Mariah Carey | All I Want for Christmas Is You | christmas
+2003 | The Darkness | Christmas Time (Don't Let the Bells End) | christmas
+2011 | Michael Bublé | It's Beginning to Look a Lot Like Christmas | christmas
+2011 | Justin Bieber | Mistletoe | christmas
+2013 | Kelly Clarkson | Underneath the Tree | christmas
+2013 | Leona Lewis | One More Sleep | christmas
+2014 | Ariana Grande | Santa Tell Me | christmas
+2017 | Sia | Snowman | christmas
+2021 | Ed Sheeran and Elton John | Merry Christmas | christmas
+1959 | Cliff Richard | Living Doll
+1963 | Cliff Richard | Summer Holiday | screen
+1968 | Cliff Richard | Congratulations
+1979 | Cliff Richard | We Don't Talk Anymore
+1976 | Bonnie Tyler | It's a Heartache
+2009 | Paloma Faith | New York
+2014 | Paloma Faith | Only Love Can Hurt Like This
+1990 | Mariah Carey | Vision of Love
+1995 | Mariah Carey | Fantasy
+1991 | Boyz II Men | End of the Road
+1998 | Brandy and Monica | The Boy Is Mine
+1999 | Jennifer Lopez | If You Had My Love
+2001 | Jennifer Lopez | Jenny from the Block
+2010 | Michael Bublé | Haven't Met You Yet

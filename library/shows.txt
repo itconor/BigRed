@@ -1,4 +1,4 @@
-# Shows clips can come from:  Folder on the server | Categories | F family, A grown-ups | Series | Title to show, if different
+# Shows clips can come from:  Folder on the server | Categories | F family, A grown-ups | Series | Title to show, if different | (blank) | Other names files might have (split by ;)
 Aladdin|Cartoons on TV,TV Shows|F||
 Buzz Lightyear of Star Command|Cartoons on TV|F||
 DuckTales|Cartoons on TV,TV Shows|F|duck|
@@ -16,13 +16,13 @@ My Adventures with Superman|Cartoons on TV|F||
 Star Trek - The Next Generation|TV Shows,Space and Sci-Fi|F|trek|Star Trek: The Next Generation
 Star Trek - Strange New Worlds|TV Shows,Space and Sci-Fi|F|trek|Star Trek: Strange New Worlds
 Star Trek - Enterprise|TV Shows,Space and Sci-Fi|F|trek|Star Trek: Enterprise
-Doctor Who (2023)|TV Shows,Space and Sci-Fi|F||Doctor Who
+Doctor Who (2023)|TV Shows,Space and Sci-Fi|F|who|Doctor Who
 Quantum Leap|TV Shows,Space and Sci-Fi|F||
 Quincy, M.E|TV Shows|F||Quincy
-The Mandalorian|TV Shows,Space and Sci-Fi|F||
+The Mandalorian|TV Shows,Space and Sci-Fi|F|starwars|
 The Orville|TV Shows,Space and Sci-Fi|F||
 The Lord of the Rings - The Rings of Power|TV Shows,Wizards and Quests|F||The Rings of Power
-Avatar - The Last Airbender (2024)|TV Shows|F||Avatar: The Last Airbender
+Avatar - The Last Airbender (2024)|TV Shows|F|avatar|Avatar: The Last Airbender
 Honey, I Shrunk the Kids - The TV Show|TV Shows|F||Honey, I Shrunk the Kids
 The Traitors|TV Shows|F|traitors|
 The Rookie|TV Shows|F||
@@ -32,3 +32,231 @@ Reacher|TV Shows|A||
 The Last of Us|TV Shows|A||
 Fallout|TV Shows,Space and Sci-Fi|A||
 Only Murders in the Building|TV Shows|A||
+# Popular titles
+The Simpsons|Cartoons on TV,TV Shows|F|simpsons
+South Park|Cartoons on TV,TV Shows|A|
+SpongeBob SquarePants|Cartoons on TV|F|
+Scooby-Doo, Where Are You!|Cartoons on TV|F|scooby|||Scooby-Doo Where Are You;Scooby-Doo
+Tom and Jerry|Cartoons on TV|F||||Tom & Jerry;The Tom and Jerry Show
+The Flintstones|Cartoons on TV|F|
+Looney Tunes|Cartoons on TV|F|
+Batman - The Animated Series|Cartoons on TV|F|batman|Batman: The Animated Series
+Teenage Mutant Ninja Turtles|Cartoons on TV|F|turtles|||Teenage Mutant Hero Turtles
+The Transformers|Cartoons on TV|F||||Transformers
+ThunderCats|Cartoons on TV|F|
+He-Man and the Masters of the Universe|Cartoons on TV|F||||He-Man
+Pokemon|Cartoons on TV|F|
+Dragon Ball Z|Cartoons on TV|F|
+Ben 10|Cartoons on TV|F|
+Avatar - The Last Airbender|Cartoons on TV|F|avatar|Avatar: The Last Airbender
+Phineas and Ferb|Cartoons on TV|F|
+Gravity Falls|Cartoons on TV|F|
+Adventure Time|Cartoons on TV|F|
+The Powerpuff Girls|Cartoons on TV|F|
+Dexter's Laboratory|Cartoons on TV|F|
+Johnny Bravo|Cartoons on TV|F|
+Courage the Cowardly Dog|Cartoons on TV|F|
+Rugrats|Cartoons on TV|F|
+Hey Arnold!|Cartoons on TV|F|
+The Fairly OddParents|Cartoons on TV|F|
+Kim Possible|Cartoons on TV|F|
+Recess|Cartoons on TV|F|
+Danger Mouse|Cartoons on TV|F|
+Peppa Pig|Cartoons on TV|F|
+Bluey|Cartoons on TV|F|bluey
+PAW Patrol|Cartoons on TV|F|
+Postman Pat|Cartoons on TV|F|
+Fireman Sam|Cartoons on TV|F|
+Thomas & Friends|Cartoons on TV|F||||Thomas the Tank Engine;Thomas the Tank Engine & Friends
+Shaun the Sheep|Cartoons on TV|F|
+Bob the Builder|Cartoons on TV|F|
+Miraculous - Tales of Ladybug & Cat Noir|Cartoons on TV|F||Miraculous: Tales of Ladybug & Cat Noir||Miraculous Ladybug;Miraculous
+Bob's Burgers|Cartoons on TV,TV Shows|A|
+King of the Hill|Cartoons on TV,TV Shows|A|
+BoJack Horseman|Cartoons on TV,TV Shows|A|
+Star Wars - The Clone Wars|Cartoons on TV,Space and Sci-Fi|F|starwars|Star Wars: The Clone Wars
+Star Wars Rebels|Cartoons on TV,Space and Sci-Fi|F|starwars
+Friends|TV Shows|F|
+Frasier|TV Shows|F|
+Cheers|TV Shows|F|
+Seinfeld|TV Shows|F|
+The Big Bang Theory|TV Shows|F|bigbang
+Young Sheldon|TV Shows|F|bigbang
+How I Met Your Mother|TV Shows|F|
+Two and a Half Men|TV Shows|A|
+Modern Family|TV Shows|F|
+The Office (US)|TV Shows|A|office|||The Office US;The Office
+The Office (UK)|TV Shows|A|office|||The Office UK
+Parks and Recreation|TV Shows|F|
+Brooklyn Nine-Nine|TV Shows|F|
+Community|TV Shows|F|
+Scrubs|TV Shows|F|
+Malcolm in the Middle|TV Shows|F|
+The Fresh Prince of Bel-Air|TV Shows|F||||The Fresh Prince
+Full House|TV Shows|F|
+Home Improvement|TV Shows|F|
+New Girl|TV Shows|F|
+The Good Place|TV Shows|F|
+Schitt's Creek|TV Shows|A|
+Ted Lasso|TV Shows|A|
+Arrested Development|TV Shows|A|
+Curb Your Enthusiasm|TV Shows|A|
+Sex and the City|TV Shows|A|
+Desperate Housewives|TV Shows|A|
+Gilmore Girls|TV Shows|F|
+Glee|TV Shows|F|
+Gossip Girl|TV Shows|A|
+Hannah Montana|TV Shows|F|
+Wizards of Waverly Place|TV Shows,Wizards and Quests|F|
+Baywatch|TV Shows|F|
+Knight Rider|TV Shows|F|
+The A-Team|TV Shows|F|
+MacGyver|TV Shows|F|
+Magnum, P.I|TV Shows|F||||Magnum PI
+Miami Vice|TV Shows|A|
+The Dukes of Hazzard|TV Shows|F|
+Columbo|TV Shows|F|
+Murder, She Wrote|TV Shows|F|
+Only Fools and Horses|TV Shows|F|
+Fawlty Towers|TV Shows|F|
+Blackadder|TV Shows|F||||The Black Adder
+Dad's Army|TV Shows|F|
+'Allo 'Allo!|TV Shows|F|
+Mr. Bean|TV Shows|F|
+Red Dwarf|TV Shows,Space and Sci-Fi|F|
+Father Ted|TV Shows|A|
+Derry Girls|TV Shows|A|
+Mrs. Brown's Boys|TV Shows|A|
+The IT Crowd|TV Shows|A|
+The Inbetweeners|TV Shows|A|
+Gavin & Stacey|TV Shows|A|
+Peep Show|TV Shows|A|
+Miranda|TV Shows|F|
+Outnumbered|TV Shows|F|
+The Vicar of Dibley|TV Shows|F|
+Keeping Up Appearances|TV Shows|F|
+One Foot in the Grave|TV Shows|F|
+Last of the Summer Wine|TV Shows|F|
+Open All Hours|TV Shows|F|
+Porridge|TV Shows|F|
+Absolutely Fabulous|TV Shows|A|
+Spaced|TV Shows|A|
+Ghosts|TV Shows|F|ghosts
+Not Going Out|TV Shows|A|
+Top Gear|TV Shows|F|topgear
+The Grand Tour|TV Shows|A|topgear
+Clarkson's Farm|TV Shows|A|topgear
+Sherlock|TV Shows|F|
+Downton Abbey|TV Shows|F|
+Call the Midwife|TV Shows|F|
+Line of Duty|TV Shows|A|
+Luther|TV Shows|A|
+Peaky Blinders|TV Shows|A|
+Midsomer Murders|TV Shows|F|
+Death in Paradise|TV Shows|F|
+Doc Martin|TV Shows|F|
+Bridgerton|TV Shows|A|
+The Crown|TV Shows|A|
+Merlin|TV Shows,Wizards and Quests|F|
+Robin Hood|TV Shows|F|
+Bodyguard|TV Shows|A|
+Broadchurch|TV Shows|A|
+Skins|TV Shows|A|
+Misfits|TV Shows,Space and Sci-Fi|A|
+Torchwood|TV Shows,Space and Sci-Fi|A|
+Doctor Who (2005)|TV Shows,Space and Sci-Fi|F|who
+Doctor Who (1963)|TV Shows,Space and Sci-Fi|F|who
+Firefly|TV Shows,Space and Sci-Fi|F|
+Battlestar Galactica|TV Shows,Space and Sci-Fi|A|
+Stargate SG-1|TV Shows,Space and Sci-Fi|F|stargate
+Stargate Atlantis|TV Shows,Space and Sci-Fi|F|stargate
+Star Trek|TV Shows,Space and Sci-Fi|F|trek|||Star Trek The Original Series
+Star Trek - Deep Space Nine|TV Shows,Space and Sci-Fi|F|trek|Star Trek: Deep Space Nine
+Star Trek - Voyager|TV Shows,Space and Sci-Fi|F|trek|Star Trek: Voyager
+Star Trek - Discovery|TV Shows,Space and Sci-Fi|A|trek|Star Trek: Discovery
+Star Trek - Picard|TV Shows,Space and Sci-Fi|A|trek|Star Trek: Picard
+The X-Files|TV Shows,Space and Sci-Fi|A||||X-Files
+Lost|TV Shows,Space and Sci-Fi|F|
+Heroes|TV Shows,Space and Sci-Fi|A|
+Stranger Things|TV Shows,Space and Sci-Fi|A|
+Black Mirror|TV Shows,Space and Sci-Fi|A|
+Westworld|TV Shows,Space and Sci-Fi|A|
+Andor|TV Shows,Space and Sci-Fi|F|starwars|||Star Wars Andor
+The Book of Boba Fett|TV Shows,Space and Sci-Fi|F|starwars
+Obi-Wan Kenobi|TV Shows,Space and Sci-Fi|F|starwars
+Ahsoka|TV Shows,Space and Sci-Fi|F|starwars|||Star Wars Ahsoka
+WandaVision|TV Shows|F|mcu
+Loki|TV Shows,Space and Sci-Fi|F|mcu
+The Falcon and the Winter Soldier|TV Shows|F|mcu
+Hawkeye|TV Shows|F|mcu
+Moon Knight|TV Shows|A|mcu
+Ms. Marvel|TV Shows|F|mcu
+She-Hulk - Attorney at Law|TV Shows|F|mcu|She-Hulk: Attorney at Law
+Daredevil|TV Shows|A|mcu|||Marvel's Daredevil
+The Flash|TV Shows|F|arrow
+Arrow|TV Shows|A|arrow
+Supergirl|TV Shows|F|arrow
+Smallville|TV Shows|F|superman
+Lois & Clark - The New Adventures of Superman|TV Shows|F|superman|Lois & Clark: The New Adventures of Superman||The New Adventures of Superman
+Gotham|TV Shows|A|batman
+Batman|TV Shows|F|batman
+Wonder Woman|TV Shows|F|
+The Incredible Hulk|TV Shows|F|
+The Boys|TV Shows|A|
+Buffy the Vampire Slayer|TV Shows,Wizards and Quests|A|buffy
+Angel|TV Shows,Wizards and Quests|A|buffy
+Charmed|TV Shows,Wizards and Quests|F|
+Supernatural|TV Shows,Wizards and Quests|A|
+The Vampire Diaries|TV Shows|A|
+Teen Wolf|TV Shows|A|
+Once Upon a Time|TV Shows,Wizards and Quests|F|
+Game of Thrones|TV Shows,Wizards and Quests|A|thrones
+House of the Dragon|TV Shows,Wizards and Quests|A|thrones
+The Witcher|TV Shows,Wizards and Quests|A|
+The Sandman|TV Shows,Wizards and Quests|A|
+Percy Jackson and the Olympians|TV Shows,Wizards and Quests|F|
+Outlander|TV Shows|A|
+Vikings|TV Shows|A|
+The Walking Dead|TV Shows|A|
+Wednesday|TV Shows,Wizards and Quests|F|
+American Horror Story|TV Shows|A|
+Breaking Bad|TV Shows|A|bad
+Better Call Saul|TV Shows|A|bad
+The Sopranos|TV Shows|A|
+The Wire|TV Shows|A|
+24|TV Shows|A|
+Prison Break|TV Shows|A|
+House|TV Shows|F||||House MD;House M.D
+ER|TV Shows|A|
+CSI - Crime Scene Investigation|TV Shows|A|csi|CSI: Crime Scene Investigation||CSI
+CSI - Miami|TV Shows|A|csi|CSI: Miami
+NCIS|TV Shows|F|
+Bones|TV Shows|A|
+Castle|TV Shows|F|
+Criminal Minds|TV Shows|A|
+Law & Order|TV Shows|F||||Law and Order
+Dexter|TV Shows|A|
+The Mentalist|TV Shows|F|
+Suits|TV Shows|F|
+Mad Men|TV Shows|A|
+Succession|TV Shows|A|
+Squid Game|TV Shows|A|
+Money Heist|TV Shows|A||||La Casa de Papel
+Cobra Kai|TV Shows|A|
+Yellowstone|TV Shows|A|
+The Bear|TV Shows|A|
+Severance|TV Shows,Space and Sci-Fi|A|
+Slow Horses|TV Shows|A|
+Rivals|TV Shows|A|
+Baby Reindeer|TV Shows|A|
+Chernobyl|TV Shows|A|
+Band of Brothers|TV Shows|A|
+Gladiators|TV Shows|F|
+Taskmaster|TV Shows|A|
+The Great British Bake Off|TV Shows|F||||The Great British Baking Show
+Strictly Come Dancing|TV Shows|F|
+MythBusters|TV Shows|F|
+Planet Earth|TV Shows|F|earth
+Blue Planet II|TV Shows|F|earth
+Heartstopper|TV Shows|F|
+Emily in Paris|TV Shows|A|

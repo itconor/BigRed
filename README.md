@@ -40,7 +40,7 @@ The first phone to join is the captain and has the same controls in its menu.
 - Open Trivia DB (Setup button): CC BY-SA 4.0, opentdb.com
 - `data/charts.json`: UK chart weeks exported from The Dial. Private: don't publish it.
 - Film and TV clips: see below
-- Music: Setup, then scan a folder of tagged songs
+- Music: Setup, then **Find my music**. Tags are used first, then file names like `Artist - Title`, then folders. A folder called `90s` puts its songs in that decade. In Docker, set `MUSIC_DIR` in `.env`; it is mounted read-only. With no music, the game still asks written questions from `library/songs.txt`
 
 `data/` holds settings, chart data and the list of asked questions, and is never committed.
 For home use. Keep it off the public internet.
@@ -49,13 +49,15 @@ For home use. Keep it off the public internet.
 Every three questions somebody picks from four categories. Setup (or the captain's menu, before a game) decides who: last place, the last round's winner, or a vote.
 
 ## Film and TV clips
-`library/films.txt` and `library/shows.txt` list what clips can come from, with categories and whether it's for grown-ups. Those stay out of the game unless Setup lets them in. Folder names must match yours.
+The game cuts its own short clips from films and shows you already have. No clips come with it: you're responsible for the films you use, and the clips are for your own home, not for sharing.
 
-To cut the clips (needs Python 3 and ffmpeg here, and ffmpeg on the server):
+1. Install [FFmpeg](https://ffmpeg.org) on the game machine. (Docker: it's included. Set `FILMS_DIR` and `TV_DIR` in `.env`, then use `/films` and `/tv` below.)
+2. In Setup, enter your folders and press **Find my films**. File names can be messy (`Grease.1978.1080p.mkv`), but the year matters: names without one are listed for you to check.
+3. Press **Make clips**. It works quietly in the background and waits while a game is on.
 
-    python3 tools/make-clips.py --host user@server --films /path/to/movies --tv /path/to/tv
+Your films are only ever read. `library/films.txt` and `library/shows.txt` list the titles the game knows, with categories, other names, and whether they're for grown-ups. Those stay out unless Setup lets them in. Add a line to add a title, then restart the game.
 
-It only reads from the server, at low priority, and saves to `data/clips`. Run it again after adding titles: it makes only what's missing. Leave out `--host` if the films are on this machine.
+If the films are on another machine, `tools/make-clips.py --host user@server --films /path --tv /path` does the same over ssh (needs Python 3; folder names must match the lists exactly).
 
 ## The host
 Lines are in `host/lines.txt`, and names that need help being said right are in `host/names.txt`. The local voice (Kokoro, Apache 2.0) downloads about 92 MB the first time, then works offline.
@@ -65,3 +67,9 @@ Clips are kept in `data/voice`; copy the `data` folder to move them (it also hol
 
 ## Tests
 `npm test`
+
+## The look
+
+The TV draws a 3D studio with three.js (MIT). If the browser can't, or you open `/tv?flat`, it uses a simpler screen. The characters are in `public/cast.js`; after changing one, run `node tools/faces.mjs` to retake the pictures the phones use.
+
+Each player picks a buzzer noise in the lobby. It plays on the TV and on their own phone; the phone's menu turns it off.

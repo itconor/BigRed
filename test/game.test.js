@@ -22,6 +22,9 @@ function setup(n, round) {
   return { g, clock, score: (i) => g.player(`p${i}`).score };
 }
 
+// A considered press: waits for the buttons to settle, as a person reading them would.
+const tap = (g, clock, id, b) => { clock.run(g._settling(g.player(id))); g.press(id, b); };
+
 test('all ready starts the game, and un-readying stops the countdown', () => {
   const { g, clock } = setup(2);
   g.press('p0', 'red'); g.press('p1', 'red'); g.press('p1', 'red');
@@ -55,23 +58,23 @@ test('the answer never leaves the server before the reveal', () => {
 test('robbery: wrong buzz costs, others get a go, thief takes from the chosen victim', () => {
   const { g, clock, score } = setup(3, 'robbery');
   g.player('p0').score = 1000; g.player('p1').score = 250; clock.run(T.read);
-  g.press('p0', 'red'); g.press('p1', 'red'); assert.equal(g.buzzer, 'p0');
-  g.press('p0', 0); assert.equal(score(0), 800); assert.equal(g.phase, 'buzz');
-  g.press('p0', 'red'); assert.equal(g.phase, 'buzz');
-  g.press('p2', 'red'); g.press('p2', 2); assert.equal(g.phase, 'steal');
+  tap(g, clock, 'p0', 'red'); tap(g, clock, 'p1', 'red'); assert.equal(g.buzzer, 'p0');
+  tap(g, clock, 'p0', 0); assert.equal(score(0), 800); assert.equal(g.phase, 'buzz');
+  tap(g, clock, 'p0', 'red'); assert.equal(g.phase, 'buzz');
+  tap(g, clock, 'p2', 'red'); tap(g, clock, 'p2', 2); assert.equal(g.phase, 'steal');
   assert.deepEqual(g.victims, ['p0', 'p1']);
-  g.press('p2', 1); assert.equal(score(1), 0); assert.equal(score(2), 350); assert.equal(g.result.amount, 250);
+  tap(g, clock, 'p2', 1); assert.equal(score(1), 0); assert.equal(score(2), 350); assert.equal(g.result.amount, 250);
 });
 test('robbery: everyone wrong ends the question', () => {
   const { g, clock } = setup(2, 'robbery'); clock.run(T.read);
-  g.press('p0', 'red'); clock.run(T.solo); g.press('p1', 'red'); g.press('p1', 0);
+  tap(g, clock, 'p0', 'red'); clock.run(T.solo); tap(g, clock, 'p1', 'red'); tap(g, clock, 'p1', 0);
   assert.equal(g.phase, 'reveal'); assert.equal(g.result.kind, 'nobody');
 });
 test('potato: right passes it on, wrong keeps it, bang costs the holder', () => {
   const { g, clock, score } = setup(2, 'potato');
-  assert.equal(g.holder, 'p0'); g.press('p1', 2); assert.equal(g.phase, 'potato');
-  g.press('p0', 2); assert.equal(g.holder, 'p1'); clock.run(T.passed);
-  g.press('p1', 0); assert.equal(g.holder, 'p1');
+  assert.equal(g.holder, 'p0'); tap(g, clock, 'p1', 2); assert.equal(g.phase, 'potato');
+  tap(g, clock, 'p0', 2); assert.equal(g.holder, 'p1'); clock.run(T.passed);
+  tap(g, clock, 'p1', 0); assert.equal(g.holder, 'p1');
   g.player('p1').score = 900; clock.run(T.fuseMax);
   g.player('p1'); assert.equal(score(1), 600); assert.equal(score(0), 100);
 });
@@ -88,13 +91,14 @@ test('players dropping off never stall the game', () => {
     if (r === 'potato') { g.leave('p0'); assert.equal(g.holder, 'p1'); g.setConnected('p2', false); clock.run(1); }
   }
 });
-test('200 random games always reach the end', () => {
+test('200 random games always reach the end, unless everybody leaves', () => {
   let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  let quit = 0;
   for (let k = 0; k < 200; k++) {
     const clock = new Clock(); const g = new Game({ draw: Q, clock, rnd, topics: () => ['A', 'B', 'C', 'D'] }); g.setPicker(['last', 'winner', 'vote'][k % 3]); g.setLength(['short', 'medium', 'long'][k % 5 % 3]); const n = 1 + Math.floor(rnd() * 8);
     for (let i = 0; i < n; i++) g.join({ id: `p${i}`, kind: 'phone' });
     g.start(); let guard = 0;
-    while (g.phase !== 'final' && guard++ < 20000) {
+    while (!['final', 'lobby'].includes(g.phase) && guard++ < 20000) {
       const id = `p${Math.floor(rnd() * n)}`; const x = rnd();
       if (x < 0.004) g.leave(id); else if (x < 0.02) g.setConnected(id, false); else if (x < 0.06) g.setConnected(id, true);
       else if (x < 0.07) g.pause(); else g.press(id, rnd() < 0.3 ? 'red' : Math.floor(rnd() * 4));
@@ -102,9 +106,11 @@ test('200 random games always reach the end', () => {
       clock.run(rnd() * 3000);
       for (const p of g.players) assert.ok(p.score >= 0 && Number.isInteger(p.score));
     }
+    if (g.phase === 'lobby') { assert.equal(g.players.length, 0, 'only a game nobody is in may stop early'); quit++; continue; }
     if (g.players.length) assert.ok(g.players.some((p) => p.place === 1), 'somebody has to win');
     assert.equal(g.phase, 'final', `game ${k} stuck in ${g.phase}`);
   }
+  assert.ok(quit < 100, `${quit} games were abandoned`);
 });
 test('skip always gets to the end, bombs included', () => {
   const { g } = setup(4); g.start(); let n = 0;
@@ -123,18 +129,18 @@ function chooser(n, { picker = 'last', scores = [] } = {}) {
 test('last place picks the category, nobody else can, and it lasts three questions', () => {
   const { g, clock, asked } = chooser(3, { scores: [500, 100, 900] }); clock.run(T.intro);
   assert.equal(g.phase, 'pick'); assert.equal(g.chooser, 'p1'); assert.equal(g.view().question, null);
-  g.press('p0', 0); assert.equal(g.phase, 'pick'); g.press('p1', 2); assert.equal(g.phase, 'picked'); assert.equal(g.topic, 'Food');
-  for (let i = 0; i < 3; i++) { clock.run(i ? T.reveal : T.picked); assert.equal(g.phase, 'read'); clock.run(T.read); for (const p of g.players) g.press(p.id, 0); }
+  tap(g, clock, 'p0', 0); assert.equal(g.phase, 'pick'); tap(g, clock, 'p1', 2); assert.equal(g.phase, 'picked'); assert.equal(g.topic, 'Food');
+  for (let i = 0; i < 3; i++) { clock.run(i ? T.reveal : T.picked); assert.equal(g.phase, 'read'); clock.run(T.read); for (const p of g.players) tap(g, clock, p.id, 0); }
   assert.deepEqual(asked, ['Food', 'Food', 'Food']); clock.run(T.reveal); assert.equal(g.phase, 'pick');
 });
 test('nobody picks: one is chosen for them', () => { const { g, clock } = chooser(2); clock.run(T.intro + T.pick); assert.equal(g.phase, 'picked'); assert.ok(g.topic); });
 test('the picker leaving does not stall the game', () => { const { g, clock } = chooser(3, { scores: [5, 0, 9] }); clock.run(T.intro); g.leave('p1'); assert.equal(g.phase, 'picked'); });
 test('voting: most votes wins, ends once everyone is in', () => {
   const { g, clock } = chooser(3, { picker: 'vote' }); clock.run(T.intro); assert.equal(g.chooser, null);
-  g.press('p0', 3); g.press('p0', 1); g.press('p1', 1); assert.equal(g.phase, 'pick'); g.press('p2', 1); assert.equal(g.topic, 'Sport');
+  tap(g, clock, 'p0', 3); tap(g, clock, 'p0', 1); tap(g, clock, 'p1', 1); assert.equal(g.phase, 'pick'); tap(g, clock, 'p2', 1); assert.equal(g.topic, 'Sport');
 });
 test('winner mode: whoever won the last round picks', () => {
-  const { g, clock } = chooser(3, { picker: 'winner' }); clock.run(T.intro); g.press(g.chooser, 0);
+  const { g, clock } = chooser(3, { picker: 'winner' }); clock.run(T.intro); tap(g, clock, g.chooser, 0);
   g.player('p2').score += 700; g.inRound = 99; clock.run(T.picked); assert.equal(g.phase, 'scores'); clock.run(T.scores + T.intro); assert.equal(g.chooser, 'p2');
 });
 test('high rollers: right wins the bet, wrong or silent loses it, no bet means the smallest', () => {
@@ -144,9 +150,9 @@ test('high rollers: right wins the bet, wrong or silent loses it, no bet means t
   clock.run(T.reveal); assert.equal(g.phase, 'bet');
 });
 test('pies: first right answer throws, two hits is out, last one clean scores 1000', () => {
-  const { g, clock, score } = setup(3, 'pies'); const round = (hit) => { clock.run(T.read); g.press('p0', 2); assert.equal(g.phase, 'toss'); g.press('p1', 0); g.press('p0', g.victims.indexOf(hit)); assert.equal(g.result.kind, 'splat'); clock.run(T.reveal); };
-  round('p1'); round('p1'); assert.ok(g.player('p1').out); clock.run(T.read); g.press('p1', 2); assert.equal(g.phase, 'answer', 'someone who is out cannot answer');
-  g.press('p0', 2); assert.deepEqual(g.victims, ['p2']); g.press('p0', 0); clock.run(T.reveal); round('p2');
+  const { g, clock, score } = setup(3, 'pies'); const round = (hit) => { clock.run(T.read); tap(g, clock, 'p0', 2); assert.equal(g.phase, 'toss'); tap(g, clock, 'p1', 0); tap(g, clock, 'p0', g.victims.indexOf(hit)); assert.equal(g.result.kind, 'splat'); clock.run(T.reveal); };
+  round('p1'); round('p1'); assert.ok(g.player('p1').out); clock.run(T.read); tap(g, clock, 'p1', 2); assert.equal(g.phase, 'answer', 'someone who is out cannot answer');
+  tap(g, clock, 'p0', 2); assert.deepEqual(g.victims, ['p2']); tap(g, clock, 'p0', 0); clock.run(T.reveal); round('p2');
   assert.deepEqual([0, 1, 2].map(score), [1000, 250, 500]);
 });
 test('countdown: points become time, answering stops your clock, last one standing wins on place not points', () => {
@@ -160,4 +166,49 @@ test('countdown: points become time, answering stops your clock, last one standi
 test('pausing the countdown stops every clock', () => {
   const { g, clock } = setup(2); g.start(); g.plan = ['countdown']; g.roundNo = -1; g._nextRound(); clock.run(T.intro + 1400 + 500); g.pause(); const f = g.view().players[0].fuel; clock.run(99999);
   assert.equal(g.view().players[0].fuel, f); assert.equal(g.view().players[0].draining, false); g.pause(); assert.equal(g.phase, 'drain');
+});
+test('a game everyone has left goes back to the joining screen', () => {
+  { const { g } = setup(1, 'everyone'); g._final(); assert.equal(g.phase, 'final'); g.leave('p0'); assert.equal(g.phase, 'lobby'); }
+  { const { g } = setup(2, 'everyone'); g.leave('p0'); assert.notEqual(g.phase, 'lobby'); g.leave('p1'); assert.equal(g.phase, 'lobby'); }
+  for (const how of ['play', 'pause', 'final']) {
+    const { g, clock } = setup(2, 'everyone'); if (how === 'pause') g.pause(); if (how === 'final') g._final();
+    g.setConnected('p0', false); g.setConnected('p1', false); clock.run(T.empty - 1000); assert.notEqual(g.phase, 'lobby', how);
+    clock.run(2000); assert.equal(g.phase, 'lobby', how); assert.equal(g.players.length, 0); assert.equal(g.paused, false);
+  }
+});
+test('phones that come back in time keep their game', () => {
+  const { g, clock } = setup(2, 'everyone'); g._final();
+  g.setConnected('p0', false); g.setConnected('p1', false); clock.run(T.empty - 1000); g.setConnected('p1', true);
+  clock.run(T.empty * 2); assert.equal(g.phase, 'final');
+});
+
+test('hammering the buzzer never picks an answer by accident', () => {
+  const { g, clock } = setup(2, 'robbery'); clock.run(T.read);
+  g.press('p0', 'red');
+  for (let i = 0; i < 8; i++) { clock.run(150); g.press('p0', 0); }
+  assert.equal(g.phase, 'solo'); assert.ok(g.view('p0').settling > 0);
+  clock.run(T.calm); assert.equal(g.view('p0').settling, 0);
+  g.press('p0', 2); assert.equal(g.phase, 'steal');
+});
+test('the bomb can not be answered by a tap that was already on its way', () => {
+  const { g, clock } = setup(3, 'potato'); const h = g.holder, qn = g.qn;
+  g.press(h, 2, qn); assert.equal(g.phase, 'potato');
+  clock.run(T.settle); g.press(h, 2, qn); assert.equal(g.phase, 'passed');
+});
+test('somebody who never stops hammering still gets a go', () => {
+  const { g, clock } = setup(2, 'robbery'); clock.run(T.read); g.press('p0', 'red');
+  for (let i = 0; i < 25 && g.phase === 'solo'; i++) { clock.run(100); g.press('p0', 2); }
+  assert.equal(g.phase, 'steal');
+});
+test('beat the intro: only with music, and sooner is worth more', () => {
+  const { g } = setup(3); g.start(); assert.ok(!g.plan.includes('intro')); g.toLobby(); g.music = () => true; g.start(); assert.ok(g.plan.includes('intro'));
+  const b = setup(3, 'intro'); b.clock.run(T.read); b.clock.run(100); b.g.press('p1', 2); b.clock.run(6000); b.g.press('p0', 2); b.g.press('p2', 1);
+  assert.equal(b.score(1), 500); assert.equal(b.score(0), 300); assert.equal(b.score(2), 0);
+});
+test('everyone has their own noise, chosen with green and yellow', () => {
+  const { g } = setup(2), heard = []; g.on('sound', (n) => heard.push(n));
+  assert.notEqual(g.player('p0').noise, g.player('p1').noise);
+  const was = g.player('p0').noise; g.press('p0', 3); assert.equal(g.player('p0').noise, was + 1); g.press('p0', 2); g.press('p0', 2); g.press('p0', 2);
+  assert.equal(g.player('p0').noise, 10); assert.equal(heard.at(-1), 'noise:10');
+  g.press('p0', 'red'); assert.equal(heard.at(-1), 'noise:10');
 });

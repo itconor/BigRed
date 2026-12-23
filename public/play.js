@@ -1,14 +1,26 @@
-import { COLOURS, esc, money, face, live } from '/shared.js';
+import { COLOURS, NOISES, esc, money, face, live } from '/shared.js';
+import { wake, play } from '/sound.js';
 const $ = (id) => document.getElementById(id);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let id = store.get('bigred-key');
 if (!id) { id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join(''); store.set('bigred-key', id); }
 
 let s = null, key = '';
-const send = live({ t: 'hello', role: 'play', key: id }, (m) => { if (m.t === 'state') { s = m; draw(); } }, (on) => { $('lost').hidden = on; });
+const send = live({ t: 'hello', role: 'play', key: id }, (m) => { if (m.t === 'state') { s = m; draw(); settle(m.settling); } }, (on) => { $('lost').hidden = on; });
 const me = () => s.players.find((p) => p.id === s.me);
 const nm = (x) => esc(s.players.find((p) => p.id === x)?.name ?? 'Somebody');
-const press = (b) => { navigator.vibrate?.(b === 'red' ? 60 : 25); send({ t: 'press', b, qn: s.phase === 'lobby' || s.phase === 'final' ? null : s.qn }); };
+// Your noise comes out of your own phone the instant you hit the button, as well as the TV.
+const loud = () => store.get('bigred-quiet') !== '1';
+const noise = (n) => { const i = NOISES.indexOf(n); if (loud() && i >= 0) play(`noise:${i}`); };
+// Phones only allow sound after a tap, and each kind of browser counts a different part of the tap.
+for (const e of ['pointerdown', 'touchend', 'click']) addEventListener(e, () => { if (loud()) wake().catch(() => {}); }, { passive: true });
+// While the new buttons settle they look asleep, so nobody picks an answer mid-hammer.
+let settled = null;
+function settle(ms) { clearTimeout(settled); $('pad').classList.toggle('settling', ms > 0); if (ms > 0) settled = setTimeout(() => $('pad').classList.remove('settling'), ms); }
+const press = (b) => { const p = me();
+  if (p && s.phase === 'lobby') { if (b === 'red' && !p.ready) noise(p.noise); else if (b === 2 || b === 3) noise(NOISES[(NOISES.indexOf(p.noise) + (b === 3 ? 1 : NOISES.length - 1)) % NOISES.length]); }
+  if (p && b === 'red' && s.phase === 'buzz' && !p.out) noise(p.noise);
+  navigator.vibrate?.(b === 'red' ? 60 : 25); send({ t: 'press', b, qn: s.phase === 'lobby' || s.phase === 'final' ? null : s.qn }); };
 
 const dome = (label, off = false) => `<button class="dome" data-b="red" ${off ? 'disabled' : ''}><i>${label}</i></button>`;
 const keys = (labels, mine = null) => `<div class="keys ${mine !== null ? 'done' : ''}">${labels.map((l, i) => `<button class="key c-${COLOURS[i]} ${mine === i ? 'mine' : ''}" data-b="${i}" ${mine !== null ? 'disabled' : ''}>${esc(l)}</button>`).join('')}</div>`;
@@ -21,9 +33,9 @@ function view() {
   if (s.paused) return mid('Paused', s.captain ? 'Open the menu to carry on.' : 'Back in a minute.');
   const mine = s.buzzer === p.id;
   switch (s.phase) {
-    case 'lobby': return `<div class="swap"><button data-b="0" aria-label="Previous character">‹</button>${face(p.avatar, p.ready ? 'happy' : 'ok')}<button data-b="3" aria-label="Next character">›</button></div>${dome(p.ready ? 'Ready!' : 'I’m ready')}<p>${p.ready ? 'Waiting for everyone else' : 'Pick a character, then hit the button'}</p>`;
+    case 'lobby': return `<div class="swap"><button data-b="0" aria-label="Previous character">‹</button>${face(p.avatar, p.ready ? 'happy' : 'ok')}<button data-b="1" aria-label="Next character">›</button></div><div class="swap noise"><button data-b="2" aria-label="Previous buzzer noise">‹</button><b><small>Your buzzer</small>${esc(p.noise)}</b><button data-b="3" aria-label="Next buzzer noise">›</button></div>${dome(p.ready ? 'Ready!' : 'I’m ready')}<p>${p.ready ? 'Waiting for everyone else' : 'Pick a character and a noise, then hit the button'}</p>`;
     case 'intro': return mid(esc(s.round.name), esc(s.round.how));
-    case 'read': return s.round.id === 'robbery' ? dome('Wait…', true) : mid(s.question.hasVideo ? 'Watch…' : s.question.hasAudio ? 'Listen…' : 'Get ready…', 'Eyes on the TV');
+    case 'read': return s.round.id === 'intro' ? mid('Listen…', 'The points drop as it plays') : s.round.id === 'robbery' ? dome('Wait…', true) : mid(s.question.hasVideo ? 'Watch…' : s.question.hasAudio ? 'Listen…' : 'Get ready…', 'Eyes on the TV');
     case 'pick': return !s.chooser || s.chooser === p.id ? `<p>${s.chooser ? 'You choose the category' : 'Vote for a category'}</p>${keys(s.choices, s.mine)}` : mid(`${nm(s.chooser)} is choosing`, 'Hope it’s a good one.');
     case 'picked': return mid(esc(s.topic), 'Eyes on the TV');
     case 'bet': return `<p>${esc(s.topic ?? 'Pot Luck')}: how sure are you?</p>${keys(s.bets.map(money), p.answered ? s.betIndex : null)}`;
@@ -73,6 +85,7 @@ function menu() {
   ${c && !lobby && s.phase !== 'final' ? b('pause', s.paused ? 'Carry on' : 'Pause') + b('skip', 'Skip this bit') + (s.question?.hasVideo ? b('bin', 'Never show this clip again') : '') : ''}
   ${s.players.filter((p) => p.id === s.me || (c && (p.kind === 'usb' || !p.connected))).map((p) => `<div class="p"><input aria-label="Name for ${esc(p.name)}" maxlength="14" value="${esc(p.name)}" data-name="${esc(p.id)}">${p.id === s.me ? '' : `<button data-remove="${esc(p.id)}">Remove</button>`}</div>`).join('')}
   ${c && !lobby ? b('end', 'End this game', 'warn') : ''}
+  ${b('noise', loud() ? 'Buzzer noise on this phone: on' : 'Buzzer noise on this phone: off')}
   ${b('leave', 'Leave', 'warn')}${b('close', 'Close')}</div>`;
 }
 $('menu').addEventListener('click', (e) => {
@@ -81,6 +94,7 @@ $('menu').addEventListener('click', (e) => {
   if (t.dataset.pick) send({ t: 'control', do: 'picker', value: t.dataset.pick });
   if (t.dataset.remove) send({ t: 'control', do: 'remove', id: t.dataset.remove });
   const d = t.dataset.do; if (!d) return;
+  if (d === 'noise') { store.set('bigred-quiet', loud() ? '1' : '0'); menu(); return; }
   if (d === 'leave') send({ t: 'leave' }); else if (d !== 'close') send({ t: 'control', do: d });
   $('menu').close();
 });

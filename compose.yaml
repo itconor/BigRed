@@ -15,3 +15,5 @@ services:
       - ./host:/app/host:ro
       - ./library:/app/library:ro
       - ${MUSIC_DIR:-./music}:/music:ro   # in Setup, scan /music
+      - ${FILMS_DIR:-./films}:/films:ro   # and /films
+      - ${TV_DIR:-./tv}:/tv:ro            # and /tv

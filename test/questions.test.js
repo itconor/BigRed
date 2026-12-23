@@ -31,7 +31,7 @@ test('chart questions are valid and the answer checks out', { skip: !hasCharts }
 });
 test('music questions are valid', () => {
   const m = new Music('/nonexistent', new Charts(hasCharts ? chartFile : '/x'));
-  m.tracks = [['Oasis', 'Wonderwall'], ['Blur', 'Parklife'], ['EMF', 'Unbelievable'], ['Vanilla Ice', 'Ice Ice Baby'], ['Oasis', 'Roll With It'], ['Pulp', 'Common People']].map(([artist, title]) => ({ file: `/${title}`, artist, title }));
+  m._take([['Oasis', 'Wonderwall'], ['Blur', 'Parklife'], ['EMF', 'Unbelievable'], ['Vanilla Ice', 'Ice Ice Baby'], ['Oasis', 'Roll With It'], ['Pulp', 'Common People']].map(([artist, title]) => ({ file: `/${title}`, artist, title })));
   for (let i = 0; i < 500; i++) { const q = m.draw(new Set()); check(q); assert.ok(q.audio.file); }
 });
 test('questions do not repeat until the pile is used up', () => {
@@ -56,7 +56,7 @@ test('USB reports decode to the right handset and button', () => {
 });
 test('songs come round again once every one has been played', () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bigred-')); const m = new Music('/nonexistent', new Charts('/x'));
-  m.tracks = ['A', 'B', 'C', 'D', 'E'].map((x) => ({ file: `/${x}`, artist: `Band ${x}`, title: `Song ${x}` }));
+  m._take(['A', 'B', 'C', 'D', 'E'].map((x) => ({ file: `/${x}`, artist: `Band ${x}`, title: `Song ${x}` })));
   const q = new Questions({ packDir: path.join(root, 'packs'), dataDir: d, charts: new Charts('/x'), music: m });
   q.mix = { general: false, charts: false, music: true };
   const got = Array.from({ length: 15 }, () => q.draw({ audio: true }));

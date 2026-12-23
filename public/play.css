@@ -28,3 +28,7 @@ dialog .p{display:flex;gap:8px;align-items:center}dialog .p input{border:2px sol
 dialog .warn{background:var(--red-deep)}
 #lost{position:fixed;inset:auto 0 0;background:var(--yellow);color:var(--ink);text-align:center;font-weight:800;padding:12px}
 @media (orientation:landscape) and (max-height:500px){.keys{grid-template-columns:1fr 1fr}.dome i{width:58dvh;font-size:30px}form h1{font-size:40px}#me{padding:4px 14px}}
+.swap.noise b{min-width:150px;text-align:center;font:400 24px/1.1 Display,sans-serif}.swap.noise small{display:block;font:600 14px Text,sans-serif;color:var(--muted)}
+.settling .key{filter:grayscale(.75) brightness(.55);transform:scale(.97)}.key{transition:filter .15s,transform .15s}
+body{background:radial-gradient(ellipse at 50% 30%,#6a27ae,var(--stage) 60%,#1f0a3d)}.face{filter:drop-shadow(0 6px 10px #0006)}
+.key{background:linear-gradient(180deg,color-mix(in srgb,var(--c),#fff 28%),var(--c) 45%,color-mix(in srgb,var(--c),#000 18%));box-shadow:inset 0 3px 0 #ffffff55,inset 0 -7px 0 #0000002e,0 5px 0 #0004}

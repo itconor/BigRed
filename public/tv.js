@@ -1,5 +1,5 @@
 import { COLOURS, TINTS, NAMES, esc, money, face, live } from '/shared.js';
-import { wake, awake, play, muted } from '/sound.js';
+import { wake, awake, play, muted, backwards, stopBackwards, backVolume } from '/sound.js';
 
 const $ = (id) => document.getElementById(id);
 const [bar, scene, pods, clip] = [$('bar'), $('scene'), $('podiums'), $('clip')];
@@ -9,18 +9,35 @@ let s = null, got = 0, key = '', lastSec = null;
 const PIE = '<svg class="pie" viewBox="0 0 60 60"><path d="M30 6c8 0 10 5 16 8s9 10 7 17 2 9-4 15-11 5-18 8-13-2-18-6-9-9-7-17-1-12 5-17 11-8 19-8z" fill="#fff6e0"/><circle cx="24" cy="27" r="4" fill="#ffcf1a"/><circle cx="37" cy="34" r="3" fill="#ffcf1a"/><path d="M20 48c0 5-1 8 1 9s3-3 3-7" fill="#fff6e0"/></svg>';
 const BOMB = `<svg class="bomb" viewBox="0 0 60 60"><path d="M36 14c4-9 12-9 14-3" fill="none" stroke="#ffcf1a" stroke-width="4"/><circle cx="51" cy="10" r="5" fill="#ff8213"/><circle cx="28" cy="35" r="21" fill="#0d0519"/><rect x="29" y="10" width="13" height="10" rx="2" transform="rotate(35 35 15)" fill="#0d0519"/><path d="M15 31c1-6 5-10 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
 
+// The 3D studio. Without it (an old TV browser, or /tv?flat) the simpler screen carries on as before.
+let stage = null;
+if (!new URLSearchParams(location.search).has('flat')) {
+  try {
+    const { makeStage } = await import('/stage.js');
+    stage = makeStage($('stage'), { talking: () => talking(), musicOn: () => (!clip.paused || !!s?.clip?.trick) && !!s?.clip && !s.clip.video && !s.paused });
+    document.body.classList.add('three'); stage.onFrame(tags); window.stage = stage;
+  } catch (e) { console.warn('No 3D here:', e.message); }
+}
+// Names and scores ride on the front of each desk.
+function tags() {
+  for (const el of pods.children) {
+    const a = stage.project(el.dataset.id, 0.6), b = stage.project(el.dataset.id, 1.6); if (!a || !b) continue;
+    const unit = (a.y - b.y) * innerHeight; el.style.setProperty('--u', `${(unit * 0.108).toFixed(2)}px`); el.style.transform = `translate(${(a.x * innerWidth).toFixed(1)}px,${(a.y * innerHeight).toFixed(1)}px) translate(-50%,-50%)`;
+  }
+}
+
 const send = live({ t: 'hello', role: 'tv' }, (m) => {
   if (m.t === 'say') { lines = m.src; nextLine(); return; }
-  if (m.t === 'sound') { play(m.name); if (m.name === 'boom') { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 700); } return; }
+  if (m.t === 'sound') { play(m.name); if (m.name === 'final' || (m.name === 'right' && s?.phase !== 'pick')) play('clap'); if (m.name === 'round') play('whoosh'); if (m.name === 'boom') { document.body.classList.add('shake'); setTimeout(() => document.body.classList.remove('shake'), 700); } return; }
   if (m.t !== 'state') return;
-  s = m; got = performance.now(); draw();
-}, (on) => { $('lost').hidden = on; if (!on) { clip.pause(); film.pause(); } });
+  s = m; got = s.got = performance.now(); stage?.update(s); draw();
+}, (on) => { $('lost').hidden = on; if (!on) { clip.pause(); film.pause(); stopBackwards(); } });
 
 const who = (id) => s.players.find((p) => p.id === id);
 const nm = (id) => esc(who(id)?.name ?? 'Somebody');
 
 function draw() {
-  $('paused').hidden = !s.paused;
+  $('paused').hidden = !s.paused; document.body.dataset.phase = s.phase; document.body.dataset.round = s.round?.id ?? '';
   bar.innerHTML = s.round && s.phase !== 'intro' ? `<h2>${esc(s.round.name)}</h2><span class="step">${s.phase === 'scores' ? `Round ${s.round.no} of ${s.round.of}` : s.round.id === 'potato' ? `Bomb ${s.step.no} of ${s.step.of}` : s.round.id === 'countdown' ? 'Last one standing wins' : s.round.id === 'pies' ? 'Two pies and you’re out' : ['pick', 'picked', 'bet'].includes(s.phase) ? `Round ${s.round.no} of ${s.round.of}` : `Question ${s.step.no} of ${s.step.of}`}</span>` : '';
   const k = ['read', 'answer', 'buzz', 'solo', 'steal', 'reveal', 'potato', 'passed', 'toss', 'drain'].includes(s.phase) ? `q${s.qn}` : `${s.phase}${s.round?.id ?? ''}${s.step.no}`;
   if (k !== key) { key = k; film.hidden = true; document.body.append(film); scene.innerHTML = SCENES[k[0] === 'q' ? 'ask' : s.phase]?.() ?? ''; if (k[0] === 'q' && s.question.hasVideo) { scene.querySelector('.screen').append(film); film.hidden = false; } }
@@ -30,9 +47,9 @@ function draw() {
   podiums(); music();
 }
 const SCENES = {
-  lobby: () => `<div class="lobby"><div><h1>Big <em>Red</em></h1><ol><li><kbd>Phones:</kbd> scan the code to join</li><li><kbd>Buzzers:</kbd> hit the red button to join, coloured buttons change character</li><li><kbd>Ready?</kbd> Hit red. When everyone’s lit up, we’re off.</li></ol><p class="count"></p></div><div class="ticket">${s.qr ?? ''}<p>${esc(s.url)}</p></div></div>`,
+  lobby: () => `<div class="lobby"><div><h1>Big <em>Red</em></h1><ol><li><kbd>Phones:</kbd> scan the code to join</li><li><kbd>Buzzers:</kbd> hit the red button to join, blue and orange change character, green and yellow change your noise</li><li><kbd>Ready?</kbd> Hit red. When everyone’s lit up, we’re off.</li></ol><p class="count"></p></div><div class="ticket">${s.qr ?? ''}<p>${esc(s.url)}</p></div></div>`,
   intro: () => `<div class="intro"><small>Round ${s.round.no} of ${s.round.of}</small><h1>${esc(s.round.name)}</h1><p>${esc(s.round.how)}</p></div>`,
-  ask: () => `<div class="ask ${s.question.hasVideo ? 'film' : ''}"><div><div class="cat">${esc(s.question.category)}</div><h1 class="${s.question.text.length > 95 ? 'long' : ''}">${esc(s.question.text)}</h1>${s.question.hasAudio ? '<div class="record"></div>' : ''}${s.question.hasVideo ? '<div class="screen"></div>' : ''}<div class="status"><div class="clock"><i></i></div><p></p></div></div><div class="opts">${COLOURS.map((c) => `<div class="opt wait c-${c}"><span></span><div class="who"></div></div>`).join('')}</div></div>`,
+  ask: () => `<div class="ask ${s.question.hasVideo ? 'film' : s.question.hasAudio ? 'song' : ''}"><div class="q"><div class="cat">${esc(s.question.category)}</div><h1 class="${s.question.text.length > 95 ? 'long' : ''}">${esc(s.question.text)}</h1></div>${s.question.hasAudio ? `<div class="tune ${s.question.trick ?? ''}"><div class="record"></div><div class="eq">${'<i></i>'.repeat(14)}</div></div>` : ''}${s.question.hasVideo ? '<div class="screen"></div>' : ''}<div class="status ${s.round?.id === 'potato' ? 'fuse' : ''}"><div class="clock"><i></i></div><p></p></div><div class="opts">${COLOURS.map((c) => `<div class="opt wait c-${c}"><span></span><div class="who"></div></div>`).join('')}</div></div>`,
   pick: () => `<div class="pick"><h1></h1><div class="topics">${COLOURS.map((c, i) => s.choices[i] ? `<div class="topic c-${c}"><b>${esc(s.choices[i])}</b><span class="who"></span></div>` : '').join('')}</div><div class="status"><div class="clock"><i></i></div><p></p></div></div>`,
   picked: () => SCENES.pick(),
   bet: () => `<div class="pick"><small>The category is</small><h1>${esc(s.topic ?? 'Pot Luck')}</h1><div class="topics bets">${COLOURS.map((c, i) => `<div class="topic c-${c}"><b>${money(s.bets[i])}</b></div>`).join('')}</div><div class="status"><div class="clock"><i></i></div><p>Place your bets</p></div></div>`,
@@ -72,7 +89,7 @@ function askUpdate() {
   const left = s.players.filter((p) => p.connected && !p.answered && !p.out).length, r = s.result;
   const text = {
     read: q.hasVideo ? 'Watch…' : q.hasAudio ? 'Listen…' : 'Get ready…',
-    answer: left === 1 ? 'Waiting for one more' : `Waiting for ${left}`,
+    answer: s.round.id === 'intro' ? '<b class="worth">500</b> points' : left === 1 ? 'Waiting for one more' : `Waiting for ${left}`,
     buzz: 'Hit the red button!',
     solo: `${nm(s.buzzer)}, what’s the answer?`,
     steal: `${nm(s.buzzer)} is right! Who gets robbed?`,
@@ -82,7 +99,8 @@ function askUpdate() {
     passed: r?.kind === 'passed' ? `Right! Over to ${nm(s.holder)}` : `Wrong! ${nm(s.holder)} keeps it`,
     reveal: r?.kind === 'splat' ? `Splat! ${nm(r.from)} ${r.out ? 'is out!' : 'takes a pie'}` : r?.kind === 'stolen' ? (r.amount ? `${nm(r.by)} takes ${money(r.amount)} from ${nm(r.from)}` : 'Nothing there to steal!') : r?.kind === 'nobody' ? 'Nobody got it' : r?.count === s.players.length && r.count > 1 ? 'Everybody got it!' : `${r?.count} got it right`,
   }[s.phase] ?? '';
-  scene.querySelector('.status p').innerHTML = text + (shown && q.note ? `<br><span class="note">${esc(q.note)}</span>` : '');
+  const say = scene.querySelector('.status p'), html = text + (shown && q.note ? `<br><span class="note">${esc(q.note)}</span>` : '');
+  if (say.dataset.h !== html) { say.dataset.h = html; say.innerHTML = html; }
 }
 function podiums() {
   pods.innerHTML = s.players.map((p) => {
@@ -91,9 +109,10 @@ function podiums() {
     const v = s.victims.indexOf(p.id);
     const d = ['reveal', 'boom', 'passed'].includes(s.phase) ? p.delta : 0;
     const mood = d > 0 || (s.phase === 'final' && p === ranked()[0]) ? 'happy' : d < 0 ? 'sad' : 'ok';
-    return `<div class="pod ${lit ? 'lit' : ''} ${turn ? 'turn' : ''} ${p.connected ? '' : 'away'} ${p.out ? 'dim' : ''}" style="--t:${TINTS[p.avatar]}">${d ? `<span class="delta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</span>` : ''}${p.id === s.holder && ['potato', 'passed'].includes(s.phase) ? BOMB : ''}<div class="head">${face(p.avatar, mood)}${PIE.repeat(p.hits)}</div><div class="stand" ${p.fuel !== null ? `data-fuel="${p.fuel}" data-run="${p.draining ? 1 : ''}"` : ''}><i class="lamp"></i><b>${esc(p.name)}</b><div class="score">${s.phase === 'lobby' ? (p.kind === 'usb' ? `Buzzer ${p.slot + 1}` : 'Phone').replace(/^/, '<small style="font-size:.6em">') + '</small>' : p.fuel !== null && s.round?.id === 'countdown' && s.phase !== 'intro' ? (p.out ? 'Out' : '<span class="fuel"></span>') : money(p.score)}</div>${v >= 0 ? `<span class="victim c-${COLOURS[v]}">${COLOURS[v]}</span>` : ''}</div></div>`;
+    const place = s.phase === 'scores' || s.phase === 'final' ? `<i class="place">${p.place ?? 1 + s.players.filter((o) => o.score > p.score).length}</i>` : '';
+    return `<div data-id="${esc(p.id)}" class="pod ${lit ? 'lit' : ''} ${turn ? 'turn' : ''} ${p.connected ? '' : 'away'} ${p.out ? 'dim' : ''}" style="--t:${TINTS[p.avatar]}">${d ? `<span class="delta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</span>` : ''}${p.id === s.holder && ['potato', 'passed'].includes(s.phase) ? BOMB : ''}<div class="head">${face(p.avatar, mood)}${PIE.repeat(p.hits)}</div><div class="stand" ${p.fuel !== null ? `data-fuel="${p.fuel}" data-run="${p.draining ? 1 : ''}"` : ''}><i class="lamp"></i>${place}<b>${esc(p.name)}</b><div class="score">${s.phase === 'lobby' ? `<small style="font-size:.6em">${esc(p.noise)}</small>` : p.fuel !== null && s.round?.id === 'countdown' && s.phase !== 'intro' ? (p.out ? 'Out' : '<span class="fuel"></span>') : money(p.score)}</div>${v >= 0 ? `<span class="victim c-${COLOURS[v]}">${COLOURS[v]}</span>` : ''}</div></div>`;
   }).join('');
-  fuel();
+  fuel(); if (stage) tags();
 }
 // Podiums sink as each player's time runs out.
 function fuel() {
@@ -126,9 +145,15 @@ function music() {
   const el = s.clip?.video ? film : clip, other = el === film ? clip : film;
   if (!other.paused) other.pause();
   const on = s.clip && !s.paused && ['read', 'answer', 'buzz', 'solo', 'steal', 'toss', 'reveal'].includes(s.phase);
+  if (s.clip?.trick === 'back') {
+    const going = on; if (going && s.clip.src !== clipSrc) { clipSrc = s.clip.src; backwards(clipSrc, s.clip.at).catch(() => {}); }
+    if (!going) { stopBackwards(); if (!s.paused) clipSrc = null; else clipSrc = ''; } else backVolume(talking() ? 0.2 : 0.9);
+    if (!clip.paused) clip.pause(); return;
+  }
+  stopBackwards();
   if (s.clip && s.clip.src !== clipSrc) {
     clipSrc = s.clip.src; const at = s.clip.at; el.src = clipSrc; el.volume = 0.9; clearInterval(fade);
-    el.onloadedmetadata = () => { if (at && Number.isFinite(el.duration)) el.currentTime = el.duration * at; };
+    el.onloadedmetadata = () => { if (at && Number.isFinite(el.duration)) el.currentTime = el.duration * at; const r = { fast: 1.75, slow: 0.62 }[s?.clip?.trick] ?? 1; el.preservesPitch = r === 1; el.playbackRate = r; };
   }
   if (on) {
     if (el.paused) el.play().catch((e) => {
@@ -145,10 +170,12 @@ function music() {
 
 // ---- clocks ----
 setInterval(() => {
-  if (!s?.time) return;
+  if (!s?.time) { $('panic').style.opacity = 0; return; }
   const left = Math.max(0, s.time.left - (s.paused ? 0 : performance.now() - got)), sec = Math.ceil(left / 1000);
   const c = scene.querySelector('.clock');
-  if (c) { c.style.setProperty('--p', `${(left / s.time.total) * 100}%`); c.classList.toggle('low', left < 4000); c.firstChild.textContent = s.phase === 'read' ? '' : sec; }
+  if (c) { c.style.setProperty('--p', `${(left / s.time.total) * 100}%`); c.classList.toggle('low', left < 4000 && s.phase !== 'read'); if (c.dataset.n !== String(sec)) { c.dataset.n = sec; c.classList.remove('beat'); void c.offsetWidth; c.classList.add('beat'); } c.firstChild.textContent = s.phase === 'read' ? '' : sec; }
+  const w = scene.querySelector('.worth'); if (w) w.textContent = 100 + Math.round((left / s.time.total) * 40) * 10;
+  $('panic').style.opacity = !s.paused && ['answer', 'solo', 'buzz', 'potato', 'steal', 'toss'].includes(s.phase) && left < 3200 ? 0.35 + 0.65 * (1 - (left % 1000) / 1000) : 0;
   const go = scene.querySelector('.count'); if (go?.dataset.go) go.textContent = `Starting in ${sec}…`;
   if (sec !== lastSec) {
     lastSec = sec;

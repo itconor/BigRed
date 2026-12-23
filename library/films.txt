@@ -1,22 +1,22 @@
-# Films clips can come from:  Folder on the server | Categories (commas) | F family, A grown-ups (15) | Series | Title to show, if different | Year, if the folder has it wrong
-Close Encounters of the Third Kind (1977)|Space and Sci-Fi|F||
-Grease (1978)|Musicals|F||
-Willy Wonka & the Chocolate Factory (1971)|Musicals|F||
-Alien (1979)|Space and Sci-Fi,Scary Films|A|alien|
-Mad Max (1979)|Action Heroes|A|madmax|
+# Films clips can come from:  Folder on the server | Categories (commas) | F family, A grown-ups (15) | Series | Title to show, if different | Year, if the folder has it wrong | Other names files might have (split by ;)
+Close Encounters of the Third Kind (1977)|70s Films,Space and Sci-Fi|F||
+Grease (1978)|70s Films,Musicals|F||
+Willy Wonka & the Chocolate Factory (1971)|70s Films,Musicals|F|wonka|
+Alien (1979)|70s Films,Space and Sci-Fi,Scary Films|A|alien|
+Mad Max (1979)|70s Films,Action Heroes|A|madmax|
 Superman II (1980)|80s Films,Superheroes|F|superman|
 Nine to Five (1980)|80s Films|F||9 to 5
-Raiders of the Lost Ark (1981)|80s Films,Action Heroes|F|indy|
+Raiders of the Lost Ark (1981)|80s Films,Action Heroes|F|indy|||Indiana Jones and the Raiders of the Lost Ark
 Chariots of Fire (1981)|80s Films|F||
 Blade Runner (1982)|80s Films,Space and Sci-Fi|A|blade|
 Poltergeist (1982)|80s Films,Scary Films|A||
 Tron (1982)|80s Films,Space and Sci-Fi|F|tron|
 Trading Places (1983)|80s Films|A||
-Gremlins (1984)|80s Films,Christmas Films|F||
+Gremlins (1984)|80s Films,Christmas Films|F|gremlins|
 Indiana Jones and the Temple of Doom (1984)|80s Films,Action Heroes|F|indy|
 This Is Spinal Tap (1984)|80s Films|A||
 Clue (1985)|80s Films|F||
-Santa Claus The Movie (1985)|80s Films,Christmas Films|F||Santa Claus: The Movie
+Santa Claus The Movie (1985)|80s Films,Christmas Films|F||Santa Claus: The Movie||Santa Claus
 Aliens (1986)|80s Films,Space and Sci-Fi,Action Heroes|A|alien|
 Masters of the Universe (1987)|80s Films|F||
 Predator (1987)|80s Films,Action Heroes|A|predator|
@@ -31,28 +31,28 @@ Willow (1988)|80s Films,Wizards and Quests|F||
 Back to the Future Part II (1989)|80s Films,Space and Sci-Fi|F|bttf|
 Ghostbusters II (1989)|80s Films|F|ghost|
 Indiana Jones and the Last Crusade (1989)|80s Films,Action Heroes|F|indy|
-National Lampoon's Christmas Vacation (1989)|80s Films,Christmas Films|F||
+National Lampoon's Christmas Vacation (1989)|80s Films,Christmas Films|F|vacation|||Christmas Vacation
 The 'Burbs (1989)|80s Films|F||
 The Karate Kid Part III (1989)|80s Films|F|karate|
-The Little Mermaid (1989)|80s Films,Cartoons|F||
+The Little Mermaid (1989)|80s Films,Cartoons|F|mermaid|
 Back to the Future Part III (1990)|90s Films,Space and Sci-Fi|F|bttf|
 Dances with Wolves (1990)|90s Films|A||
 Days of Thunder (1990)|90s Films|F||
 Die Hard 2 (1990)|90s Films,Action Heroes,Christmas Films|A|diehard|
 Edward Scissorhands (1990)|90s Films|F||
 Home Alone (1990)|90s Films,Christmas Films|F|homealone|
-Teenage Mutant Ninja Turtles (1990)|90s Films,Superheroes|F||
+Teenage Mutant Ninja Turtles (1990)|90s Films,Superheroes|F|turtles|
 Father of the Bride (1991)|90s Films|F||
 The Commitments (1991)|90s Films,Musicals|A||
 A Few Good Men (1992)|90s Films|A||
 Home Alone 2 Lost in New York (1992)|90s Films,Christmas Films|F|homealone|Home Alone 2: Lost in New York
-The Muppet Christmas Carol (1992)|90s Films,Christmas Films,Musicals|F||
-Addams Family Values (1993)|90s Films|F||
+The Muppet Christmas Carol (1992)|90s Films,Christmas Films,Musicals|F|muppets|
+Addams Family Values (1993)|90s Films|F|addams|
 Groundhog Day (1993)|90s Films|F||
 Hocus Pocus (1993)|90s Films|F|hocus|
 Tombstone (1993)|90s Films|A||
 Miracle on 34th Street (1994)|90s Films,Christmas Films|F||
-Naked Gun 33⅓ The Final Insult (1994)|90s Films|A||Naked Gun 33⅓
+Naked Gun 33⅓ The Final Insult (1994)|90s Films|A|naked|Naked Gun 33⅓||The Naked Gun 33⅓ The Final Insult;The Naked Gun 3
 Star Trek Generations (1994)|90s Films,Space and Sci-Fi|F|trek|Star Trek: Generations
 The Mask (1994)|90s Films|F||
 The Santa Clause (1994)|90s Films,Christmas Films|F|santac|
@@ -61,11 +61,11 @@ Batman Forever (1995)|90s Films,Superheroes|F|batman|
 Casper (1995)|90s Films|F||
 Clueless (1995)|90s Films|F||
 Die Hard With a Vengeance (1995)|90s Films,Action Heroes|A|diehard|
-Mortal Kombat (1995)|90s Films,Action Heroes|A||
+Mortal Kombat (1995)|90s Films,Action Heroes|A|kombat|
 Toy Story (1995)|90s Films,Cartoons|F|toy|
 Happy Gilmore (1996)|90s Films|F|gilmore|
 Jingle All the Way (1996)|90s Films,Christmas Films|F||
-Matilda (1996)|90s Films|F||
+Matilda (1996)|90s Films|F|matilda|
 Mission Impossible (1996)|90s Films,Action Heroes|F|mission|Mission: Impossible
 Star Trek First Contact (1996)|90s Films,Space and Sci-Fi|F|trek|Star Trek: First Contact
 Anaconda (1997)|90s Films,Scary Films|A||
@@ -77,13 +77,13 @@ There's Something About Mary (1998)|90s Films|A||
 10 Things I Hate About You (1999)|90s Films|F||
 The Sixth Sense (1999)|90s Films,Scary Films|A||
 Toy Story 2 (1999)|90s Films,Cartoons|F|toy|
-Chicken Run (2000)|2000s Films,Cartoons|F||
-How the Grinch Stole Christmas (2000)|2000s Films,Christmas Films|F|grinch|The Grinch (Jim Carrey)
+Chicken Run (2000)|2000s Films,Cartoons|F|chickenrun|
+How the Grinch Stole Christmas (2000)|2000s Films,Christmas Films|F|grinch|The Grinch (Jim Carrey)||The Grinch;Dr. Seuss' How the Grinch Stole Christmas
 Meet the Parents (2000)|2000s Films|F|fockers|
-Mission Impossible II (2000)|2000s Films,Action Heroes|A|mission|Mission: Impossible II
+Mission Impossible II (2000)|2000s Films,Action Heroes|A|mission|Mission: Impossible II||M:I-2
 Snatch (2000)|2000s Films|A||
-Bridget Jones's Diary (2001)|2000s Films|A||
-Harry Potter and the Philosopher's Stone (2001)|2000s Films,Wizards and Quests|F|potter|
+Bridget Jones's Diary (2001)|2000s Films|A|bridget|
+Harry Potter and the Philosopher's Stone (2001)|2000s Films,Wizards and Quests|F|potter|||Harry Potter and the Sorcerer's Stone
 Jurassic Park III (2001)|2000s Films|F|jurassic|
 Legally Blonde (2001)|2000s Films|F||
 Shrek (2001)|2000s Films,Cartoons|F|shrek|
@@ -93,30 +93,30 @@ Lilo & Stitch (2002)|2000s Films,Cartoons|F|stitch|
 The Lord of the Rings The Two Towers (2002)|2000s Films,Wizards and Quests|F|rings|The Two Towers
 The Santa Clause 2 (2002)|2000s Films,Christmas Films|F|santac|
 Elf (2003)|2000s Films,Christmas Films|F||
-Freaky Friday (2003)|2000s Films|F||
+Freaky Friday (2003)|2000s Films|F|freaky|
 Love Actually (2003)|2000s Films,Christmas Films|A||
-Peter Pan (2003)|2000s Films|F||
+Peter Pan (2003)|2000s Films|F|pan|
 The Haunted Mansion (2003)|2000s Films|F||
 Christmas with the Kranks (2004)|2000s Films,Christmas Films|F||
 Harry Potter and the Prisoner of Azkaban (2004)|2000s Films,Wizards and Quests|F|potter|
-Mean Girls (2004)|2000s Films|F||
+Mean Girls (2004)|2000s Films|F|meangirls|
 Meet the Fockers (2004)|2000s Films|F|fockers|
 National Treasure (2004)|2000s Films,Action Heroes|F||
 Spider-Man 2 (2004)|2000s Films,Superheroes|F|spider|
 The Polar Express (2004)|2000s Films,Christmas Films,Cartoons|F||
 Troy (2004)|2000s Films|A||
 Harry Potter and the Goblet of Fire (2005)|2000s Films,Wizards and Quests|F|potter|
-Star Wars Episode III - Revenge of the Sith (2005)|2000s Films,Space and Sci-Fi|F||Star Wars: Revenge of the Sith
+Star Wars Episode III - Revenge of the Sith (2005)|2000s Films,Space and Sci-Fi|F|starwars|Star Wars: Revenge of the Sith
 War of the Worlds (2005)|2000s Films,Space and Sci-Fi|F||
-Casino Royale (2006)|2000s Films,Action Heroes|F||
+Casino Royale (2006)|2000s Films,Action Heroes|F|bond|
 Deck the Halls (2006)|2000s Films,Christmas Films|F||
 Superman Returns (2006)|2000s Films,Superheroes|F|superman|
 The Devil Wears Prada (2006)|2000s Films|F||
 The Holiday (2006)|2000s Films,Christmas Films|F||
-Enchanted (2007)|2000s Films,Musicals|F||
+Enchanted (2007)|2000s Films,Musicals|F|enchanted|
 Harry Potter and the Order of the Phoenix (2007)|2000s Films,Wizards and Quests|F|potter|
 Spider-Man 3 (2007)|2000s Films,Superheroes|F|spider|
-Fantastic Four Rise of the Silver Surfer (2007)|2000s Films,Superheroes|F||Fantastic Four: Rise of the Silver Surfer
+Fantastic Four Rise of the Silver Surfer (2007)|2000s Films,Superheroes|F|f4|Fantastic Four: Rise of the Silver Surfer
 Indiana Jones and the Kingdom of the Crystal Skull (2008)|2000s Films,Action Heroes|F|indy|
 Tropic Thunder (2008)|2000s Films|A||
 Twilight (2008)|2000s Films|F||
@@ -127,12 +127,12 @@ Star Trek (2009)|2000s Films,Space and Sci-Fi|F|trek|
 Diary of a Wimpy Kid (2010)|2010s Films|F||
 Harry Potter and the Deathly Hallows Part 1 (2010)|2010s Films,Wizards and Quests|F|potter|
 How to Train Your Dragon (2010)|2010s Films,Cartoons|F|dragon|
-Percy Jackson & the Olympians The Lightning Thief (2010)|2010s Films,Wizards and Quests|F||Percy Jackson and the Lightning Thief
+Percy Jackson & the Olympians The Lightning Thief (2010)|2010s Films,Wizards and Quests|F|percy|Percy Jackson and the Lightning Thief||Percy Jackson and the Lightning Thief
 Toy Story 3 (2010)|2010s Films,Cartoons|F|toy|
 TRON Legacy (2010)|2010s Films,Space and Sci-Fi|F|tron|TRON: Legacy
 Arthur Christmas (2011)|2010s Films,Christmas Films,Cartoons|F||
 Harry Potter and the Deathly Hallows Part 2 (2011)|2010s Films,Wizards and Quests|F|potter|
-Fast Five (2011)|2010s Films,Action Heroes|F|fast|
+Fast Five (2011)|2010s Films,Action Heroes|F|fast|||Fast 5;Fast & Furious 5
 Hop (2011)|2010s Films,Cartoons|F||
 Puss in Boots (2011)|2010s Films,Cartoons|F|shrek|
 The Amazing Spider-Man (2012)|2010s Films,Superheroes|F|spider|
@@ -148,23 +148,23 @@ John Wick (2014)|2010s Films,Action Heroes|A|wick|
 The Amazing Spider-Man 2 (2014)|2010s Films,Superheroes|F|spider|
 The Grand Budapest Hotel (2014)|2010s Films|A||
 The Maze Runner (2014)|2010s Films,Space and Sci-Fi|F||
-Creed (2015)|2010s Films|F||
-Furious 7 (2015)|2010s Films,Action Heroes|F|fast|
+Creed (2015)|2010s Films|F|rocky|
+Furious 7 (2015)|2010s Films,Action Heroes|F|fast|||Fast & Furious 7;Fast and Furious 7
 Jurassic World (2015)|2010s Films|F|jurassic|
 Mission Impossible - Rogue Nation (2015)|2010s Films,Action Heroes|F|mission|Mission: Impossible – Rogue Nation
 The Martian (2015)|2010s Films,Space and Sci-Fi|F||
-Independence Day Resurgence (2016)|2010s Films,Space and Sci-Fi|F||Independence Day: Resurgence
+Independence Day Resurgence (2016)|2010s Films,Space and Sci-Fi|F|iday|Independence Day: Resurgence
 La La Land (2016)|2010s Films,Musicals|F||
 Moana (2016)|2010s Films,Cartoons,Musicals|F|moana|
 Zootopia (2016)|2010s Films,Cartoons|F|zoo|Zootropolis
 Coco (2017)|2010s Films,Cartoons|F||
-Jumanji Welcome to the Jungle (2017)|2010s Films,Action Heroes|F||Jumanji: Welcome to the Jungle
+Jumanji Welcome to the Jungle (2017)|2010s Films,Action Heroes|F|jumanji|Jumanji: Welcome to the Jungle
 Spider-Man Homecoming (2017)|2010s Films,Superheroes|F|spider|Spider-Man: Homecoming
 Aquaman (2018)|2010s Films,Superheroes|F|aquaman|
 Avengers Infinity War (2018)|2010s Films,Superheroes|F|mcu|Avengers: Infinity War
 Mission Impossible - Fallout (2018)|2010s Films,Action Heroes|F|mission|Mission: Impossible – Fallout
-The Christmas Chronicles (2018)|2010s Films,Christmas Films|F||
-The Grinch (2018)|2010s Films,Christmas Films,Cartoons|F|grinch|The Grinch (cartoon)
+The Christmas Chronicles (2018)|2010s Films,Christmas Films|F|chronicles|
+The Grinch (2018)|2010s Films,Christmas Films,Cartoons|F|grinch|The Grinch (cartoon)||Dr. Seuss' The Grinch
 Avengers Endgame (2019)|2010s Films,Superheroes|F|mcu|Avengers: Endgame
 Captain Marvel (2019)|2010s Films,Superheroes|F|mcu|
 How to Train Your Dragon The Hidden World (2019)|2010s Films,Cartoons|F|dragon|How to Train Your Dragon: The Hidden World
@@ -173,30 +173,877 @@ Spider-Man Far from Home (2019)|2010s Films,Superheroes|F|spider|Spider-Man: Far
 Toy Story 4 (2019)|2010s Films,Cartoons|F|toy|
 Black Widow (2021)|2020s Films,Superheroes|F|mcu|
 Ghostbusters Afterlife (2021)|2020s Films|F|ghost|Ghostbusters: Afterlife
-Godzilla vs. Kong (2021)|2020s Films|F||
+Godzilla vs. Kong (2021)|2020s Films|F|godzilla|
 Spider-Man No Way Home (2021)|2020s Films,Superheroes|F|spider|Spider-Man: No Way Home
 PAW Patrol The Movie (2021)|2020s Films,Cartoons|F||PAW Patrol: The Movie
-Avatar The Way of Water (2022)|2020s Films,Space and Sci-Fi|F||Avatar: The Way of Water
+Avatar The Way of Water (2022)|2020s Films,Space and Sci-Fi|F|avatar|Avatar: The Way of Water
 Elvis (2022)|2020s Films,Musicals|F||
-Glass Onion A Knives Out Mystery (2022)|2020s Films|F||Glass Onion
+Glass Onion A Knives Out Mystery (2022)|2020s Films|F|benoit|Glass Onion
 Puss in Boots The Last Wish (2022)|2020s Films,Cartoons|F|shrek|Puss in Boots: The Last Wish
 Elemental (2023)|2020s Films,Cartoons|F||
 The Marvels (2023)|2020s Films,Superheroes|F|mcu|
-The Super Mario Bros. Movie (2023)|2020s Films,Cartoons|F||
-Trolls Band Together (2023)|2020s Films,Cartoons,Musicals|F||
-Dune Part Two (2023)|2020s Films,Space and Sci-Fi|F||Dune: Part Two|2024
-Despicable Me 4 (2024)|2020s Films,Cartoons|F||
+The Super Mario Bros. Movie (2023)|2020s Films,Cartoons|F|mario|
+Trolls Band Together (2023)|2020s Films,Cartoons,Musicals|F|trolls|
+Dune Part Two (2023)|2020s Films,Space and Sci-Fi|F|dune|Dune: Part Two|2024|Dune Part 2
+Despicable Me 4 (2024)|2020s Films,Cartoons|F|gru|
 Ghostbusters Frozen Empire (2024)|2020s Films|F|ghost|Ghostbusters: Frozen Empire
-Kung Fu Panda 4 (2024)|2020s Films,Cartoons|F||
+Kung Fu Panda 4 (2024)|2020s Films,Cartoons|F|panda|
 Moana 2 (2024)|2020s Films,Cartoons,Musicals|F|moana|
-Paddington in Peru (2024)|2020s Films|F||
-Sonic the Hedgehog 3 (2024)|2020s Films|F||
-Twisters (2024)|2020s Films|F||
-Wicked (2024)|2020s Films,Musicals|F|wicked|
+Paddington in Peru (2024)|2020s Films|F|paddington|
+Sonic the Hedgehog 3 (2024)|2020s Films|F|sonic|
+Twisters (2024)|2020s Films|F|twister|
+Wicked (2024)|2020s Films,Musicals|F|wicked|||Wicked Part I;Wicked Part One
 A Minecraft Movie (2025)|2020s Films|F||
 Happy Gilmore 2 ()|2020s Films|F|gilmore|
 Superman (2025)|2020s Films,Superheroes|F|superman|
-Freakier Friday (2025)|2020s Films|F||
+Freakier Friday (2025)|2020s Films|F|freaky|
 Jurassic World Rebirth (2025)|2020s Films|F|jurassic|Jurassic World: Rebirth
 Zootopia 2 (2025)|2020s Films,Cartoons|F|zoo|Zootropolis 2
 F1 (2025)|2020s Films|F||F1: The Movie
+# Popular titles
+Snow White and the Seven Dwarfs (1937)|Cartoons,Musicals|F|snow
+The Wizard of Oz (1939)|Musicals,Wizards and Quests|F|oz
+Pinocchio (1940)|Cartoons|F|pinocchio
+Dumbo (1941)|Cartoons|F|dumbo
+Bambi (1942)|Cartoons|F|
+It's a Wonderful Life (1946)|Christmas Films|F|
+Cinderella (1950)|Cartoons|F|cinders
+Alice in Wonderland (1951)|Cartoons|F|alice
+Singin' in the Rain (1952)|Musicals|F|
+Peter Pan (1953)|Cartoons|F|pan
+White Christmas (1954)|Christmas Films,Musicals|F|
+Lady and the Tramp (1955)|Cartoons|F|tramp
+Sleeping Beauty (1959)|Cartoons|F|sleeping
+Psycho (1960)|Scary Films|A|
+One Hundred and One Dalmatians (1961)|Cartoons|F|dalmatians|||101 Dalmatians
+West Side Story (1961)|Musicals|F|westside
+The Great Escape (1963)|Action Heroes|F|
+The Sword in the Stone (1963)|Cartoons,Wizards and Quests|F|
+Goldfinger (1964)|Action Heroes|F|bond
+Mary Poppins (1964)|Musicals|F|poppins
+My Fair Lady (1964)|Musicals|F|
+The Sound of Music (1965)|Musicals|F|
+The Jungle Book (1967)|Cartoons|F|jungle
+2001 A Space Odyssey (1968)|Space and Sci-Fi|F||2001: A Space Odyssey
+Chitty Chitty Bang Bang (1968)|Musicals|F|
+Oliver! (1968)|Musicals|F|
+Planet of the Apes (1968)|Space and Sci-Fi|F|apes
+Butch Cassidy and the Sundance Kid (1969)|Action Heroes|F|
+The Italian Job (1969)|Action Heroes|F|italian
+The Aristocats (1970)|70s Films,Cartoons|F|
+Bedknobs and Broomsticks (1971)|70s Films,Musicals,Wizards and Quests|F|
+The Godfather (1972)|70s Films|A|godfather
+The Exorcist (1973)|70s Films,Scary Films|A|
+Robin Hood (1973)|70s Films,Cartoons|F|hood
+Jaws (1975)|70s Films,Scary Films|F|jaws
+Monty Python and the Holy Grail (1975)|70s Films,Wizards and Quests|A|python
+The Rocky Horror Picture Show (1975)|70s Films,Musicals|A|
+Rocky (1976)|70s Films,Action Heroes|F|rocky
+Saturday Night Fever (1977)|70s Films,Musicals|A|
+Star Wars A New Hope (1977)|70s Films,Space and Sci-Fi|F|starwars|Star Wars: A New Hope||Star Wars;Star Wars Episode IV - A New Hope
+The Rescuers (1977)|70s Films,Cartoons|F|
+Halloween (1978)|70s Films,Scary Films|A|
+Superman (1978)|70s Films,Superheroes|F|superman|||Superman The Movie
+Watership Down (1978)|70s Films,Cartoons|F|
+Monty Python's Life of Brian (1979)|70s Films|A|python|||Life of Brian
+The Muppet Movie (1979)|70s Films,Musicals|F|muppets
+Airplane! (1980)|80s Films|A|
+Flash Gordon (1980)|80s Films,Space and Sci-Fi|F|
+Friday the 13th (1980)|80s Films,Scary Films|A|
+The Blues Brothers (1980)|80s Films,Musicals|A|
+The Shining (1980)|80s Films,Scary Films|A|
+Star Wars The Empire Strikes Back (1980)|80s Films,Space and Sci-Fi|F|starwars|Star Wars: The Empire Strikes Back||The Empire Strikes Back;Star Wars Episode V - The Empire Strikes Back
+An American Werewolf in London (1981)|80s Films,Scary Films|A|
+The Fox and the Hound (1981)|80s Films,Cartoons|F|
+Annie (1982)|80s Films,Musicals|F|annie
+E.T. the Extra-Terrestrial (1982)|80s Films,Space and Sci-Fi|F||||ET;E.T.
+First Blood (1982)|80s Films,Action Heroes|A|rambo|||Rambo First Blood
+Rocky III (1982)|80s Films,Action Heroes|F|rocky
+Star Trek II The Wrath of Khan (1982)|80s Films,Space and Sci-Fi|F|trek|Star Trek II: The Wrath of Khan
+National Lampoon's Vacation (1983)|80s Films|A|vacation
+Octopussy (1983)|80s Films,Action Heroes|F|bond
+Star Wars Return of the Jedi (1983)|80s Films,Space and Sci-Fi|F|starwars|Star Wars: Return of the Jedi||Return of the Jedi;Star Wars Episode VI - Return of the Jedi
+WarGames (1983)|80s Films,Space and Sci-Fi|F|
+A Nightmare on Elm Street (1984)|80s Films,Scary Films|A|
+Beverly Hills Cop (1984)|80s Films,Action Heroes|A|foley
+Footloose (1984)|80s Films,Musicals|A|
+Ghostbusters (1984)|80s Films,Space and Sci-Fi|F|ghost
+Police Academy (1984)|80s Films|A|
+Splash (1984)|80s Films|F|
+The Karate Kid (1984)|80s Films,Action Heroes|F|karate
+The NeverEnding Story (1984)|80s Films,Wizards and Quests|F|
+The Terminator (1984)|80s Films,Space and Sci-Fi,Action Heroes|A|terminator
+A View to a Kill (1985)|80s Films,Action Heroes|F|bond
+Back to the Future (1985)|80s Films,Space and Sci-Fi|F|bttf
+Cocoon (1985)|80s Films,Space and Sci-Fi|F|
+Return to Oz (1985)|80s Films,Wizards and Quests|F|oz
+Rocky IV (1985)|80s Films,Action Heroes|F|rocky
+Teen Wolf (1985)|80s Films|F|
+The Breakfast Club (1985)|80s Films|A|
+The Goonies (1985)|80s Films,Action Heroes|F|
+Weird Science (1985)|80s Films,Space and Sci-Fi|A|
+An American Tail (1986)|80s Films,Cartoons|F|
+Crocodile Dundee (1986)|80s Films,Action Heroes|A|
+Ferris Bueller's Day Off (1986)|80s Films|A|
+Flight of the Navigator (1986)|80s Films,Space and Sci-Fi|F|
+Highlander (1986)|80s Films,Action Heroes|A|
+Labyrinth (1986)|80s Films,Wizards and Quests,Musicals|F|
+Little Shop of Horrors (1986)|80s Films,Musicals|F|
+Pretty in Pink (1986)|80s Films|A|
+Short Circuit (1986)|80s Films,Space and Sci-Fi|F|
+Stand by Me (1986)|80s Films|A|
+The Fly (1986)|80s Films,Scary Films,Space and Sci-Fi|A|
+Top Gun (1986)|80s Films,Action Heroes|F|topgun
+Dirty Dancing (1987)|80s Films,Musicals|A|
+Fatal Attraction (1987)|80s Films|A|
+Good Morning, Vietnam (1987)|80s Films|A|
+Innerspace (1987)|80s Films,Space and Sci-Fi|F|
+Lethal Weapon (1987)|80s Films,Action Heroes|A|lethal
+RoboCop (1987)|80s Films,Space and Sci-Fi,Action Heroes|A|robocop
+Three Men and a Baby (1987)|80s Films|F|
+A Fish Called Wanda (1988)|80s Films|A|
+Big (1988)|80s Films|F|
+Child's Play (1988)|80s Films,Scary Films|A|
+Coming to America (1988)|80s Films|A|
+Rain Man (1988)|80s Films|A|
+The Land Before Time (1988)|80s Films,Cartoons|F|
+The Naked Gun From the Files of Police Squad! (1988)|80s Films|A|naked|The Naked Gun: From the Files of Police Squad!||The Naked Gun
+Twins (1988)|80s Films|F|
+Who Framed Roger Rabbit (1988)|80s Films,Cartoons|F|
+Batman (1989)|80s Films,Superheroes|A|batman
+Bill & Ted's Excellent Adventure (1989)|80s Films,Space and Sci-Fi|F|billted
+Dead Poets Society (1989)|80s Films|F|
+Honey, I Shrunk the Kids (1989)|80s Films,Space and Sci-Fi|F|
+Look Who's Talking (1989)|80s Films|F|
+The Karate Kid Part II (1986)|80s Films,Action Heroes|F|karate
+Turner & Hooch (1989)|80s Films|F|
+Uncle Buck (1989)|80s Films|F|
+When Harry Met Sally... (1989)|80s Films|A|
+Dick Tracy (1990)|90s Films,Action Heroes|F|
+Ghost (1990)|90s Films|F|
+Goodfellas (1990)|90s Films|A|
+Gremlins 2 The New Batch (1990)|90s Films,Scary Films|A|gremlins|Gremlins 2: The New Batch
+Kindergarten Cop (1990)|90s Films,Action Heroes|A|
+Pretty Woman (1990)|90s Films|A|
+The Witches (1990)|90s Films,Wizards and Quests|F|witches
+Total Recall (1990)|90s Films,Space and Sci-Fi,Action Heroes|A|recall
+Tremors (1990)|90s Films,Scary Films|A|
+An American Tail Fievel Goes West (1991)|90s Films,Cartoons|F||An American Tail: Fievel Goes West
+Beauty and the Beast (1991)|90s Films,Cartoons,Musicals|F|beauty
+Hook (1991)|90s Films,Wizards and Quests|F|pan
+Point Break (1991)|90s Films,Action Heroes|A|pointbreak
+Robin Hood Prince of Thieves (1991)|90s Films,Action Heroes|F|hood|Robin Hood: Prince of Thieves
+Terminator 2 Judgment Day (1991)|90s Films,Space and Sci-Fi,Action Heroes|A|terminator|Terminator 2: Judgment Day||Terminator 2
+The Addams Family (1991)|90s Films,Scary Films|F|addams
+The Rocketeer (1991)|90s Films,Superheroes|F|
+The Silence of the Lambs (1991)|90s Films,Scary Films|A|
+Thelma & Louise (1991)|90s Films|A|
+Aladdin (1992)|90s Films,Cartoons,Musicals|F|aladdin
+Batman Returns (1992)|90s Films,Superheroes|A|batman
+Beethoven (1992)|90s Films|F|
+Home Alone 3 (1997)|90s Films,Christmas Films|F|homealone
+Sister Act (1992)|90s Films,Musicals|F|sister
+The Bodyguard (1992)|90s Films|A|
+The Mighty Ducks (1992)|90s Films|F||||Champions
+Wayne's World (1992)|90s Films|F|wayne
+Cliffhanger (1993)|90s Films,Action Heroes|A|
+Cool Runnings (1993)|90s Films|F|
+Demolition Man (1993)|90s Films,Space and Sci-Fi,Action Heroes|A|
+Free Willy (1993)|90s Films|F|
+Homeward Bound The Incredible Journey (1993)|90s Films|F||Homeward Bound: The Incredible Journey
+Jurassic Park (1993)|90s Films,Space and Sci-Fi|F|jurassic
+Last Action Hero (1993)|90s Films,Action Heroes|A|
+Mrs. Doubtfire (1993)|90s Films|F|
+Philadelphia (1993)|90s Films|A|
+Schindler's List (1993)|90s Films|A|
+Sister Act 2 Back in the Habit (1993)|90s Films,Musicals|F|sister|Sister Act 2: Back in the Habit
+Sleepless in Seattle (1993)|90s Films|F|
+Super Mario Bros. (1993)|90s Films,Space and Sci-Fi|F|mario
+The Fugitive (1993)|90s Films,Action Heroes|F|
+The Nightmare Before Christmas (1993)|90s Films,Christmas Films,Cartoons,Musicals|F|
+Ace Ventura Pet Detective (1994)|90s Films|F|ace|Ace Ventura: Pet Detective
+Dumb and Dumber (1994)|90s Films|F|dumb
+Forrest Gump (1994)|90s Films|F|
+Four Weddings and a Funeral (1994)|90s Films|A|
+Pulp Fiction (1994)|90s Films|A|
+Speed (1994)|90s Films,Action Heroes|A|
+Stargate (1994)|90s Films,Space and Sci-Fi|F|
+The Flintstones (1994)|90s Films|F|
+The Lion King (1994)|90s Films,Cartoons,Musicals|F|lion
+The Shawshank Redemption (1994)|90s Films|A|
+True Lies (1994)|90s Films,Action Heroes|A|
+101 Dalmatians (1996)|90s Films|F|dalmatians
+Babe (1995)|90s Films|F|
+Bad Boys (1995)|90s Films,Action Heroes|A|badboys
+Braveheart (1995)|90s Films,Action Heroes|A|
+GoldenEye (1995)|90s Films,Action Heroes|F|bond
+Heat (1995)|90s Films,Action Heroes|A|
+Jumanji (1995)|90s Films,Wizards and Quests|F|jumanji
+Pocahontas (1995)|90s Films,Cartoons,Musicals|F|
+Se7en (1995)|90s Films,Scary Films|A||||Seven
+The Usual Suspects (1995)|90s Films|A|
+Waterworld (1995)|90s Films,Space and Sci-Fi,Action Heroes|F|
+Independence Day (1996)|90s Films,Space and Sci-Fi,Action Heroes|F|iday
+Jerry Maguire (1996)|90s Films|A|
+Mars Attacks! (1996)|90s Films,Space and Sci-Fi|F|
+Muppet Treasure Island (1996)|90s Films,Musicals|F|muppets
+Romeo + Juliet (1996)|90s Films|F||||Romeo and Juliet;Romeo & Juliet
+Scream (1996)|90s Films,Scary Films|A|scream
+Space Jam (1996)|90s Films,Cartoons|F|spacejam
+The Cable Guy (1996)|90s Films|F|
+The Hunchback of Notre Dame (1996)|90s Films,Cartoons,Musicals|F|
+The Nutty Professor (1996)|90s Films|F|
+The Rock (1996)|90s Films,Action Heroes|A|
+Trainspotting (1996)|90s Films|A|
+Twister (1996)|90s Films,Action Heroes|F|twister
+Air Force One (1997)|90s Films,Action Heroes|A|
+Anastasia (1997)|90s Films,Cartoons,Musicals|F|
+Austin Powers International Man of Mystery (1997)|90s Films|A|austin|Austin Powers: International Man of Mystery
+Bean (1997)|90s Films|F|bean
+Con Air (1997)|90s Films,Action Heroes|A|
+Face/Off (1997)|90s Films,Action Heroes|A|
+Flubber (1997)|90s Films|F|
+George of the Jungle (1997)|90s Films|F|
+Good Will Hunting (1997)|90s Films|A|
+Hercules (1997)|90s Films,Cartoons,Musicals|F|
+Liar Liar (1997)|90s Films|F|
+Men in Black (1997)|90s Films,Space and Sci-Fi|F|mib
+My Best Friend's Wedding (1997)|90s Films|F|
+Spice World (1997)|90s Films,Musicals|F|
+Starship Troopers (1997)|90s Films,Space and Sci-Fi,Action Heroes|A|
+The Borrowers (1997)|90s Films|F|
+The Full Monty (1997)|90s Films|A|
+Tomorrow Never Dies (1997)|90s Films,Action Heroes|F|bond
+A Bug's Life (1998)|90s Films,Cartoons|F|
+Antz (1998)|90s Films,Cartoons|F|
+Armageddon (1998)|90s Films,Space and Sci-Fi,Action Heroes|F|
+Blade (1998)|90s Films,Superheroes|A|vampblade
+Deep Impact (1998)|90s Films,Space and Sci-Fi|F|
+Doctor Dolittle (1998)|90s Films|F|dolittle
+Godzilla (1998)|90s Films,Space and Sci-Fi,Action Heroes|F|godzilla
+Lock, Stock and Two Smoking Barrels (1998)|90s Films|A|
+Mulan (1998)|90s Films,Cartoons,Musicals|F|mulan
+Practical Magic (1998)|90s Films,Wizards and Quests|F|
+Rush Hour (1998)|90s Films,Action Heroes|A|rush
+Saving Private Ryan (1998)|90s Films|A|
+The Big Lebowski (1998)|90s Films|A|
+The Mask of Zorro (1998)|90s Films,Action Heroes|F|
+The Parent Trap (1998)|90s Films|F|
+The Truman Show (1998)|90s Films|F|
+You've Got Mail (1998)|90s Films|F|
+American Pie (1999)|90s Films|A|pie
+Austin Powers The Spy Who Shagged Me (1999)|90s Films|A|austin|Austin Powers: The Spy Who Shagged Me
+Deep Blue Sea (1999)|90s Films,Scary Films|A|
+Fight Club (1999)|90s Films|A|
+Galaxy Quest (1999)|90s Films,Space and Sci-Fi|F|
+Gladiator (2000)|2000s Films,Action Heroes|A|gladiator
+Inspector Gadget (1999)|90s Films|F|
+Notting Hill (1999)|90s Films|A|
+Sleepy Hollow (1999)|90s Films,Scary Films|A|
+Star Wars The Phantom Menace (1999)|90s Films,Space and Sci-Fi|F|starwars|Star Wars: The Phantom Menace||Star Wars Episode I - The Phantom Menace
+Stuart Little (1999)|90s Films|F|
+Tarzan (1999)|90s Films,Cartoons|F|
+The Blair Witch Project (1999)|90s Films,Scary Films|A|
+The Green Mile (1999)|90s Films|A|
+The Iron Giant (1999)|90s Films,Cartoons|F|
+The Matrix (1999)|90s Films,Space and Sci-Fi,Action Heroes|A|matrix
+The Mummy (1999)|90s Films,Action Heroes,Scary Films|F|mummy
+The World Is Not Enough (1999)|90s Films,Action Heroes|F|bond
+Billy Elliot (2000)|2000s Films|A|
+Cast Away (2000)|2000s Films|F|
+Charlie's Angels (2000)|2000s Films,Action Heroes|A|
+Dinosaur (2000)|2000s Films,Cartoons|F|
+Erin Brockovich (2000)|2000s Films|A|
+Final Destination (2000)|2000s Films,Scary Films|A|
+Gone in 60 Seconds (2000)|2000s Films,Action Heroes|A|
+Miss Congeniality (2000)|2000s Films|F|
+Remember the Titans (2000)|2000s Films|F|
+Scary Movie (2000)|2000s Films,Scary Films|A|
+The Emperor's New Groove (2000)|2000s Films,Cartoons|F|
+The Road to El Dorado (2000)|2000s Films,Cartoons|F|
+What Women Want (2000)|2000s Films|F|
+X-Men (2000)|2000s Films,Superheroes|F|xmen
+A.I. Artificial Intelligence (2001)|2000s Films,Space and Sci-Fi|F|
+Atlantis The Lost Empire (2001)|2000s Films,Cartoons|F||Atlantis: The Lost Empire
+Cats & Dogs (2001)|2000s Films|F|
+Lara Croft Tomb Raider (2001)|2000s Films,Action Heroes|F|tomb|Lara Croft: Tomb Raider||Tomb Raider
+Monsters, Inc. (2001)|2000s Films,Cartoons|F|monsters
+Moulin Rouge! (2001)|2000s Films,Musicals|F|
+Ocean's Eleven (2001)|2000s Films|F|oceans
+Spirited Away (2001)|2000s Films,Cartoons|F|
+The Fast and the Furious (2001)|2000s Films,Action Heroes|A|fast
+The Mummy Returns (2001)|2000s Films,Action Heroes|F|mummy
+The Others (2001)|2000s Films,Scary Films|F|
+The Princess Diaries (2001)|2000s Films|F|
+Zoolander (2001)|2000s Films|F|
+28 Days Later (2002)|2000s Films,Scary Films|A|28
+Bend It Like Beckham (2002)|2000s Films|F|
+Catch Me If You Can (2002)|2000s Films|F|
+Chicago (2002)|2000s Films,Musicals|F|
+Die Another Day (2002)|2000s Films,Action Heroes|F|bond
+Ice Age (2002)|2000s Films,Cartoons|F|iceage
+Men in Black II (2002)|2000s Films,Space and Sci-Fi|F|mib
+Minority Report (2002)|2000s Films,Space and Sci-Fi|F|
+My Big Fat Greek Wedding (2002)|2000s Films|F|
+Resident Evil (2002)|2000s Films,Scary Films,Action Heroes|A|
+Scooby-Doo (2002)|2000s Films|F|scooby
+Signs (2002)|2000s Films,Space and Sci-Fi,Scary Films|F|
+Spider-Man (2002)|2000s Films,Superheroes|F|spider
+Star Wars Attack of the Clones (2002)|2000s Films,Space and Sci-Fi|F|starwars|Star Wars: Attack of the Clones||Star Wars Episode II - Attack of the Clones
+The Bourne Identity (2002)|2000s Films,Action Heroes|F|bourne
+The Ring (2002)|2000s Films,Scary Films|A|
+Treasure Planet (2002)|2000s Films,Cartoons,Space and Sci-Fi|F|
+xXx (2002)|2000s Films,Action Heroes|A|
+Bruce Almighty (2003)|2000s Films|F|
+Cheaper by the Dozen (2003)|2000s Films|F|
+Daredevil (2003)|2000s Films,Superheroes|A|
+Finding Nemo (2003)|2000s Films,Cartoons|F|nemo
+Holes (2003)|2000s Films|F|
+How to Lose a Guy in 10 Days (2003)|2000s Films|F|
+Hulk (2003)|2000s Films,Superheroes|F|hulk
+Johnny English (2003)|2000s Films|F|
+Kill Bill Vol. 1 (2003)|2000s Films,Action Heroes|A|killbill|Kill Bill: Vol. 1
+Pirates of the Caribbean The Curse of the Black Pearl (2003)|2000s Films,Action Heroes,Wizards and Quests|F|pirates|Pirates of the Caribbean: The Curse of the Black Pearl
+School of Rock (2003)|2000s Films,Musicals|F|
+The Italian Job (2003)|2000s Films,Action Heroes|F|italian
+The Lord of the Rings The Return of the King (2003)|2000s Films,Wizards and Quests|F|rings|The Lord of the Rings: The Return of the King||The Return of the King
+The Matrix Reloaded (2003)|2000s Films,Space and Sci-Fi,Action Heroes|A|matrix
+X2 (2003)|2000s Films,Superheroes|F|xmen|||X-Men 2;X2 X-Men United
+50 First Dates (2004)|2000s Films|F|
+A Series of Unfortunate Events (2004)|2000s Films|F||||Lemony Snicket's A Series of Unfortunate Events
+Anchorman The Legend of Ron Burgundy (2004)|2000s Films|F|anchor|Anchorman: The Legend of Ron Burgundy||Anchorman
+Bridget Jones The Edge of Reason (2004)|2000s Films|A|bridget|Bridget Jones: The Edge of Reason
+Dodgeball A True Underdog Story (2004)|2000s Films|A||Dodgeball: A True Underdog Story||Dodgeball
+Ella Enchanted (2004)|2000s Films,Wizards and Quests|F|
+Garfield (2004)|2000s Films|F|garfield|||Garfield The Movie
+Hellboy (2004)|2000s Films,Superheroes|F|
+Home on the Range (2004)|2000s Films,Cartoons|F|
+I, Robot (2004)|2000s Films,Space and Sci-Fi|F|
+Napoleon Dynamite (2004)|2000s Films|F|
+Ocean's Twelve (2004)|2000s Films|F|oceans
+Saw (2004)|2000s Films,Scary Films|A|
+Shark Tale (2004)|2000s Films,Cartoons|F|
+Shaun of the Dead (2004)|2000s Films,Scary Films|A|
+Shrek 2 (2004)|2000s Films,Cartoons|F|shrek
+The Bourne Supremacy (2004)|2000s Films,Action Heroes|F|bourne
+The Day After Tomorrow (2004)|2000s Films,Space and Sci-Fi|F|
+The Incredibles (2004)|2000s Films,Cartoons,Superheroes|F|incredibles
+The Notebook (2004)|2000s Films|F|
+The Phantom of the Opera (2004)|2000s Films,Musicals|F|
+The Village (2004)|2000s Films,Scary Films|F|
+Van Helsing (2004)|2000s Films,Scary Films,Action Heroes|F|
+White Chicks (2004)|2000s Films|F|
+Batman Begins (2005)|2000s Films,Superheroes|F|batman
+Charlie and the Chocolate Factory (2005)|2000s Films,Musicals|F|wonka
+Chicken Little (2005)|2000s Films,Cartoons|F|
+Constantine (2005)|2000s Films,Superheroes|A|
+Corpse Bride (2005)|2000s Films,Cartoons|F|
+Fantastic Four (2005)|2000s Films,Superheroes|F|f4
+Hitch (2005)|2000s Films|F|
+King Kong (2005)|2000s Films,Action Heroes|F|godzilla
+Madagascar (2005)|2000s Films,Cartoons|F|madagascar
+Mr. & Mrs. Smith (2005)|2000s Films,Action Heroes|A|
+Nanny McPhee (2005)|2000s Films,Wizards and Quests|F|mcphee
+Pride & Prejudice (2005)|2000s Films|F|
+Robots (2005)|2000s Films,Cartoons|F|
+Sin City (2005)|2000s Films|A|
+The Chronicles of Narnia The Lion, the Witch and the Wardrobe (2005)|2000s Films,Wizards and Quests|F|narnia|The Chronicles of Narnia: The Lion, the Witch and the Wardrobe||The Lion, the Witch and the Wardrobe
+Wallace & Gromit The Curse of the Were-Rabbit (2005)|2000s Films,Cartoons|F|wallace|Wallace & Gromit: The Curse of the Were-Rabbit||The Curse of the Were-Rabbit
+Wedding Crashers (2005)|2000s Films|A|
+Borat (2006)|2000s Films|A|borat|||Borat Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan
+Cars (2006)|2000s Films,Cartoons|F|cars
+Click (2006)|2000s Films|F|
+Dreamgirls (2006)|2000s Films,Musicals|F|
+Flushed Away (2006)|2000s Films,Cartoons|F|
+Garfield A Tail of Two Kitties (2006)|2000s Films|F|garfield|Garfield: A Tail of Two Kitties||Garfield 2
+Happy Feet (2006)|2000s Films,Cartoons,Musicals|F|
+High School Musical (2006)|2000s Films,Musicals|F|hsm
+Mission Impossible III (2006)|2000s Films,Action Heroes|F|mission|Mission: Impossible III
+Monster House (2006)|2000s Films,Cartoons,Scary Films|F|
+Night at the Museum (2006)|2000s Films|F|museum
+Nacho Libre (2006)|2000s Films|F|
+Over the Hedge (2006)|2000s Films,Cartoons|F|
+Pirates of the Caribbean Dead Man's Chest (2006)|2000s Films,Action Heroes,Wizards and Quests|F|pirates|Pirates of the Caribbean: Dead Man's Chest
+She's the Man (2006)|2000s Films|F|
+Snakes on a Plane (2006)|2000s Films,Action Heroes|A|
+Step Up (2006)|2000s Films,Musicals|F|
+The Da Vinci Code (2006)|2000s Films|F|
+The Departed (2006)|2000s Films|A|
+The Pursuit of Happyness (2006)|2000s Films|F|
+V for Vendetta (2006)|2000s Films,Space and Sci-Fi|A|
+X-Men The Last Stand (2006)|2000s Films,Superheroes|F|xmen|X-Men: The Last Stand
+300 (2007)|2000s Films,Action Heroes|A|
+Bee Movie (2007)|2000s Films,Cartoons|F|
+Bridge to Terabithia (2007)|2000s Films,Wizards and Quests|F|
+Hairspray (2007)|2000s Films,Musicals|F|
+Hot Fuzz (2007)|2000s Films,Action Heroes|A|
+I Am Legend (2007)|2000s Films,Space and Sci-Fi,Scary Films|A|
+Juno (2007)|2000s Films|F|
+Meet the Robinsons (2007)|2000s Films,Cartoons|F|
+Mr. Bean's Holiday (2007)|2000s Films|F|bean
+P.S. I Love You (2007)|2000s Films|F|
+Pirates of the Caribbean At World's End (2007)|2000s Films,Action Heroes,Wizards and Quests|F|pirates|Pirates of the Caribbean: At World's End
+Ratatouille (2007)|2000s Films,Cartoons|F|
+Shrek the Third (2007)|2000s Films,Cartoons|F|shrek
+St Trinian's (2007)|2000s Films|F|
+Stardust (2007)|2000s Films,Wizards and Quests|F|
+Superbad (2007)|2000s Films|A|
+Sweeney Todd The Demon Barber of Fleet Street (2007)|2000s Films,Musicals,Scary Films|A||Sweeney Todd: The Demon Barber of Fleet Street
+The Bourne Ultimatum (2007)|2000s Films,Action Heroes|F|bourne
+The Simpsons Movie (2007)|2000s Films,Cartoons|F|
+Transformers (2007)|2000s Films,Space and Sci-Fi,Action Heroes|F|transformers
+Bolt (2008)|2000s Films,Cartoons|F|
+Cloverfield (2008)|2000s Films,Space and Sci-Fi,Scary Films|A|
+Four Christmases (2008)|2000s Films,Christmas Films|F|
+Hancock (2008)|2000s Films,Superheroes|F|
+High School Musical 3 Senior Year (2008)|2000s Films,Musicals|F|hsm|High School Musical 3: Senior Year
+Horton Hears a Who! (2008)|2000s Films,Cartoons|F|
+Iron Man (2008)|2000s Films,Superheroes|F|mcu
+Kung Fu Panda (2008)|2000s Films,Cartoons|F|panda
+Madagascar Escape 2 Africa (2008)|2000s Films,Cartoons|F|madagascar|Madagascar: Escape 2 Africa||Madagascar 2
+Mamma Mia! (2008)|2000s Films,Musicals|F|mamma|||Mamma Mia! The Movie
+Marley & Me (2008)|2000s Films|F|
+Quantum of Solace (2008)|2000s Films,Action Heroes|F|bond
+Slumdog Millionaire (2008)|2000s Films|A|
+Step Brothers (2008)|2000s Films|A|
+Taken (2008)|2000s Films,Action Heroes|A|taken
+The Dark Knight (2008)|2000s Films,Superheroes|F|batman
+The Incredible Hulk (2008)|2000s Films,Superheroes|F|mcu
+The Chronicles of Narnia Prince Caspian (2008)|2000s Films,Wizards and Quests|F|narnia|The Chronicles of Narnia: Prince Caspian||Prince Caspian
+WALL-E (2008)|2000s Films,Cartoons,Space and Sci-Fi|F|
+Yes Man (2008)|2000s Films|F|
+2012 (2009)|2000s Films,Space and Sci-Fi,Action Heroes|F|
+Avatar (2009)|2000s Films,Space and Sci-Fi|F|avatar
+Bruno (2009)|2000s Films|A|borat
+Cloudy with a Chance of Meatballs (2009)|2000s Films,Cartoons|F|meatballs
+Coraline (2009)|2000s Films,Cartoons,Scary Films|F|
+District 9 (2009)|2000s Films,Space and Sci-Fi|A|
+Fantastic Mr. Fox (2009)|2000s Films,Cartoons|F|
+Fast & Furious (2009)|2000s Films,Action Heroes|F|fast
+Hannah Montana The Movie (2009)|2000s Films,Musicals|F||Hannah Montana: The Movie
+Hotel for Dogs (2009)|2000s Films|F|
+Ice Age Dawn of the Dinosaurs (2009)|2000s Films,Cartoons|F|iceage|Ice Age: Dawn of the Dinosaurs||Ice Age 3
+Inglourious Basterds (2009)|2000s Films|A|
+Monsters vs. Aliens (2009)|2000s Films,Cartoons,Space and Sci-Fi|F|
+Night at the Museum Battle of the Smithsonian (2009)|2000s Films|F|museum|Night at the Museum: Battle of the Smithsonian||Night at the Museum 2
+Paranormal Activity (2009)|2000s Films,Scary Films|A|
+Paul Blart Mall Cop (2009)|2000s Films|F||Paul Blart: Mall Cop
+Sherlock Holmes (2009)|2000s Films,Action Heroes|F|sherlock
+Terminator Salvation (2009)|2000s Films,Space and Sci-Fi,Action Heroes|F|terminator
+The Hangover (2009)|2000s Films|A|hangover
+The Princess and the Frog (2009)|2000s Films,Cartoons,Musicals|F|
+The Proposal (2009)|2000s Films|F|
+Transformers Revenge of the Fallen (2009)|2000s Films,Space and Sci-Fi,Action Heroes|F|transformers|Transformers: Revenge of the Fallen
+Up (2009)|2000s Films,Cartoons|F|
+Watchmen (2009)|2000s Films,Superheroes|A|
+X-Men Origins Wolverine (2009)|2000s Films,Superheroes|F|xmen|X-Men Origins: Wolverine
+Zombieland (2009)|2000s Films,Scary Films|A|
+Alice in Wonderland (2010)|2010s Films,Wizards and Quests|F|alice
+Black Swan (2010)|2010s Films,Scary Films|A|
+Burlesque (2010)|2010s Films,Musicals|F|
+Despicable Me (2010)|2010s Films,Cartoons|F|gru
+Grown Ups (2010)|2010s Films|F|
+Inception (2010)|2010s Films,Space and Sci-Fi|F|
+Iron Man 2 (2010)|2010s Films,Superheroes|F|mcu
+Kick-Ass (2010)|2010s Films,Superheroes|A|
+Megamind (2010)|2010s Films,Cartoons,Superheroes|F|
+Nanny McPhee and the Big Bang (2010)|2010s Films,Wizards and Quests|F|mcphee
+Predators (2010)|2010s Films,Space and Sci-Fi,Action Heroes|A|predator
+Prince of Persia The Sands of Time (2010)|2010s Films,Action Heroes,Wizards and Quests|F||Prince of Persia: The Sands of Time
+Red (2010)|2010s Films,Action Heroes|F|
+Scott Pilgrim vs. the World (2010)|2010s Films|F|
+Shrek Forever After (2010)|2010s Films,Cartoons|F|shrek|||Shrek 4
+Shutter Island (2010)|2010s Films|A|
+StreetDance 3D (2010)|2010s Films,Musicals|F||||StreetDance
+Tangled (2010)|2010s Films,Cartoons,Musicals|F|
+The Expendables (2010)|2010s Films,Action Heroes|A|
+The Inbetweeners Movie (2011)|2010s Films|A|
+The Karate Kid (2010)|2010s Films,Action Heroes|F|karate
+The King's Speech (2010)|2010s Films|F|
+The Social Network (2010)|2010s Films|F|
+The Sorcerer's Apprentice (2010)|2010s Films,Wizards and Quests|F|
+Attack the Block (2011)|2010s Films,Space and Sci-Fi|A|
+Bridesmaids (2011)|2010s Films|A|
+Captain America The First Avenger (2011)|2010s Films,Superheroes|F|mcu|Captain America: The First Avenger
+Cars 2 (2011)|2010s Films,Cartoons|F|cars
+Gnomeo & Juliet (2011)|2010s Films,Cartoons|F|
+Green Lantern (2011)|2010s Films,Superheroes|F|
+Insidious (2011)|2010s Films,Scary Films|A|
+Kung Fu Panda 2 (2011)|2010s Films,Cartoons|F|panda
+Mission Impossible - Ghost Protocol (2011)|2010s Films,Action Heroes|F|mission|Mission: Impossible – Ghost Protocol
+Mr. Popper's Penguins (2011)|2010s Films|F|
+Real Steel (2011)|2010s Films,Space and Sci-Fi|F|
+Rio (2011)|2010s Films,Cartoons|F|rio
+Rise of the Planet of the Apes (2011)|2010s Films,Space and Sci-Fi|F|apes
+Sherlock Holmes A Game of Shadows (2011)|2010s Films,Action Heroes|F|sherlock|Sherlock Holmes: A Game of Shadows
+Super 8 (2011)|2010s Films,Space and Sci-Fi|F|
+The Adventures of Tintin (2011)|2010s Films,Cartoons|F||||The Adventures of Tintin The Secret of the Unicorn
+The Muppets (2011)|2010s Films,Musicals|F|muppets
+The Smurfs (2011)|2010s Films|F|smurfs
+Thor (2011)|2010s Films,Superheroes|F|mcu
+X-Men First Class (2011)|2010s Films,Superheroes|F|xmen|X-Men: First Class
+Brave (2012)|2010s Films,Cartoons|F|
+Django Unchained (2012)|2010s Films|A|
+Frankenweenie (2012)|2010s Films,Cartoons,Scary Films|F|
+Hotel Transylvania (2012)|2010s Films,Cartoons|F|transylvania
+Ice Age Continental Drift (2012)|2010s Films,Cartoons|F|iceage|Ice Age: Continental Drift||Ice Age 4
+Les Miserables (2012)|2010s Films,Musicals|F|
+Life of Pi (2012)|2010s Films|F|
+Looper (2012)|2010s Films,Space and Sci-Fi|A|
+Madagascar 3 Europe's Most Wanted (2012)|2010s Films,Cartoons|F|madagascar|Madagascar 3: Europe's Most Wanted
+Magic Mike (2012)|2010s Films|A|
+Men in Black 3 (2012)|2010s Films,Space and Sci-Fi|F|mib
+ParaNorman (2012)|2010s Films,Cartoons,Scary Films|F|
+Pitch Perfect (2012)|2010s Films,Musicals|F|pitch
+Prometheus (2012)|2010s Films,Space and Sci-Fi|A|alien
+Rise of the Guardians (2012)|2010s Films,Cartoons|F|
+Skyfall (2012)|2010s Films,Action Heroes|F|bond
+Snow White and the Huntsman (2012)|2010s Films,Wizards and Quests|F|snow
+Ted (2012)|2010s Films|A|
+Avengers Assemble (2012)|2010s Films,Superheroes|F|mcu|||The Avengers;Avengers;Marvel's The Avengers
+The Dark Knight Rises (2012)|2010s Films,Superheroes|F|batman
+The Lorax (2012)|2010s Films,Cartoons|F||||Dr. Seuss' The Lorax
+The Pirates! In an Adventure with Scientists! (2012)|2010s Films,Cartoons|F||||The Pirates! Band of Misfits
+The Woman in Black (2012)|2010s Films,Scary Films|F|
+Wreck-It Ralph (2012)|2010s Films,Cartoons|F|ralph
+21 Jump Street (2012)|2010s Films|A|jump
+Despicable Me 2 (2013)|2010s Films,Cartoons|F|gru
+Elysium (2013)|2010s Films,Space and Sci-Fi|A|
+Epic (2013)|2010s Films,Cartoons|F|
+Frozen (2013)|2010s Films,Cartoons,Musicals|F|frozen
+Gravity (2013)|2010s Films,Space and Sci-Fi|F|
+Iron Man 3 (2013)|2010s Films,Superheroes|F|mcu
+Monsters University (2013)|2010s Films,Cartoons|F|monsters
+Olympus Has Fallen (2013)|2010s Films,Action Heroes|A|
+Oz the Great and Powerful (2013)|2010s Films,Wizards and Quests|F|oz
+Pacific Rim (2013)|2010s Films,Space and Sci-Fi|F|
+Percy Jackson Sea of Monsters (2013)|2010s Films,Wizards and Quests|F|percy|Percy Jackson: Sea of Monsters
+Star Trek Into Darkness (2013)|2010s Films,Space and Sci-Fi|F|trek
+The Conjuring (2013)|2010s Films,Scary Films|A|
+The Croods (2013)|2010s Films,Cartoons|F|croods
+The Hobbit The Desolation of Smaug (2013)|2010s Films,Wizards and Quests|F|rings|The Hobbit: The Desolation of Smaug
+The Hunger Games Catching Fire (2013)|2010s Films,Space and Sci-Fi|F|hunger|The Hunger Games: Catching Fire
+The Wolf of Wall Street (2013)|2010s Films|A|
+The Wolverine (2013)|2010s Films,Superheroes|F|xmen
+Thor The Dark World (2013)|2010s Films,Superheroes|F|mcu|Thor: The Dark World
+Turbo (2013)|2010s Films,Cartoons|F|
+World War Z (2013)|2010s Films,Scary Films,Action Heroes|A|
+22 Jump Street (2014)|2010s Films|A|jump
+Annie (2014)|2010s Films,Musicals|F|annie
+Big Hero 6 (2014)|2010s Films,Cartoons,Superheroes|F|
+Captain America The Winter Soldier (2014)|2010s Films,Superheroes|F|mcu|Captain America: The Winter Soldier
+Dawn of the Planet of the Apes (2014)|2010s Films,Space and Sci-Fi|F|apes
+Divergent (2014)|2010s Films,Space and Sci-Fi|F|
+Edge of Tomorrow (2014)|2010s Films,Space and Sci-Fi|F|
+Godzilla (2014)|2010s Films,Space and Sci-Fi,Action Heroes|F|godzilla
+Gone Girl (2014)|2010s Films|A|
+Guardians of the Galaxy (2014)|2010s Films,Superheroes,Space and Sci-Fi|F|mcu
+Into the Woods (2014)|2010s Films,Musicals,Wizards and Quests|F|
+Lucy (2014)|2010s Films,Space and Sci-Fi|A|
+Maleficent (2014)|2010s Films,Wizards and Quests|F|sleeping
+Mr. Peabody & Sherman (2014)|2010s Films,Cartoons|F|
+Muppets Most Wanted (2014)|2010s Films,Musicals|F|muppets
+Noah (2014)|2010s Films|F|
+Paddington (2014)|2010s Films|F|paddington
+Penguins of Madagascar (2014)|2010s Films,Cartoons|F|madagascar
+Rio 2 (2014)|2010s Films,Cartoons|F|rio
+Teenage Mutant Ninja Turtles (2014)|2010s Films,Superheroes|F|turtles
+The Babadook (2014)|2010s Films,Scary Films|A|
+The Boxtrolls (2014)|2010s Films,Cartoons|F|
+The Fault in Our Stars (2014)|2010s Films|F|
+The Hobbit The Battle of the Five Armies (2014)|2010s Films,Wizards and Quests|F|rings|The Hobbit: The Battle of the Five Armies
+The Hunger Games Mockingjay - Part 1 (2014)|2010s Films,Space and Sci-Fi|F|hunger|The Hunger Games: Mockingjay – Part 1
+The Imitation Game (2014)|2010s Films|F|
+The Lego Movie (2014)|2010s Films,Cartoons|F|lego
+The Theory of Everything (2014)|2010s Films|F|
+Transformers Age of Extinction (2014)|2010s Films,Space and Sci-Fi,Action Heroes|F|transformers|Transformers: Age of Extinction
+X-Men Days of Future Past (2014)|2010s Films,Superheroes|F|xmen|X-Men: Days of Future Past
+Ant-Man (2015)|2010s Films,Superheroes|F|mcu
+Avengers Age of Ultron (2015)|2010s Films,Superheroes|F|mcu|Avengers: Age of Ultron
+Cinderella (2015)|2010s Films,Wizards and Quests|F|cinders
+Ex Machina (2015)|2010s Films,Space and Sci-Fi|A|
+Goosebumps (2015)|2010s Films,Scary Films|F|
+Home (2015)|2010s Films,Cartoons|F|
+Hotel Transylvania 2 (2015)|2010s Films,Cartoons|F|transylvania
+Inside Out (2015)|2010s Films,Cartoons|F|insideout
+Kingsman The Secret Service (2014)|2010s Films,Action Heroes|A|kingsman|Kingsman: The Secret Service
+Mad Max Fury Road (2015)|2010s Films,Action Heroes,Space and Sci-Fi|A|madmax|Mad Max: Fury Road
+Magic Mike XXL (2015)|2010s Films|A|
+Minions (2015)|2010s Films,Cartoons|F|gru
+Pan (2015)|2010s Films,Wizards and Quests|F|pan
+Pitch Perfect 2 (2015)|2010s Films,Musicals|F|pitch
+Pixels (2015)|2010s Films,Space and Sci-Fi|F|
+San Andreas (2015)|2010s Films,Action Heroes|F|
+Shaun the Sheep Movie (2015)|2010s Films,Cartoons|F|shaun|||Shaun the Sheep
+Spectre (2015)|2010s Films,Action Heroes|F|bond
+Spy (2015)|2010s Films,Action Heroes|A|
+Star Wars The Force Awakens (2015)|2010s Films,Space and Sci-Fi|F|starwars|Star Wars: The Force Awakens||Star Wars Episode VII - The Force Awakens;Star Wars The Force Awakens
+Terminator Genisys (2015)|2010s Films,Space and Sci-Fi,Action Heroes|F|terminator
+The Good Dinosaur (2015)|2010s Films,Cartoons|F|
+The Hunger Games Mockingjay - Part 2 (2015)|2010s Films,Space and Sci-Fi|F|hunger|The Hunger Games: Mockingjay – Part 2
+The Peanuts Movie (2015)|2010s Films,Cartoons|F||||Snoopy and Charlie Brown The Peanuts Movie
+The Revenant (2015)|2010s Films|A|
+The SpongeBob Movie Sponge Out of Water (2015)|2010s Films,Cartoons|F|sponge|The SpongeBob Movie: Sponge Out of Water
+Tomorrowland A World Beyond (2015)|2010s Films,Space and Sci-Fi|F||Tomorrowland: A World Beyond||Tomorrowland
+10 Cloverfield Lane (2016)|2010s Films,Space and Sci-Fi,Scary Films|F|
+Alice Through the Looking Glass (2016)|2010s Films,Wizards and Quests|F|alice
+Batman v Superman Dawn of Justice (2016)|2010s Films,Superheroes|F|batman|Batman v Superman: Dawn of Justice
+Captain America Civil War (2016)|2010s Films,Superheroes|F|mcu|Captain America: Civil War
+Deadpool (2016)|2010s Films,Superheroes|A|xmen
+Doctor Strange (2016)|2010s Films,Superheroes|F|mcu
+Fantastic Beasts and Where to Find Them (2016)|2010s Films,Wizards and Quests|F|potter
+Finding Dory (2016)|2010s Films,Cartoons|F|nemo
+Ghostbusters (2016)|2010s Films,Space and Sci-Fi|F|ghost
+Hidden Figures (2016)|2010s Films|F|
+Kubo and the Two Strings (2016)|2010s Films,Cartoons|F|
+Kung Fu Panda 3 (2016)|2010s Films,Cartoons|F|panda
+Miss Peregrine's Home for Peculiar Children (2016)|2010s Films,Wizards and Quests|F|
+Pete's Dragon (2016)|2010s Films,Wizards and Quests|F|
+Rogue One A Star Wars Story (2016)|2010s Films,Space and Sci-Fi|F|starwars|Rogue One: A Star Wars Story||Rogue One
+Sing (2016)|2010s Films,Cartoons,Musicals|F|sing
+Star Trek Beyond (2016)|2010s Films,Space and Sci-Fi|F|trek
+Storks (2016)|2010s Films,Cartoons|F|
+Suicide Squad (2016)|2010s Films,Superheroes|A|suicide
+The Angry Birds Movie (2016)|2010s Films,Cartoons|F|angry|||Angry Birds
+The BFG (2016)|2010s Films,Wizards and Quests|F|
+The Conjuring 2 (2016)|2010s Films,Scary Films|A|
+The Jungle Book (2016)|2010s Films|F|jungle
+The Secret Life of Pets (2016)|2010s Films,Cartoons|F|pets
+Trolls (2016)|2010s Films,Cartoons,Musicals|F|trolls
+X-Men Apocalypse (2016)|2010s Films,Superheroes|F|xmen|X-Men: Apocalypse
+Baby Driver (2017)|2010s Films,Action Heroes|A|
+Beauty and the Beast (2017)|2010s Films,Musicals,Wizards and Quests|F|beauty
+Blade Runner 2049 (2017)|2010s Films,Space and Sci-Fi|A|blade
+Captain Underpants The First Epic Movie (2017)|2010s Films,Cartoons|F||Captain Underpants: The First Epic Movie
+Cars 3 (2017)|2010s Films,Cartoons|F|cars
+Darkest Hour (2017)|2010s Films|F|
+Despicable Me 3 (2017)|2010s Films,Cartoons|F|gru
+Dunkirk (2017)|2010s Films|F|
+Ferdinand (2017)|2010s Films,Cartoons|F|
+Get Out (2017)|2010s Films,Scary Films|A|
+Guardians of the Galaxy Vol. 2 (2017)|2010s Films,Superheroes,Space and Sci-Fi|F|mcu|||Guardians of the Galaxy 2
+It (2017)|2010s Films,Scary Films|A|itclown|||It Chapter One
+Justice League (2017)|2010s Films,Superheroes|F|justice
+Kong Skull Island (2017)|2010s Films,Action Heroes|F|godzilla|Kong: Skull Island
+Logan (2017)|2010s Films,Superheroes|A|xmen
+Murder on the Orient Express (2017)|2010s Films|F|
+Paddington 2 (2017)|2010s Films|F|paddington
+Pirates of the Caribbean Salazar's Revenge (2017)|2010s Films,Action Heroes,Wizards and Quests|F|pirates|Pirates of the Caribbean: Salazar's Revenge||Pirates of the Caribbean Dead Men Tell No Tales
+Pitch Perfect 3 (2017)|2010s Films,Musicals|F|pitch
+Power Rangers (2017)|2010s Films,Superheroes|F|
+Star Wars The Last Jedi (2017)|2010s Films,Space and Sci-Fi|F|starwars|Star Wars: The Last Jedi||Star Wars Episode VIII - The Last Jedi
+The Boss Baby (2017)|2010s Films,Cartoons|F|boss
+The Emoji Movie (2017)|2010s Films,Cartoons|F|
+The Fate of the Furious (2017)|2010s Films,Action Heroes|F|fast|||Fast & Furious 8;Fast 8
+The Greatest Showman (2017)|2010s Films,Musicals|F|
+The Lego Batman Movie (2017)|2010s Films,Cartoons,Superheroes|F|lego
+The Mummy (2017)|2010s Films,Action Heroes,Scary Films|A|mummy
+The Shape of Water (2017)|2010s Films|A|
+Thor Ragnarok (2017)|2010s Films,Superheroes|F|mcu|Thor: Ragnarok
+War for the Planet of the Apes (2017)|2010s Films,Space and Sci-Fi|F|apes
+Wonder (2017)|2010s Films|F|
+Wonder Woman (2017)|2010s Films,Superheroes|F|wonder
+A Quiet Place (2018)|2010s Films,Scary Films|A|quiet
+A Star Is Born (2018)|2010s Films,Musicals|A|
+A Wrinkle in Time (2018)|2010s Films,Wizards and Quests|F|
+Ant-Man and the Wasp (2018)|2010s Films,Superheroes|F|mcu
+Black Panther (2018)|2010s Films,Superheroes|F|mcu
+Bohemian Rhapsody (2018)|2010s Films,Musicals|F|
+Bumblebee (2018)|2010s Films,Space and Sci-Fi|F|transformers
+Christopher Robin (2018)|2010s Films|F|
+Crazy Rich Asians (2018)|2010s Films|F|
+Deadpool 2 (2018)|2010s Films,Superheroes|A|xmen
+Early Man (2018)|2010s Films,Cartoons|F|
+Fantastic Beasts The Crimes of Grindelwald (2018)|2010s Films,Wizards and Quests|F|potter|Fantastic Beasts: The Crimes of Grindelwald
+Hereditary (2018)|2010s Films,Scary Films|A|
+Hotel Transylvania 3 Summer Vacation (2018)|2010s Films,Cartoons|F|transylvania|Hotel Transylvania 3: Summer Vacation
+Incredibles 2 (2018)|2010s Films,Cartoons,Superheroes|F|incredibles
+Jurassic World Fallen Kingdom (2018)|2010s Films,Space and Sci-Fi|F|jurassic|Jurassic World: Fallen Kingdom
+Mamma Mia! Here We Go Again (2018)|2010s Films,Musicals|F|mamma
+Mary Poppins Returns (2018)|2010s Films,Musicals|F|poppins
+Ocean's 8 (2018)|2010s Films|F|oceans|||Ocean's Eight
+Pacific Rim Uprising (2018)|2010s Films,Space and Sci-Fi|F||Pacific Rim: Uprising
+Peter Rabbit (2018)|2010s Films|F|peterr
+Ralph Breaks the Internet (2018)|2010s Films,Cartoons|F|ralph
+Ready Player One (2018)|2010s Films,Space and Sci-Fi|F|
+Solo A Star Wars Story (2018)|2010s Films,Space and Sci-Fi|F|starwars|Solo: A Star Wars Story
+Spider-Man Into the Spider-Verse (2018)|2010s Films,Cartoons,Superheroes|F|spider|Spider-Man: Into the Spider-Verse
+The House with a Clock in Its Walls (2018)|2010s Films,Wizards and Quests|F|
+The Meg (2018)|2010s Films,Scary Films,Action Heroes|F|meg
+The Nutcracker and the Four Realms (2018)|2010s Films,Christmas Films,Wizards and Quests|F|
+Tomb Raider (2018)|2010s Films,Action Heroes|F|tomb
+Venom (2018)|2010s Films,Superheroes|A|venom
+Aladdin (2019)|2010s Films,Musicals|F|aladdin
+Alita Battle Angel (2019)|2010s Films,Space and Sci-Fi|F||Alita: Battle Angel
+Cats (2019)|2010s Films,Musicals|F|
+Dark Phoenix (2019)|2010s Films,Superheroes|F|xmen|||X-Men Dark Phoenix
+Downton Abbey (2019)|2010s Films|F|downton
+Dumbo (2019)|2010s Films|F|dumbo
+Ford v Ferrari (2019)|2010s Films|F||||Le Mans '66
+Frozen II (2019)|2010s Films,Cartoons,Musicals|F|frozen
+Godzilla King of the Monsters (2019)|2010s Films,Space and Sci-Fi,Action Heroes|F|godzilla|Godzilla: King of the Monsters
+It Chapter Two (2019)|2010s Films,Scary Films|A|itclown
+Joker (2019)|2010s Films,Superheroes|A|batman
+Jumanji The Next Level (2019)|2010s Films,Action Heroes,Wizards and Quests|F|jumanji|Jumanji: The Next Level
+Klaus (2019)|2010s Films,Christmas Films,Cartoons|F|
+Knives Out (2019)|2010s Films|F|benoit
+Little Women (2019)|2010s Films|F|
+Maleficent Mistress of Evil (2019)|2010s Films,Wizards and Quests|F|sleeping|Maleficent: Mistress of Evil
+Men in Black International (2019)|2010s Films,Space and Sci-Fi|F|mib|Men in Black: International
+Midsommar (2019)|2010s Films,Scary Films|A|
+Once Upon a Time in Hollywood (2019)|2010s Films|A|
+Parasite (2019)|2010s Films|A|
+Pokemon Detective Pikachu (2019)|2010s Films|F||Pokemon: Detective Pikachu||Detective Pikachu
+Rocketman (2019)|2010s Films,Musicals|A|
+Shazam! (2019)|2010s Films,Superheroes|F|shazam
+Star Wars The Rise of Skywalker (2019)|2010s Films,Space and Sci-Fi|F|starwars|Star Wars: The Rise of Skywalker||Star Wars Episode IX - The Rise of Skywalker
+The Addams Family (2019)|2010s Films,Cartoons,Scary Films|F|addams
+The Lego Movie 2 The Second Part (2019)|2010s Films,Cartoons|F|lego|The Lego Movie 2: The Second Part||The Lego Movie 2
+The Lion King (2019)|2010s Films,Musicals|F|lion
+The Secret Life of Pets 2 (2019)|2010s Films,Cartoons|F|pets
+Us (2019)|2010s Films,Scary Films|A|
+Yesterday (2019)|2010s Films,Musicals|F|
+1917 (2019)|2010s Films|A|
+A Shaun the Sheep Movie Farmageddon (2019)|2010s Films,Cartoons|F|shaun|A Shaun the Sheep Movie: Farmageddon
+Birds of Prey (2020)|2020s Films,Superheroes|A|suicide|||Birds of Prey and the Fantabulous Emancipation of One Harley Quinn
+Dolittle (2020)|2020s Films|F|dolittle
+Enola Holmes (2020)|2020s Films|F|enola
+Hamilton (2020)|2020s Films,Musicals|F|
+Jingle Jangle A Christmas Journey (2020)|2020s Films,Christmas Films,Musicals|F||Jingle Jangle: A Christmas Journey
+Mulan (2020)|2020s Films,Action Heroes|F|mulan
+Onward (2020)|2020s Films,Cartoons,Wizards and Quests|F|
+Scoob! (2020)|2020s Films,Cartoons|F|scooby
+Sonic the Hedgehog (2020)|2020s Films|F|sonic
+Soul (2020)|2020s Films,Cartoons|F|
+Tenet (2020)|2020s Films,Space and Sci-Fi|F|
+The Christmas Chronicles Part Two (2020)|2020s Films,Christmas Films|F|chronicles|The Christmas Chronicles: Part Two||The Christmas Chronicles 2
+The Croods A New Age (2020)|2020s Films,Cartoons|F|croods|The Croods: A New Age||The Croods 2
+The Invisible Man (2020)|2020s Films,Scary Films|A|
+The Witches (2020)|2020s Films,Wizards and Quests|F|witches
+Trolls World Tour (2020)|2020s Films,Cartoons,Musicals|F|trolls
+Wonder Woman 1984 (2020)|2020s Films,Superheroes|F|wonder
+A Boy Called Christmas (2021)|2020s Films,Christmas Films,Wizards and Quests|F|
+A Quiet Place Part II (2021)|2020s Films,Scary Films|A|quiet
+Cruella (2021)|2020s Films|F|dalmatians
+Don't Look Up (2021)|2020s Films,Space and Sci-Fi|A|
+Dune (2021)|2020s Films,Space and Sci-Fi|F|dune|||Dune Part One
+Encanto (2021)|2020s Films,Cartoons,Musicals|F|
+Eternals (2021)|2020s Films,Superheroes|F|mcu
+Free Guy (2021)|2020s Films,Space and Sci-Fi|F|
+In the Heights (2021)|2020s Films,Musicals|F|
+Jungle Cruise (2021)|2020s Films,Action Heroes|F|
+Last Night in Soho (2021)|2020s Films,Scary Films|A|
+Luca (2021)|2020s Films,Cartoons|F|
+Mortal Kombat (2021)|2020s Films,Action Heroes|A|kombat
+No Time to Die (2021)|2020s Films,Action Heroes|F|bond
+Raya and the Last Dragon (2021)|2020s Films,Cartoons,Wizards and Quests|F|
+Red Notice (2021)|2020s Films,Action Heroes|F|
+Ron's Gone Wrong (2021)|2020s Films,Cartoons|F|
+Shang-Chi and the Legend of the Ten Rings (2021)|2020s Films,Superheroes|F|mcu
+Sing 2 (2021)|2020s Films,Cartoons,Musicals|F|sing
+Space Jam A New Legacy (2021)|2020s Films,Cartoons|F|spacejam|Space Jam: A New Legacy
+The Addams Family 2 (2021)|2020s Films,Cartoons,Scary Films|F|addams
+The Boss Baby 2 Family Business (2021)|2020s Films,Cartoons|F|boss|The Boss Baby 2: Family Business||The Boss Baby Family Business
+The Matrix Resurrections (2021)|2020s Films,Space and Sci-Fi,Action Heroes|A|matrix
+The Mitchells vs. the Machines (2021)|2020s Films,Cartoons|F|
+The Suicide Squad (2021)|2020s Films,Superheroes|A|suicide
+Tom and Jerry (2021)|2020s Films,Cartoons|F||||Tom & Jerry;Tom & Jerry The Movie
+Venom Let There Be Carnage (2021)|2020s Films,Superheroes|A|venom|Venom: Let There Be Carnage
+Vivo (2021)|2020s Films,Cartoons,Musicals|F|
+West Side Story (2021)|2020s Films,Musicals|F|westside
+Belfast (2021)|2020s Films|F|
+The Batman (2022)|2020s Films,Superheroes|A|batman
+Black Adam (2022)|2020s Films,Superheroes|F|shazam
+Black Panther Wakanda Forever (2022)|2020s Films,Superheroes|F|mcu|Black Panther: Wakanda Forever
+Bullet Train (2022)|2020s Films,Action Heroes|A|
+DC League of Super-Pets (2022)|2020s Films,Cartoons,Superheroes|F|
+Disenchanted (2022)|2020s Films,Musicals,Wizards and Quests|F|enchanted
+Doctor Strange in the Multiverse of Madness (2022)|2020s Films,Superheroes|F|mcu
+Enola Holmes 2 (2022)|2020s Films|F|enola
+Everything Everywhere All at Once (2022)|2020s Films,Space and Sci-Fi|A|
+Fantastic Beasts The Secrets of Dumbledore (2022)|2020s Films,Wizards and Quests|F|potter|Fantastic Beasts: The Secrets of Dumbledore
+Hocus Pocus 2 (2022)|2020s Films,Wizards and Quests|F|hocus
+Hustle (2022)|2020s Films|A|
+Jurassic World Dominion (2022)|2020s Films,Space and Sci-Fi|F|jurassic
+Lightyear (2022)|2020s Films,Cartoons,Space and Sci-Fi|F|toy
+Lyle, Lyle, Crocodile (2022)|2020s Films,Musicals|F|
+M3GAN (2022)|2020s Films,Scary Films|A|
+Matilda the Musical (2022)|2020s Films,Musicals|F|matilda|||Roald Dahl's Matilda the Musical
+Minions The Rise of Gru (2022)|2020s Films,Cartoons|F|gru|Minions: The Rise of Gru
+Morbius (2022)|2020s Films,Superheroes|A|
+Nope (2022)|2020s Films,Space and Sci-Fi,Scary Films|A|
+Prey (2022)|2020s Films,Space and Sci-Fi,Action Heroes|A|predator
+Smile (2022)|2020s Films,Scary Films|A|
+Sonic the Hedgehog 2 (2022)|2020s Films|F|sonic
+Spirited (2022)|2020s Films,Christmas Films,Musicals|F|
+Strange World (2022)|2020s Films,Cartoons|F|
+The Banshees of Inisherin (2022)|2020s Films|A|
+The Bad Guys (2022)|2020s Films,Cartoons|F|badguys
+The Menu (2022)|2020s Films,Scary Films|A|
+The Sea Beast (2022)|2020s Films,Cartoons|F|
+Thor Love and Thunder (2022)|2020s Films,Superheroes|F|mcu|Thor: Love and Thunder
+Top Gun Maverick (2022)|2020s Films,Action Heroes|F|topgun|Top Gun: Maverick
+Turning Red (2022)|2020s Films,Cartoons|F|
+Uncharted (2022)|2020s Films,Action Heroes|F|
+Violent Night (2022)|2020s Films,Christmas Films,Action Heroes|A|
+Ant-Man and the Wasp Quantumania (2023)|2020s Films,Superheroes|F|mcu|Ant-Man and the Wasp: Quantumania
+Aquaman and the Lost Kingdom (2023)|2020s Films,Superheroes|F|aquaman
+Barbie (2023)|2020s Films|F|
+Chicken Run Dawn of the Nugget (2023)|2020s Films,Cartoons|F|chickenrun|Chicken Run: Dawn of the Nugget
+Creed III (2023)|2020s Films,Action Heroes|F|rocky
+Dungeons & Dragons Honour Among Thieves (2023)|2020s Films,Wizards and Quests|F||Dungeons & Dragons: Honour Among Thieves||Dungeons & Dragons Honor Among Thieves
+Fast X (2023)|2020s Films,Action Heroes|F|fast
+Five Nights at Freddy's (2023)|2020s Films,Scary Films|A|
+Guardians of the Galaxy Vol. 3 (2023)|2020s Films,Superheroes,Space and Sci-Fi|F|mcu|||Guardians of the Galaxy 3
+Indiana Jones and the Dial of Destiny (2023)|2020s Films,Action Heroes|F|indy
+John Wick Chapter 4 (2023)|2020s Films,Action Heroes|A|wick|John Wick: Chapter 4
+Leo (2023)|2020s Films,Cartoons|F|
+Migration (2023)|2020s Films,Cartoons|F|
+Mission Impossible - Dead Reckoning Part One (2023)|2020s Films,Action Heroes|F|mission|Mission: Impossible – Dead Reckoning Part One||Mission Impossible Dead Reckoning
+Nimona (2023)|2020s Films,Cartoons|F|
+Oppenheimer (2023)|2020s Films|A|
+Peter Pan & Wendy (2023)|2020s Films,Wizards and Quests|F|pan
+Saltburn (2023)|2020s Films|A|
+Shazam! Fury of the Gods (2023)|2020s Films,Superheroes|F|shazam
+Spider-Man Across the Spider-Verse (2023)|2020s Films,Cartoons,Superheroes|F|spider|Spider-Man: Across the Spider-Verse
+Teenage Mutant Ninja Turtles Mutant Mayhem (2023)|2020s Films,Cartoons,Superheroes|F|turtles|Teenage Mutant Ninja Turtles: Mutant Mayhem
+The Flash (2023)|2020s Films,Superheroes|F|
+The Hunger Games The Ballad of Songbirds & Snakes (2023)|2020s Films,Space and Sci-Fi|F|hunger|The Hunger Games: The Ballad of Songbirds & Snakes
+The Little Mermaid (2023)|2020s Films,Musicals,Wizards and Quests|F|mermaid
+Transformers Rise of the Beasts (2023)|2020s Films,Space and Sci-Fi,Action Heroes|F|transformers|Transformers: Rise of the Beasts
+Wish (2023)|2020s Films,Cartoons,Musicals|F|
+Wonka (2023)|2020s Films,Musicals|F|wonka
+Bad Boys Ride or Die (2024)|2020s Films,Action Heroes|A|badboys|Bad Boys: Ride or Die
+Beetlejuice Beetlejuice (2024)|2020s Films,Scary Films|F|beetle
+Beverly Hills Cop Axel F (2024)|2020s Films,Action Heroes|A|foley|Beverly Hills Cop: Axel F
+Deadpool & Wolverine (2024)|2020s Films,Superheroes|A|xmen
+Furiosa A Mad Max Saga (2024)|2020s Films,Action Heroes,Space and Sci-Fi|A|madmax|Furiosa: A Mad Max Saga
+Gladiator II (2024)|2020s Films,Action Heroes|A|gladiator
+Godzilla x Kong The New Empire (2024)|2020s Films,Space and Sci-Fi,Action Heroes|F|godzilla|Godzilla x Kong: The New Empire
+IF (2024)|2020s Films|F|
+Inside Out 2 (2024)|2020s Films,Cartoons|F|insideout
+Kingdom of the Planet of the Apes (2024)|2020s Films,Space and Sci-Fi|F|apes
+Mean Girls (2024)|2020s Films,Musicals|F|meangirls
+Mufasa The Lion King (2024)|2020s Films,Musicals|F|lion|Mufasa: The Lion King
+Red One (2024)|2020s Films,Christmas Films,Action Heroes|F|
+That Christmas (2024)|2020s Films,Christmas Films,Cartoons|F|
+The Fall Guy (2024)|2020s Films,Action Heroes|F|
+The Garfield Movie (2024)|2020s Films,Cartoons|F|garfield
+The Wild Robot (2024)|2020s Films,Cartoons|F|
+Transformers One (2024)|2020s Films,Cartoons,Space and Sci-Fi|F|transformers
+Venom The Last Dance (2024)|2020s Films,Superheroes|A|venom|Venom: The Last Dance
+Wallace & Gromit Vengeance Most Fowl (2024)|2020s Films,Cartoons|F|wallace|Wallace & Gromit: Vengeance Most Fowl
+Alien Romulus (2024)|2020s Films,Space and Sci-Fi,Scary Films|A|alien|Alien: Romulus
+Captain America Brave New World (2025)|2020s Films,Superheroes|F|mcu|Captain America: Brave New World
+How to Train Your Dragon (2025)|2020s Films,Wizards and Quests|F|dragon
+KPop Demon Hunters (2025)|2020s Films,Cartoons,Musicals|F|
+Lilo & Stitch (2025)|2020s Films|F|stitch
+Mission Impossible - The Final Reckoning (2025)|2020s Films,Action Heroes|F|mission|Mission: Impossible – The Final Reckoning
+Snow White (2025)|2020s Films,Musicals,Wizards and Quests|F|snow
+The Bad Guys 2 (2025)|2020s Films,Cartoons|F|badguys
+The Fantastic Four First Steps (2025)|2020s Films,Superheroes|F|mcu|The Fantastic Four: First Steps
+The Naked Gun (2025)|2020s Films|A|naked
+Thunderbolts* (2025)|2020s Films,Superheroes|F|mcu
+Wicked For Good (2025)|2020s Films,Musicals,Wizards and Quests|F|wicked|Wicked: For Good
+Bridget Jones Mad About the Boy (2025)|2020s Films|A|bridget|Bridget Jones: Mad About the Boy
+Avatar Fire and Ash (2025)|2020s Films,Space and Sci-Fi|F|avatar|Avatar: Fire and Ash
