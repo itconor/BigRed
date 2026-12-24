@@ -279,3 +279,25 @@ test('the winner is kept secret until the drum roll ends', () => {
   const one = setup(1, 'everyone'); one.g._final(); assert.equal(one.g.view().drum, false);
   const sk = setup(2, 'robbery'); sk.g._final(); sk.g.skip(); assert.equal(sk.g.phase, 'final'); assert.equal(sk.g.view().drum, false); sk.g.skip(); assert.equal(sk.g.phase, 'lobby');
 });
+test('joining late in a last-one-standing round means watching it, and never stalls it', () => {
+  const late = (g) => { g.join({ id: 'late', kind: 'phone', name: 'Late' }); return g.player('late'); };
+  { const { g, clock } = setup(3, 'pies'); clock.run(T.read); const l = late(g);
+    assert.equal(l.out, true); assert.equal(l.late, true); assert.equal(g._clean().length, 3);
+    g.press('late', 2); assert.equal(g.phase, 'answer', 'a latecomer can’t throw');
+    for (const id of ['p1', 'p1', 'p2', 'p2']) { g.buzzer = 'p0'; g._splat(id); }
+    g._pieScores(); assert.equal(g.player('p0').score, 1000); assert.equal(l.score, 0); assert.equal(l.out || l.late, false, 'in again afterwards'); }
+  { const { g, clock } = setup(3, 'countdown'); clock.run(3000); assert.equal(g.phase, 'drain'); late(g);
+    for (const i of [0, 1, 2]) g.press(`p${i}`, 2);
+    assert.equal(g.phase, 'reveal', 'nobody waits for them'); clock.run(300_000);
+    assert.equal(g.phase, 'final'); assert.equal(g.player('late').place, 4); assert.deepEqual(g.players.map((p) => p.place).sort(), [1, 2, 3, 4]); }
+  { const { g } = setup(3); g.start(); g.plan = ['pies']; g.roundNo = -1; g._nextRound(); assert.equal(late(g).out, false, 'before the first question they’re in'); }
+});
+test('coming back in the middle of a countdown question starts your clock again', () => {
+  const { g, clock } = setup(3, 'countdown'); g.setConnected('p2', false); clock.run(3000); assert.equal(g.phase, 'drain');
+  g.setConnected('p2', true); g.press('p0', 2); g.press('p1', 2); assert.equal(g.phase, 'drain');
+  clock.run(T.fuelMin + T.fuelSpread + 100); assert.notEqual(g.phase, 'drain');
+});
+test('nonsense names and lengths are ignored', () => {
+  const { g } = setup(1); g.join({ id: 'x', kind: 'phone', name: { toString: 1, valueOf: 1 } }); assert.equal(g.player('x').name, 'Captain Crisps');
+  g.setLength('constructor'); assert.equal(g.length, 'medium'); g.start(); assert.equal(g.phase, 'intro');
+});

@@ -71,7 +71,12 @@ function lookAhead(want) {
   if (q) { ahead.set(lane(want), q); voice.prepare(host.questionText(q), 0); }
 }
 function warmUp() { lookAhead({ audio: true }); lookAhead({ audio: false, short: true }); }
+// One bad moment must never end the evening: note it, and carry on if the game still can.
+const safely = (what, fn) => { try { return fn(); } catch (e) { console.error(`${what}:`, e.stack ?? e); } };
 const game = new Game({
+  clock: { now: () => Date.now(), clear: (h) => clearTimeout(h),
+    // Without this step nothing would move the game on, so go back to the joining screen instead.
+    set: (fn, ms) => setTimeout(() => { try { fn(); } catch (e) { console.error('Game:', e.stack ?? e); safely('Game', () => game.toLobby()); } }, ms) },
   draw: (want) => {
     const k = lane(want), q = ahead.get(k) ?? questions.draw(want);
     ahead.delete(k); setImmediate(lookAhead, { ...want });
@@ -371,7 +376,10 @@ async function lookForUpdate() {
 }
 
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url, 'http://x');
+  try { page(req, res); } catch (e) { console.error('Page:', e.stack ?? e); if (!res.headersSent) res.writeHead(500); res.end(); }
+});
+function page(req, res) {
+  let url; try { url = new URL(req.url, 'http://x'); } catch { res.writeHead(400, { 'Content-Type': 'text/plain' }); return res.end('Bad request'); }
   const p = url.pathname;
   if (p.startsWith('/api/')) return api(req, res, url).catch((e) => { console.error(e); if (!res.headersSent) json(res, 500, { error: 'Something went wrong' }); });
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
@@ -385,7 +393,7 @@ const server = http.createServer((req, res) => {
   if (p.startsWith('/plex/') && local(req) && plex.local(p)) return plex.serve(req, res, plex.local(p));
   if (speech.has(p)) return serveFile(req, res, speech.get(p), 'no-store');
   res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found');
-});
+}
 
 // ---- live connection ----
 const wss = new WebSocketServer({ server, path: '/live', maxPayload: 4096,
@@ -411,7 +419,7 @@ function send() {
 }
 // One screen update per burst of changes, always after the state has settled.
 let queued = false;
-game.on('change', () => { if (!queued) { queued = true; queueMicrotask(() => { queued = false; send(); }); } });
+game.on('change', () => { if (!queued) { queued = true; queueMicrotask(() => { queued = false; safely('Screens', send); }); } });
 game.on('sound', (name) => toTv({ t: 'sound', name }));
 let known = '';
 game.on('change', () => {
@@ -441,7 +449,7 @@ wss.on('connection', (ws, req) => {
   ws.alive = true;
   ws.on('pong', () => { ws.alive = true; });
   ws.on('error', () => {});
-  ws.on('message', (raw) => {
+  ws.on('message', (raw) => safely('Message', () => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     if (m.t === 'hello' && !ws.role) {
@@ -472,12 +480,12 @@ wss.on('connection', (ws, req) => {
       // The TV's own browser can read the buzzers when this server cannot.
       else if (m.t === 'usb' && !usbOn() && Number.isInteger(m.slot) && m.slot >= 0 && m.slot < 4) usbPress(m.slot, m.b);
     }
-  });
+  }));
   ws.on('close', () => {
     if (ws.role === 'bridge') return usbChanged();
     if (ws.role !== 'play') return;
     // Phones blink off when the screen locks; give them a moment before benching anyone.
-    setTimeout(() => { if (!online(ws.pid)) game.setConnected(ws.pid, false); }, 6000).unref();
+    setTimeout(() => safely('Leaving', () => { if (!online(ws.pid)) game.setConnected(ws.pid, false); }), 6000).unref();
   });
 });
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 10_000).unref();

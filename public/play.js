@@ -1,5 +1,6 @@
 import { COLOURS, NOISES, esc, money, face, live } from '/shared.js';
 import { wake, play } from '/sound.js';
+import { stayAwake } from '/awake.js';
 const $ = (id) => document.getElementById(id);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let id = store.get('bigred-key');
@@ -33,6 +34,7 @@ function view() {
     : `<form><h1>Big <em>Red</em></h1><label for="n">Your name</label><input id="n" maxlength="14" autocomplete="nickname" enterkeyhint="go" value="${esc(store.get('bigred-name') ?? '')}"><button class="go">Join the game</button></form>`;
   if (s.paused) return mid('Paused', s.captain ? 'Open the menu to carry on.' : 'Back in a minute.');
   const mine = s.buzzer === p.id;
+  if (p.late && p.out && s.round && !['scores', 'final'].includes(s.phase)) return mid('You’re in!', s.round.id === 'countdown' ? 'This is the last round, so watch the finish. You’ll be in the next game.' : 'This round has already started. You’ll play from the next one.');
   switch (s.phase) {
     case 'lobby': return `<div class="swap"><button data-b="0" aria-label="Previous character">‹</button>${face(p.avatar, p.ready ? 'happy' : 'ok')}<button data-b="1" aria-label="Next character">›</button></div><div class="swap noise"><button data-b="2" aria-label="Previous buzzer noise">‹</button><b><small>Your buzzer</small>${esc(p.noise)}</b><button data-b="3" aria-label="Next buzzer noise">›</button></div>${dome(p.ready ? 'Ready!' : 'I’m ready')}<p>${p.ready ? 'Waiting for everyone else' : 'Pick a character and a noise, then hit the button'}</p>${mySwitch(p)}`;
     case 'intro': return mid(esc(s.round.name), esc(s.round.how));
@@ -62,7 +64,7 @@ const ord = (n) => `${n}${['th', 'st', 'nd', 'rd'][n] ?? 'th'}`;
 
 function draw() {
   const p = me();
-  $('me').hidden = !p;
+  $('me').hidden = !p; stayAwake(!!p);
   if (p) $('me').innerHTML = `${face(p.avatar)}<b>${esc(p.name)}</b>${s.phase === 'lobby' ? '' : `<span class="score">${money(p.score)}</span>`}<button data-menu>Menu</button>`;
   const html = view();
   // Leave the page alone unless it really changed, so typing and held buttons survive.

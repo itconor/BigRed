@@ -47,7 +47,7 @@ put('/tv.js', JS, change(pub('tv.js'), [
   ['<li><kbd>Buzzers:</kbd> hit the red button to join, blue and orange change character, green and yellow change your noise</li>', '<li><kbd>Friends elsewhere?</kbd> Same four letters. They can show the game on their screen too</li>'],
   ["<p>${esc(s.url.replace(/^http:\\/\\//, '').replace(/\\/$/, ''))}</p>", '<p>${esc(s.url)}</p><strong>${esc(s.code)}</strong>'],
 ]), SHORT);
-for (const f of ['sound.js', 'stage.js', 'cast.js']) put(`/${f}`, JS, read(pub(f)), SHORT);
+for (const f of ['sound.js', 'awake.js', 'stage.js', 'cast.js']) put(`/${f}`, JS, read(pub(f)), SHORT);
 for (const f of ['base.css', 'play.css', 'tv.css', 'show.css']) put(`/${f}`, CSS, f === 'show.css' ? Buffer.concat([read(pub(f)), Buffer.from('.ticket strong{display:block;font:400 calc(6*var(--u))/1 Display,sans-serif;letter-spacing:.08em;text-indent:.08em;color:#a90f22;margin-top:calc(.5*var(--u))}\n')]) : read(pub(f)), SHORT);
 put('/home.js', JS, read(path.join(HERE, 'pages/home.js')), SHORT); put('/home.css', CSS, read(path.join(HERE, 'pages/home.css')), SHORT);
 for (const f of ['three.module.js', 'three.core.js']) put(f === 'three.core.js' ? '/three.core.js' : '/three.js', JS, read(mod(`three/build/${f}`)), LONG);
