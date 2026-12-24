@@ -1,0 +1,11 @@
+[Unit]
+Description=Keeps Big Red online away from everything else
+Before=docker.service
+After=network-pre.target
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /opt/bigred-online/deploy/wall.sh
+[Install]
+WantedBy=multi-user.target
+RequiredBy=docker.service

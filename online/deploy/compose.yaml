@@ -1,0 +1,31 @@
+# Big Red online. Only the tunnel on this machine can reach it (127.0.0.1),
+# and bigred-wall.service stops it starting connections to anything at all.
+name: bigred-online
+services:
+  quiz:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    image: bigred-online
+    container_name: bigred-online
+    restart: unless-stopped
+    init: true
+    ports: ["127.0.0.1:8420:8420"]
+    environment:
+      SITE: https://quiz.bigredquiz.com
+      MAX_ROOMS: "${MAX_ROOMS:-10}"
+      MAX_MB: "700"
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 100
+    mem_limit: 900m
+    memswap_limit: 900m
+    cpus: 3
+    ulimits: { nofile: 8192 }
+    dns: ["127.0.0.1"]
+    networks: [quiz]
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "3" } }
+networks:
+  quiz:
+    driver: bridge
+    driver_opts: { com.docker.network.bridge.name: br-bigred }
