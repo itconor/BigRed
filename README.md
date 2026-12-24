@@ -5,11 +5,11 @@ A home quiz show for the telly. The TV shows the studio, everyone's phone is the
 ![Four players in the studio, waiting for one more to be ready](docs/join.jpg)
 
 - A 3D studio with characters, podiums and a different buzzer noise for each player
-- Over 550 written questions, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
+- 550 written questions, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
 - Plays your own music: who is it, what is it, speeded up, slowed down or backwards
 - Cuts its own short clips from films and shows you already have
-- Works with none of that added, and with no internet once it's installed
-- No accounts, no adverts, and nothing about you is sent anywhere
+- Works with none of that added, and without the internet. The one exception: the first time someone has a name the host hasn't recorded, it fetches a spare voice (92 MB, once) to say it
+- No accounts and no adverts. Your names and files stay on your computer, unless you choose to add your own ElevenLabs key
 
 ## Get the app
 Download it from the [releases page](https://github.com/itconor/BigRed/releases/latest).
