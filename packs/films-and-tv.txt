@@ -52,18 +52,18 @@
 2000s Films | Who directed Avatar and Titanic? | James Cameron | Steven Spielberg | Ridley Scott | Peter Jackson
 2000s Films | What kind of dancing does Billy Elliot take up? | Ballet | Tap | Ballroom | Breakdancing
 2000s Films | Who played Bridget Jones? | Renée Zellweger | Kate Winslet | Cameron Diaz | Reese Witherspoon
-2010s Films | What is the name of the snowman in Frozen? | Olaf | Sven | Hans | Kristoff
-2010s Films | In Frozen, who sings "Let It Go"? | Elsa | Anna | Olaf | Moana
-2010s Films | What do the Minions love to eat? | Bananas | Carrots | Pizza | Doughnuts
-2010s Films | In Inside Out, what colour is Anger? | Red | Blue | Green | Purple
+2010s Films | What is the name of the snowman in Frozen? | Olaf | Sven | Hans | Kristoff | easy
+2010s Films | In Frozen, who sings "Let It Go"? | Elsa | Anna | Olaf | Moana | easy
+2010s Films | What do the Minions love to eat? | Bananas | Carrots | Pizza | Doughnuts | easy
+2010s Films | In Inside Out, what colour is Anger? | Red | Blue | Green | Purple | easy
 2010s Films | Which circus showman did Hugh Jackman play in The Greatest Showman? | P. T. Barnum | Harry Houdini | Billy Smart | Buffalo Bill
 2010s Films | Who is left behind on Mars in The Martian? | Matt Damon | George Clooney | Tom Hanks | Ben Affleck
 2010s Films | Which band is Bohemian Rhapsody about? | Queen | The Beatles | Led Zeppelin | The Who
 2010s Films | In Jurassic World, which made-up dinosaur escapes? | Indominus rex | Spinosaurus | Velociraptor | Megalodon
-2010s Films | Which bear from Peru loves marmalade? | Paddington | Baloo | Rupert | Yogi
+2010s Films | Which bear from Peru loves marmalade? | Paddington | Baloo | Rupert | Yogi | easy
 2010s Films | What is the name of the Mexican holiday in Coco? | Day of the Dead | Cinco de Mayo | Carnival | Three Kings' Day
 2010s Films | Who plays Katniss Everdeen in The Hunger Games? | Jennifer Lawrence | Emma Stone | Shailene Woodley | Kristen Stewart
-2010s Films | What is the dragon called in How to Train Your Dragon? | Toothless | Smaug | Falkor | Spike
+2010s Films | What is the dragon called in How to Train Your Dragon? | Toothless | Smaug | Falkor | Spike | easy
 2010s Films | Which film won Best Picture after La La Land was read out by mistake? | Moonlight | Arrival | Lion | Hidden Figures
 2020s Films | Who played Barbie in the 2023 film? | Margot Robbie | Emma Stone | Florence Pugh | Sydney Sweeney
 2020s Films | Who played Ken opposite Margot Robbie? | Ryan Gosling | Ryan Reynolds | Chris Evans | Harry Styles
@@ -73,74 +73,74 @@
 2020s Films | Who voices Mario in The Super Mario Bros. Movie? | Chris Pratt | Jack Black | Charlie Day | Seth Rogen
 2020s Films | Who plays Willy Wonka in the 2023 film Wonka? | Timothée Chalamet | Tom Holland | Johnny Depp | Austin Butler
 2020s Films | Who played Elvis Presley in the 2022 film? | Austin Butler | Harry Styles | Taron Egerton | Rami Malek
-2020s Films | In Inside Out 2, which new emotion is orange with wild hair? | Anxiety | Envy | Boredom | Embarrassment
+2020s Films | In Inside Out 2, which new emotion is orange with wild hair? | Anxiety | Envy | Boredom | Embarrassment | easy
 2020s Films | What is the name of Tom Cruise's character in Top Gun: Maverick? | Pete Mitchell | Nick Bradshaw | Ethan Hunt | Jack Reacher
 2020s Films | Who shouts "Chicken jockey!" in A Minecraft Movie? | Jack Black | Jason Momoa | Will Ferrell | Kevin Hart
-2020s Films | What is the name of the alien world in the Avatar films? | Pandora | Arrakis | Tatooine | Endor
-2020s Films | Where does Paddington travel in the 2024 film? | Peru | Paris | Brazil | Australia
-Superheroes | What is Batman's real name? | Bruce Wayne | Clark Kent | Tony Stark | Bruce Banner
-Superheroes | What is Superman's weakness? | Kryptonite | Water | Gold | Silver
-Superheroes | Which planet does Superman come from? | Krypton | Asgard | Mars | Titan
-Superheroes | What bit Peter Parker? | A spider | A bat | A snake | An ant
-Superheroes | What is Iron Man's real name? | Tony Stark | Steve Rogers | Scott Lang | Peter Quill
-Superheroes | What is the name of Thor's hammer? | Mjolnir | Stormbreaker | Excalibur | Gungnir
+2020s Films | What is the name of the alien world in the Avatar films? | Pandora | Arrakis | Tatooine | Endor | easy
+2020s Films | Where does Paddington travel in the 2024 film? | Peru | Paris | Brazil | Australia | easy
+Superheroes | What is Batman's real name? | Bruce Wayne | Clark Kent | Tony Stark | Bruce Banner | easy
+Superheroes | What is Superman's weakness? | Kryptonite | Water | Gold | Silver | easy
+Superheroes | Which planet does Superman come from? | Krypton | Asgard | Mars | Titan | easy
+Superheroes | What bit Peter Parker? | A spider | A bat | A snake | An ant | easy
+Superheroes | What is Iron Man's real name? | Tony Stark | Steve Rogers | Scott Lang | Peter Quill | easy
+Superheroes | What is the name of Thor's hammer? | Mjolnir | Stormbreaker | Excalibur | Gungnir | easy
 Superheroes | What is Captain America's shield made of? | Vibranium | Adamantium | Titanium | Steel
 Superheroes | How many Infinity Stones does Thanos collect? | Six | Four | Five | Seven
-Superheroes | What does Groot nearly always say? | I am Groot | Hello there | Groot smash | Up, up and away
-Superheroes | Which superhero comes from Wakanda? | Black Panther | Black Widow | Falcon | Ant-Man
-Superheroes | Who is Batman's butler? | Alfred | Jarvis | Jeeves | Lurch
+Superheroes | What does Groot nearly always say? | I am Groot | Hello there | Groot smash | Up, up and away | easy
+Superheroes | Which superhero comes from Wakanda? | Black Panther | Black Widow | Falcon | Ant-Man | easy
+Superheroes | Who is Batman's butler? | Alfred | Jarvis | Jeeves | Lurch | easy
 Superheroes | Who played Wolverine in the X-Men films? | Hugh Jackman | Ryan Reynolds | Patrick Stewart | Ian McKellen
 Superheroes | Who played the Joker in The Dark Knight? | Heath Ledger | Jack Nicholson | Joaquin Phoenix | Jared Leto
-Superheroes | What does Wonder Woman use to make people tell the truth? | A golden lasso | A magic mirror | A silver ring | Her crown
-Superheroes | Which hero can talk to sea creatures? | Aquaman | The Flash | Green Lantern | Hawkeye
-Superheroes | What colour does Bruce Banner turn when he's angry? | Green | Blue | Red | Purple
+Superheroes | What does Wonder Woman use to make people tell the truth? | A golden lasso | A magic mirror | A silver ring | Her crown | easy
+Superheroes | Which hero can talk to sea creatures? | Aquaman | The Flash | Green Lantern | Hawkeye | easy
+Superheroes | What colour does Bruce Banner turn when he's angry? | Green | Blue | Red | Purple | easy
 Superheroes | Who played Deadpool? | Ryan Reynolds | Ryan Gosling | Chris Pratt | Paul Rudd
 Superheroes | What is the name of the newspaper where Clark Kent works? | The Daily Planet | The Daily Bugle | The Gotham Gazette | The Daily Prophet
-Superheroes | Which city does Batman protect? | Gotham City | Metropolis | Star City | New York
-Cartoons | Which Disney princess has a pet tiger? | Jasmine | Belle | Ariel | Mulan
-Cartoons | In The Little Mermaid, what does Ariel give up to become human? | Her voice | Her hair | Her crown | Her memory
-Cartoons | What is the name of the boy who owns Woody and Buzz? | Andy | Sid | Danny | Bobby
-Cartoons | What does Buzz Lightyear say? To infinity and what? | Beyond | Back | The stars | The moon
-Cartoons | What is the meerkat called in The Lion King? | Timon | Pumbaa | Zazu | Rafiki
-Cartoons | What does "Hakuna Matata" mean in The Lion King? | No worries | Good morning | Long live the king | Run away
-Cartoons | How many dwarfs does Snow White meet? | Seven | Five | Six | Eight
+Superheroes | Which city does Batman protect? | Gotham City | Metropolis | Star City | New York | easy
+Cartoons | Which Disney princess has a pet tiger? | Jasmine | Belle | Ariel | Mulan | easy
+Cartoons | In The Little Mermaid, what does Ariel give up to become human? | Her voice | Her hair | Her crown | Her memory | easy
+Cartoons | What is the name of the boy who owns Woody and Buzz? | Andy | Sid | Danny | Bobby | easy
+Cartoons | What does Buzz Lightyear say? To infinity and what? | Beyond | Back | The stars | The moon | easy
+Cartoons | What is the meerkat called in The Lion King? | Timon | Pumbaa | Zazu | Rafiki | easy
+Cartoons | What does "Hakuna Matata" mean in The Lion King? | No worries | Good morning | Long live the king | Run away | easy
+Cartoons | How many dwarfs does Snow White meet? | Seven | Five | Six | Eight | easy
 Cartoons | What number is Stitch in Lilo and Stitch? | Experiment 626 | Experiment 101 | Experiment 007 | Experiment 999
-Cartoons | Who does Gru steal in Despicable Me? | The Moon | The Eiffel Tower | Big Ben | The Sun
-Cartoons | What kind of animal is Judy Hopps in Zootropolis? | A rabbit | A fox | A sheep | An otter
-Cartoons | In Moana, what does Maui use to change shape? | A magic fish hook | A magic flute | A golden comb | A shark tooth
-Cartoons | What kind of animal is Po, the Dragon Warrior? | A panda | A tiger | A bear | A monkey
-Cartoons | In Chicken Run, what do the chickens build to escape? | A flying machine | A tunnel | A boat | A rocket
-Cartoons | What cheese do Wallace and Gromit love? | Wensleydale | Cheddar | Brie | Stilton
-Cartoons | What do the monsters in Monsters, Inc. first collect for power? | Screams | Laughs | Tears | Dreams
-Cartoons | What is the name of Shrek's wife? | Fiona | Farquaad | Dragon | Rapunzel
-Cartoons | In Beauty and the Beast, what is Lumière? | A candlestick | A clock | A teapot | A feather duster
-Cartoons | What is Dumbo able to fly with? | His ears | A cape | A balloon | A magic hat
-Wizards and Quests | What is the name of Harry Potter's owl? | Hedwig | Errol | Pigwidgeon | Crookshanks
-Wizards and Quests | Which platform does the Hogwarts Express leave from? | Nine and three quarters | Seven and a half | Ten and a quarter | Thirteen
-Wizards and Quests | Which Hogwarts house is Harry Potter in? | Gryffindor | Slytherin | Hufflepuff | Ravenclaw
-Wizards and Quests | What position does Harry play in Quidditch? | Seeker | Keeper | Chaser | Beater
+Cartoons | Who does Gru steal in Despicable Me? | The Moon | The Eiffel Tower | Big Ben | The Sun | easy
+Cartoons | What kind of animal is Judy Hopps in Zootropolis? | A rabbit | A fox | A sheep | An otter | easy
+Cartoons | In Moana, what does Maui use to change shape? | A magic fish hook | A magic flute | A golden comb | A shark tooth | easy
+Cartoons | What kind of animal is Po, the Dragon Warrior? | A panda | A tiger | A bear | A monkey | easy
+Cartoons | In Chicken Run, what do the chickens build to escape? | A flying machine | A tunnel | A boat | A rocket | easy
+Cartoons | What cheese do Wallace and Gromit love? | Wensleydale | Cheddar | Brie | Stilton | easy
+Cartoons | What do the monsters in Monsters, Inc. first collect for power? | Screams | Laughs | Tears | Dreams | easy
+Cartoons | What is the name of Shrek's wife? | Fiona | Farquaad | Dragon | Rapunzel | easy
+Cartoons | In Beauty and the Beast, what is Lumière? | A candlestick | A clock | A teapot | A feather duster | easy
+Cartoons | What is Dumbo able to fly with? | His ears | A cape | A balloon | A magic hat | easy
+Wizards and Quests | What is the name of Harry Potter's owl? | Hedwig | Errol | Pigwidgeon | Crookshanks | easy
+Wizards and Quests | Which platform does the Hogwarts Express leave from? | Nine and three quarters | Seven and a half | Ten and a quarter | Thirteen | easy
+Wizards and Quests | Which Hogwarts house is Harry Potter in? | Gryffindor | Slytherin | Hufflepuff | Ravenclaw | easy
+Wizards and Quests | What position does Harry play in Quidditch? | Seeker | Keeper | Chaser | Beater | easy
 Wizards and Quests | What is Voldemort's snake called? | Nagini | Basilisk | Kaa | Fang
-Wizards and Quests | What are non-magical people called in Harry Potter? | Muggles | Squibs | Giggles | Normals
-Wizards and Quests | What is the name of the house-elf who loves a sock? | Dobby | Kreacher | Winky | Griphook
+Wizards and Quests | What are non-magical people called in Harry Potter? | Muggles | Squibs | Giggles | Normals | easy
+Wizards and Quests | What is the name of the house-elf who loves a sock? | Dobby | Kreacher | Winky | Griphook | easy
 Wizards and Quests | Who played Hermione in the Harry Potter films? | Emma Watson | Bonnie Wright | Emma Stone | Keira Knightley
-Wizards and Quests | What does Gollum call the ring? | My precious | My treasure | My darling | My shiny
-Wizards and Quests | Who carries the ring to Mordor? | Frodo | Sam | Pippin | Gandalf
-Wizards and Quests | Which wizard says "You shall not pass"? | Gandalf | Dumbledore | Saruman | Merlin
+Wizards and Quests | What does Gollum call the ring? | My precious | My treasure | My darling | My shiny | easy
+Wizards and Quests | Who carries the ring to Mordor? | Frodo | Sam | Pippin | Gandalf | easy
+Wizards and Quests | Which wizard says "You shall not pass"? | Gandalf | Dumbledore | Saruman | Merlin | easy
 Wizards and Quests | In which country were The Lord of the Rings films made? | New Zealand | Australia | Iceland | Scotland
 Wizards and Quests | What is the dragon called in The Hobbit? | Smaug | Toothless | Drogon | Norbert
-Wizards and Quests | What do the children walk through to reach Narnia? | A wardrobe | A mirror | A painting | A tunnel
-Wizards and Quests | Which lion rules over Narnia? | Aslan | Mufasa | Alex | Elsa
+Wizards and Quests | What do the children walk through to reach Narnia? | A wardrobe | A mirror | A painting | A tunnel | easy
+Wizards and Quests | Which lion rules over Narnia? | Aslan | Mufasa | Alex | Elsa | easy
 Wizards and Quests | Who is Percy Jackson's father? | Poseidon | Zeus | Hades | Apollo
-Space and Sci-Fi | Who is Luke Skywalker's father? | Darth Vader | Obi-Wan Kenobi | Han Solo | Yoda
+Space and Sci-Fi | Who is Luke Skywalker's father? | Darth Vader | Obi-Wan Kenobi | Han Solo | Yoda | easy
 Space and Sci-Fi | What is the name of Han Solo's ship? | Millennium Falcon | Starship Enterprise | Serenity | Red Dwarf
-Space and Sci-Fi | What kind of creature is Chewbacca? | A Wookiee | An Ewok | A Hutt | A Klingon
-Space and Sci-Fi | What colour is Yoda? | Green | Blue | Grey | Brown
+Space and Sci-Fi | What kind of creature is Chewbacca? | A Wookiee | An Ewok | A Hutt | A Klingon | easy
+Space and Sci-Fi | What colour is Yoda? | Green | Blue | Grey | Brown | easy
 Space and Sci-Fi | What is the name of the ship in Star Trek? | Enterprise | Endeavour | Discovery One | Nostromo
 Space and Sci-Fi | Which planet is Mr Spock from? | Vulcan | Romulus | Mars | Krypton
 Space and Sci-Fi | Who is the captain in Star Trek: The Next Generation? | Jean-Luc Picard | James T. Kirk | Kathryn Janeway | Jonathan Archer
 Space and Sci-Fi | What does Captain Picard order to drink? | Earl Grey tea | Black coffee | Hot chocolate | Orange juice
 Space and Sci-Fi | What does the Doctor travel in? | The TARDIS | A DeLorean | The Millennium Falcon | A phone app
-Space and Sci-Fi | Which Doctor Who villains shout "Exterminate"? | Daleks | Cybermen | Weeping Angels | Sontarans
+Space and Sci-Fi | Which Doctor Who villains shout "Exterminate"? | Daleks | Cybermen | Weeping Angels | Sontarans | easy
 Space and Sci-Fi | What is Baby Yoda's real name in The Mandalorian? | Grogu | Gizmo | Groot | Greedo
 Space and Sci-Fi | In Apollo 13, what does the crew tell Houston they've had? | A problem | An idea | A visitor | A party
 Space and Sci-Fi | What is the desert planet in Dune called? | Arrakis | Tatooine | Pandora | Vulcan
@@ -159,29 +159,29 @@ Action Heroes | Who plays Dominic Toretto in the Fast and Furious films? | Vin D
 Action Heroes | What does Indiana Jones carry? | A whip | A sword | A crossbow | A boomerang
 Action Heroes | Who has "a very particular set of skills" in Taken? | Liam Neeson | Pierce Brosnan | Sean Bean | Colin Farrell
 Action Heroes | What do the heroes drive in The Italian Job? | Minis | Beetles | Jaguars | Vans
-Christmas Films | What is the main food group for elves, according to Buddy in Elf? | Sweets | Vegetables | Pizza | Turkey
+Christmas Films | What is the main food group for elves, according to Buddy in Elf? | Sweets | Vegetables | Pizza | Turkey | easy
 Christmas Films | Who played Buddy the Elf? | Will Ferrell | Jim Carrey | Ben Stiller | Adam Sandler
 Christmas Films | In The Muppet Christmas Carol, who plays Scrooge? | Michael Caine | Patrick Stewart | Bill Murray | Tim Curry
 Christmas Films | Which Muppet plays Bob Cratchit in The Muppet Christmas Carol? | Kermit the Frog | Fozzie Bear | Gonzo | Scooter
-Christmas Films | What does the Grinch steal? | Christmas | The Moon | Easter | A reindeer
-Christmas Films | What is the name of the Grinch's dog? | Max | Buddy | Rex | Zero
+Christmas Films | What does the Grinch steal? | Christmas | The Moon | Easter | A reindeer | easy
+Christmas Films | What is the name of the Grinch's dog? | Max | Buddy | Rex | Zero | easy
 Christmas Films | Which toy is Arnold Schwarzenegger hunting for in Jingle All the Way? | Turbo Man | Buzz Lightyear | Action Man | Mega Bot
 Christmas Films | What happens every time a bell rings in It's a Wonderful Life? | An angel gets its wings | A wish comes true | It starts to snow | Santa wakes up
 Christmas Films | Who played the Prime Minister in Love Actually? | Hugh Grant | Colin Firth | Bill Nighy | Alan Rickman
-Christmas Films | What does the train in The Polar Express head for? | The North Pole | Lapland Airport | Iceland | The Moon
-Christmas Films | In The Snowman, how does the snowman travel with the boy? | By flying | By sleigh | By train | By boat
+Christmas Films | What does the train in The Polar Express head for? | The North Pole | Lapland Airport | Iceland | The Moon | easy
+Christmas Films | In The Snowman, how does the snowman travel with the boy? | By flying | By sleigh | By train | By boat | easy
 Christmas Films | Who becomes Santa in The Santa Clause? | Tim Allen | Tom Hanks | Kurt Russell | Dudley Moore
 Christmas Films | In which city is the film Nativity! set? | Coventry | Liverpool | Cardiff | Leeds
-Christmas Films | What does Kevin swing down the stairs at the burglars in Home Alone? | Paint cans | Bowling balls | Pillows | Christmas trees
+Christmas Films | What does Kevin swing down the stairs at the burglars in Home Alone? | Paint cans | Bowling balls | Pillows | Christmas trees | easy
 Musicals | What is the name of the gang John Travolta leads in Grease? | The T-Birds | The Pink Ladies | The Jets | The Scorpions
 Musicals | Who played Sandy in Grease? | Olivia Newton-John | Stockard Channing | Julie Andrews | Liza Minnelli
-Musicals | Which nanny arrives with an umbrella? | Mary Poppins | Nanny McPhee | Maria von Trapp | Mrs. Doubtfire
-Musicals | What helps the medicine go down? | A spoonful of sugar | A cup of tea | A slice of cake | A drop of honey
+Musicals | Which nanny arrives with an umbrella? | Mary Poppins | Nanny McPhee | Maria von Trapp | Mrs. Doubtfire | easy
+Musicals | What helps the medicine go down? | A spoonful of sugar | A cup of tea | A slice of cake | A drop of honey | easy
 Musicals | In which country is The Sound of Music set? | Austria | Germany | Switzerland | France
-Musicals | Which road does Dorothy follow in The Wizard of Oz? | The yellow brick road | The red stone road | The golden mile | The emerald path
-Musicals | What does the Tin Man want in The Wizard of Oz? | A heart | A brain | Courage | A home
-Musicals | What do you find inside five Willy Wonka chocolate bars? | A golden ticket | A silver coin | A gold ring | A free bar voucher
-Musicals | What are Willy Wonka's workers called? | Oompa-Loompas | Munchkins | Minions | Hobbits
+Musicals | Which road does Dorothy follow in The Wizard of Oz? | The yellow brick road | The red stone road | The golden mile | The emerald path | easy
+Musicals | What does the Tin Man want in The Wizard of Oz? | A heart | A brain | Courage | A home | easy
+Musicals | What do you find inside five Willy Wonka chocolate bars? | A golden ticket | A silver coin | A gold ring | A free bar voucher | easy
+Musicals | What are Willy Wonka's workers called? | Oompa-Loompas | Munchkins | Minions | Hobbits | easy
 Musicals | Which musical has the song "Defying Gravity"? | Wicked | Hamilton | Les Misérables | Cats
 Musicals | What kind of band are The Commitments, from Dublin? | Soul | Heavy metal | Punk | Country
 Musicals | Which orphan asks for more in the musical based on a Dickens book? | Oliver | Annie | Gavroche | Bugsy
@@ -195,7 +195,7 @@ Scary Films | What does the boy say he sees in The Sixth Sense? | Dead people | 
 Scary Films | Which mask does Michael Myers wear in Halloween? | A white mask | A hockey mask | A pig mask | A clown mask
 Scary Films | Who visits teenagers' dreams on Elm Street? | Freddy Krueger | Jason Voorhees | Ghostface | Pinhead
 Scary Films | What do you do to survive in A Quiet Place? | Stay silent | Stay awake | Stay in the light | Stay underwater
-TV Shows | Which TV family lives at 742 Evergreen Terrace? | The Simpsons | The Griffins | The Smiths | The Jetsons
+TV Shows | Which TV family lives at 742 Evergreen Terrace? | The Simpsons | The Griffins | The Smiths | The Jetsons | easy
 TV Shows | Who hosts the UK version of The Traitors? | Claudia Winkleman | Davina McCall | Holly Willoughby | Tess Daly
 TV Shows | Where is the UK version of The Traitors filmed? | A Scottish castle | An Irish mansion | A Welsh island | A London hotel
 TV Shows | In Friends, what are Ross and Rachel arguing about being on? | A break | A diet | A date | A plane
@@ -205,7 +205,7 @@ TV Shows | "I'm a Celebrity, get me out of" where? | Here | There | The jungle |
 TV Shows | Which TV judge gives out handshakes on Bake Off? | Paul Hollywood | Gregg Wallace | Simon Cowell | Craig Revel Horwood
 TV Shows | In Only Fools and Horses, what does Del Boy fall through? | The bar | The roof | The ice | A window
 TV Shows | Who is the evil baby genius in Family Guy? | Stewie | Chris | Brian | Bart
-TV Shows | What kind of animal is Brian in Family Guy? | A dog | A cat | A bear | A fish
+TV Shows | What kind of animal is Brian in Family Guy? | A dog | A cat | A bear | A fish | easy
 TV Shows | What is the name of the robot in Futurama? | Bender | Marvin | Dalek | Data
 TV Shows | How does Fry end up in the future in Futurama? | He is frozen | He uses a time machine | He hits his head | He falls down a hole
 TV Shows | Which police drama had everyone asking who H was? | Line of Duty | Broadchurch | Luther | Happy Valley
@@ -213,17 +213,17 @@ TV Shows | What does Mrs Doyle keep offering everyone in Father Ted? | Tea | Whi
 TV Shows | In Stranger Things, what is the spooky other world called? | The Upside Down | The Other Side | The Underworld | The Dark Place
 TV Shows | Which family lives at Downton Abbey? | The Crawleys | The Bellamys | The Windsors | The Bridgertons
 TV Shows | In Derry Girls, what is the English boy at the girls' school called? | James | Michael | Colm | Gerry
-Cartoons on TV | What kind of dog is Scooby-Doo? | A Great Dane | A Labrador | A Poodle | A Boxer
-Cartoons on TV | What are the Teenage Mutant Ninja Turtles' favourite food? | Pizza | Burgers | Noodles | Seaweed
-Cartoons on TV | Who is Scrooge McDuck's most famous nephew? | Donald Duck | Daffy Duck | Howard | Launchpad
-Cartoons on TV | What does Scrooge McDuck like to swim in? | Money | Champagne | Chocolate | Custard
-Cartoons on TV | What is the name of Fred Flintstone's best friend? | Barney Rubble | George Jetson | Top Cat | Yogi Bear
-Cartoons on TV | What does Popeye eat to get strong? | Spinach | Cabbage | Eggs | Porridge
-Cartoons on TV | What is the name of Bart Simpson's baby sister? | Maggie | Lisa | Marge | Patty
-Cartoons on TV | Which bear steals picnic baskets in Jellystone Park? | Yogi Bear | Paddington | Baloo | SuperTed
+Cartoons on TV | What kind of dog is Scooby-Doo? | A Great Dane | A Labrador | A Poodle | A Boxer | easy
+Cartoons on TV | What are the Teenage Mutant Ninja Turtles' favourite food? | Pizza | Burgers | Noodles | Seaweed | easy
+Cartoons on TV | Who is Scrooge McDuck's most famous nephew? | Donald Duck | Daffy Duck | Howard | Launchpad | easy
+Cartoons on TV | What does Scrooge McDuck like to swim in? | Money | Champagne | Chocolate | Custard | easy
+Cartoons on TV | What is the name of Fred Flintstone's best friend? | Barney Rubble | George Jetson | Top Cat | Yogi Bear | easy
+Cartoons on TV | What does Popeye eat to get strong? | Spinach | Cabbage | Eggs | Porridge | easy
+Cartoons on TV | What is the name of Bart Simpson's baby sister? | Maggie | Lisa | Marge | Patty | easy
+Cartoons on TV | Which bear steals picnic baskets in Jellystone Park? | Yogi Bear | Paddington | Baloo | SuperTed | easy
 Cartoons on TV | What is He-Man's sword the sword of? | Power | Justice | Truth | Destiny
 Cartoons on TV | Who is Danger Mouse's sidekick? | Penfold | Orville | Bagpuss | Muttley
-Cartoons on TV | What is Bluey's little sister called? | Bingo | Bandit | Chilli | Muffin
-Cartoons on TV | What is Peppa Pig's little brother called? | George | Freddy | Danny | Pedro
-Cartoons on TV | Who lives in the Hundred Acre Wood and loves honey? | Winnie-the-Pooh | Paddington | Rupert Bear | Sooty
-Cartoons on TV | Who is always chasing the Road Runner? | Wile E. Coyote | Sylvester | Tom | Elmer Fudd
+Cartoons on TV | What is Bluey's little sister called? | Bingo | Bandit | Chilli | Muffin | easy
+Cartoons on TV | What is Peppa Pig's little brother called? | George | Freddy | Danny | Pedro | easy
+Cartoons on TV | Who lives in the Hundred Acre Wood and loves honey? | Winnie-the-Pooh | Paddington | Rupert Bear | Sooty | easy
+Cartoons on TV | Who is always chasing the Road Runner? | Wile E. Coyote | Sylvester | Tom | Elmer Fudd | easy

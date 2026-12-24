@@ -212,3 +212,38 @@ test('everyone has their own noise, chosen with green and yellow', () => {
   assert.equal(g.player('p0').noise, 10); assert.equal(heard.at(-1), 'noise:10');
   g.press('p0', 'red'); assert.equal(heard.at(-1), 'noise:10');
 });
+
+// ---- children ----
+test('a child gets longer to answer, and nobody else can use it', () => {
+  const { g, clock, score } = setup(2, 'everyone'); g.setKid('p1', true); clock.run(T.read + T.answer);
+  assert.equal(g.phase, 'answer'); assert.equal(g.view().extra, true);
+  g.press('p0', 2); assert.equal(g.answers.size, 0);
+  g.press('p1', 2); assert.equal(g.phase, 'reveal'); assert.deepEqual([score(0), score(1)], [0, 250]);
+});
+test('no extra time without a child, once the child has answered, or when it runs out', () => {
+  let { g, clock } = setup(2, 'everyone'); clock.run(T.read + T.answer); assert.equal(g.phase, 'reveal');
+  ({ g, clock } = setup(2, 'everyone')); g.setKid('p1', true); clock.run(T.read); g.press('p1', 0); clock.run(T.answer); assert.equal(g.phase, 'reveal');
+  ({ g, clock } = setup(2, 'everyone')); g.setKid('p1', true); clock.run(T.read + T.answer + T.kidExtra); assert.equal(g.phase, 'reveal');
+});
+test('a child leaving during their extra time does not hold everybody up', () => {
+  const { g, clock } = setup(2, 'everyone'); g.setKid('p1', true); clock.run(T.read + T.answer); g.setConnected('p1', false); assert.equal(g.phase, 'reveal');
+});
+test('quick draw halves a child’s time', () => {
+  const { g, clock, score } = setup(2, 'quick'); g.setKid('p1', true); clock.run(T.read);
+  clock.run(3000); g.press('p0', 2); clock.run(2000); g.press('p1', 2); assert.deepEqual([score(0), score(1)], [300, 400]);
+});
+test('the bomb asks a child something easy and gives them longer', () => {
+  const asked = [], clock = new Clock(), g = new Game({ draw: (w) => { asked.push(w.easy ?? null); return Q(); }, clock, rnd: () => 0.5 });
+  g.join({ id: 'p0', kind: 'phone', name: 'A', kid: true }); g.join({ id: 'p1', kind: 'phone', name: 'B' });
+  g.start(); g.plan = ['potato']; g.roundNo = -1; g._nextRound(); clock.run(T.intro);
+  assert.equal(g.holder, 'p0'); assert.equal(asked.at(-1), 'all'); assert.equal(g.timeLeft().total, T.potato + T.kidPotato);
+  tap(g, clock, 'p0', 2); clock.run(T.passed); assert.equal(g.holder, 'p1'); assert.equal(asked.at(-1), null); assert.equal(g.timeLeft().total, T.potato);
+});
+test('a finished game reports who played, and characters without a name stay out of it', () => {
+  const clock = new Clock(), g = new Game({ draw: Q, clock, rnd: () => 0.5 }); let r = null; g.on('finished', (x) => { r = x; });
+  g.join({ id: 'p0', kind: 'phone', name: 'Anna' }); g.join({ id: 'p1', kind: 'usb' });
+  g.start(); g.plan = ['robbery']; g.roundNo = -1; g._nextRound(); clock.run(T.intro + T.read);
+  clock.run(420); g.press('p0', 'red'); tap(g, clock, 'p0', 2); assert.deepEqual(g.fastest, { name: 'Anna', ms: 420 });
+  g.plan = ['robbery']; g._endRound(); assert.equal(g.phase, 'final');
+  assert.equal(r.players.find((p) => p.name === 'Anna').place, 1); assert.equal(r.players.filter((p) => p.name === null).length, 1); assert.equal(r.fastest.ms, 420);
+});

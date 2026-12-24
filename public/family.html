@@ -1,0 +1,13 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Family photos and videos: Big Red</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/setup.css"></head><body><main>
+<h1>Family photos and videos</h1>
+<form id="pin" hidden><label>PIN<input id="pinv" inputmode="numeric" maxlength="4" autocomplete="off"></label><button>Carry on</button><p>It’s in Setup on the game machine, beside the code for your phone.</p></form>
+<div id="all" hidden>
+<form id="new"><label for="file">1. Choose a photo or video</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/*">
+<div id="look" hidden><img id="pic" alt="" hidden><video id="vid" controls playsinline hidden></video><p id="vhelp" hidden>The game uses 12 seconds. Move the video to where they should start.</p></div>
+<label>2. Your question<input id="text" maxlength="160" autocomplete="off" placeholder="Whose baby photo is this?"></label>
+<label>3. Right answer<input id="right" maxlength="60" autocomplete="off"></label>
+<fieldset><legend>4. Three wrong answers</legend><input class="wrong" maxlength="60" autocomplete="off" aria-label="Wrong answer 1"><input class="wrong" maxlength="60" autocomplete="off" aria-label="Wrong answer 2"><input class="wrong" maxlength="60" autocomplete="off" aria-label="Wrong answer 3"></fieldset>
+<div class="row"><button id="save">Add it to the game</button><button id="cancel" type="button" hidden>Cancel</button></div><p id="msg" role="status"></p></form>
+<section><h2>In the game</h2><p id="stat"></p><ul id="list"></ul></section>
+<p><a href="/setup">Back to Setup</a></p></div></main><script type="module" src="/family.js"></script></body></html>

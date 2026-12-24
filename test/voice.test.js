@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { EventEmitter } from 'node:events';
-import { Voice, keyOf } from '../lib/voice.js';
+import { Voice, keyOf, HOST_VOICE } from '../lib/voice.js';
 import { Host } from '../lib/host.js';
 import { Game, T } from '../lib/game.js';
 
@@ -77,6 +77,7 @@ test('the recordings that come with the game are used, after your own voice and 
   fs.writeFileSync(path.join(r.v.bundled, `${keyOf('A')}.mp3`), Buffer.alloc(16000));
   r.v.prepare('A'); assert.equal(r.v.clip('A').ms, 1000); assert.deepEqual(r.v.missing(['A', 'B']), ['B']);
   // Somebody who picks their own voice can still make every line in it.
+  r.v.cfg.elevenVoice = HOST_VOICE; assert.deepEqual(r.v.missing(['A', 'B']), ['B']);
   r.v.cfg.elevenVoice = 'v1'; assert.deepEqual(r.v.missing(['A', 'B']), ['A', 'B']); assert.equal(r.v.clip('A').ms, 1000);
   r.eleven('A'); assert.equal(r.v.clip('A').ms, 2000);
 });

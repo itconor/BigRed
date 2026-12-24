@@ -34,6 +34,13 @@ function show(d) {
   $('vneed').textContent = v.need ? `${n(v.need)} lines to make, ${n(v.chars)} characters.${v.account && v.account.left !== null ? ` Your plan has ${n(v.account.left)} credits left.` : ''}` : 'Every line is made.';
   $('vgo').disabled = B.running || !v.hasKey || !v.elevenVoice || !v.need; $('vstop').hidden = !B.running;
   $('vmsg').textContent = B.running ? `Making ${n(B.done)} of ${n(B.total)}…` : B.message;
+  $('famstat').textContent = d.family.length ? `${n(d.family.length)} added.${d.family.length < 3 ? ' Add at least three and “Our Family” becomes a category.' : ' “Our Family” is a category in the game.'}` : 'None yet.';
+  if (d.pin) $('fpin').textContent = d.pin;
+  if (d.familyQr && $('famqr').hidden) { $('famqr').hidden = false; $('famqr').lastElementChild.append(document.importNode(new DOMParser().parseFromString(d.familyQr, 'image/svg+xml').documentElement, true)); }
+  const S = d.scores; $('sstat').textContent = S.rows.length ? `${n(S.games)} ${S.games === 1 ? 'game' : 'games'} played.${S.fastest ? ` Fastest buzz: ${S.fastest.name}, ${(S.fastest.ms / 1000).toFixed(2)} seconds.` : ''}` : 'Finish a game and it’ll show here. Only players who’ve typed a name count.';
+  $('stab').hidden = $('sclear').hidden = !S.rows.length; const sk = JSON.stringify(S.rows);
+  if ($('stab').dataset.k !== sk) { $('stab').dataset.k = sk; $('stab').tBodies[0].replaceChildren(...S.rows.map((r) => { const tr = document.createElement('tr'); for (const x of [r.name, r.wins, r.games, n(r.best)]) tr.append(Object.assign(document.createElement('td'), { textContent: x })); const td = document.createElement('td'); td.append(Object.assign(document.createElement('button'), { textContent: 'Remove', ariaLabel: `Remove ${r.name}`, onclick: () => { if (confirm(`Take ${r.name} off the scoreboard? This can’t be undone.`)) act('/api/scores/remove', { name: r.name }, 'Removed.'); } })); tr.append(td); return tr; })); }
+  $('upd').checked = d.updates; const V = $('vers'), vt = d.update ? `Big Red ${d.update} is out. You have ${d.version}. ` : `This is Big Red ${d.version}.`; if (V.dataset.t !== vt) { V.dataset.t = vt; V.textContent = vt; if (d.update) V.append(Object.assign(document.createElement('a'), { href: window.bigRedApp ? 'https://bigredquiz.com/#download' : 'https://github.com/itconor/BigRed/releases/latest', textContent: 'Get it', target: '_blank', rel: 'noopener' })); }
   if (first) {
     $('vnamesv').value = v.names; $('root').value = d.root; $('urlv').value = d.customUrl; $('ffilm').value = d.finder.roots.film; $('ftv').value = d.finder.roots.tv; first = false; }
 }
@@ -68,6 +75,8 @@ $('fuse').onchange = load;
 $('trivia').onclick = () => act('/api/trivia', {}, 'Fetching, about 20 seconds.');
 $('forget').onclick = () => act('/api/forget', {}, 'Every question can come up again.');
 $('packs').onclick = () => act('/api/packs', {}, 'Question packs reloaded.');
+$('upd').onchange = (e) => act('/api/updates', { on: e.target.checked }, 'Saved.');
+$('sclear').onclick = () => { if (confirm('Wipe every win and score? This can’t be undone.')) act('/api/scores/clear', {}, 'The scoreboard is empty.'); };
 $('grown').onchange = (e) => act('/api/mix', { grownUp: e.target.checked }, 'Saved.');
 $('picker').onchange = (e) => act('/api/picker', { picker: e.target.value }, 'Saved.');
 $('vmode').onchange = (e) => act('/api/voice', { mode: e.target.value }, 'Saved.');

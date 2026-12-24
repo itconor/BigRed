@@ -26,6 +26,7 @@ const dome = (label, off = false) => `<button class="dome" data-b="red" ${off ? 
 const keys = (labels, mine = null) => `<div class="keys ${mine !== null ? 'done' : ''}">${labels.map((l, i) => `<button class="key c-${COLOURS[i]} ${mine === i ? 'mine' : ''}" data-b="${i}" ${mine !== null ? 'disabled' : ''}>${esc(l)}</button>`).join('')}</div>`;
 const mid = (title, text = '', mood = 'ok') => `<div class="mid">${face(me().avatar, mood)}<h1>${title}</h1><p>${text}</p></div>`;
 
+const mySwitch = (p) => `<button class="kid ${p.kid ? 'on' : ''}" data-kid aria-pressed="${p.kid}">${p.kid ? 'Playing as a child' : 'Playing as a child? Tap here'}</button>`;
 function view() {
   const p = me();
   if (!p) return s.full ? '<div class="mid"><h1>All eight places are taken</h1><p>You’ll be able to join when someone leaves.</p></div>'
@@ -33,15 +34,15 @@ function view() {
   if (s.paused) return mid('Paused', s.captain ? 'Open the menu to carry on.' : 'Back in a minute.');
   const mine = s.buzzer === p.id;
   switch (s.phase) {
-    case 'lobby': return `<div class="swap"><button data-b="0" aria-label="Previous character">‹</button>${face(p.avatar, p.ready ? 'happy' : 'ok')}<button data-b="1" aria-label="Next character">›</button></div><div class="swap noise"><button data-b="2" aria-label="Previous buzzer noise">‹</button><b><small>Your buzzer</small>${esc(p.noise)}</b><button data-b="3" aria-label="Next buzzer noise">›</button></div>${dome(p.ready ? 'Ready!' : 'I’m ready')}<p>${p.ready ? 'Waiting for everyone else' : 'Pick a character and a noise, then hit the button'}</p>`;
+    case 'lobby': return `<div class="swap"><button data-b="0" aria-label="Previous character">‹</button>${face(p.avatar, p.ready ? 'happy' : 'ok')}<button data-b="1" aria-label="Next character">›</button></div><div class="swap noise"><button data-b="2" aria-label="Previous buzzer noise">‹</button><b><small>Your buzzer</small>${esc(p.noise)}</b><button data-b="3" aria-label="Next buzzer noise">›</button></div>${dome(p.ready ? 'Ready!' : 'I’m ready')}<p>${p.ready ? 'Waiting for everyone else' : 'Pick a character and a noise, then hit the button'}</p>${mySwitch(p)}`;
     case 'intro': return mid(esc(s.round.name), esc(s.round.how));
-    case 'read': return s.round.id === 'intro' ? mid('Listen…', 'The points drop as it plays') : s.round.id === 'robbery' ? dome('Wait…', true) : mid(s.question.hasVideo ? 'Watch…' : s.question.hasAudio ? 'Listen…' : 'Get ready…', 'Eyes on the TV');
+    case 'read': return s.round.id === 'intro' ? mid('Listen…', 'The points drop as it plays') : s.round.id === 'robbery' ? dome('Wait…', true) : mid(s.question.hasPicture ? 'Look…' : s.question.hasVideo ? 'Watch…' : s.question.hasAudio ? 'Listen…' : 'Get ready…', 'Eyes on the TV');
     case 'pick': return !s.chooser || s.chooser === p.id ? `<p>${s.chooser ? 'You choose the category' : 'Vote for a category'}</p>${keys(s.choices, s.mine)}` : mid(`${nm(s.chooser)} is choosing`, 'Hope it’s a good one.');
     case 'picked': return mid(esc(s.topic), 'Eyes on the TV');
     case 'bet': return `<p>${esc(s.topic ?? 'Pot Luck')}: how sure are you?</p>${keys(s.bets.map(money), p.answered ? s.betIndex : null)}`;
     case 'toss': return mine ? `<p>Who gets the pie?</p>${keys(s.victims.map((v) => s.players.find((o) => o.id === v)?.name ?? ''))}` : mid('Duck!', `${nm(s.buzzer)} has a pie.`, 'sad');
     case 'drain': return p.out ? mid('Out of time', 'Watch the rest from here.', 'sad') : keys(s.question.options, s.mine);
-    case 'answer': return p.out ? mid('Covered in pie', 'You’re out until the next round.', 'sad') : keys(s.question.options, s.mine);
+    case 'answer': return p.out ? mid('Covered in pie', 'You’re out until the next round.', 'sad') : s.extra && !p.kid && s.mine === null ? mid('Time’s up', 'The children get a bit longer.') : keys(s.question.options, s.mine);
     case 'buzz': return p.out ? mid('You’ve had your go', 'Someone else gets a chance.', 'sad') : dome('Buzz!');
     case 'solo': return mine ? keys(s.question.options) : mid(`${nm(s.buzzer)} buzzed`, 'Fingers crossed they’re wrong.');
     case 'steal': return mine ? `<p>Who do you want to rob?</p>${keys(s.victims.map((v) => { const x = s.players.find((o) => o.id === v); return `${x?.name}: ${money(x?.score ?? 0)}`; }))}` : mid('Hide your points!', `${nm(s.buzzer)} is choosing who to rob.`, 'sad');
@@ -68,23 +69,28 @@ function draw() {
   if ($('menu').open && !$('menu').contains(document.activeElement?.closest?.('input'))) menu();
 }
 document.addEventListener('submit', (e) => {
-  e.preventDefault(); const n = $('n').value.trim(); store.set('bigred-name', n); send({ t: 'join', name: n });
+  e.preventDefault(); const n = $('n').value.trim(); store.set('bigred-name', n); send({ t: 'join', name: n, kid: store.get('bigred-kid') === '1' });
 });
+const setKid = (on) => { store.set('bigred-kid', on ? '1' : '0'); send({ t: 'kid', on }); };
+$('pad').addEventListener('click', (e) => { if (e.target.closest('[data-kid]')) setKid(!me().kid); });
 // Pointer down, not click: a buzzer has to go off when you hit it, not when you let go.
 $('pad').addEventListener('pointerdown', (e) => {
   const b = e.target.closest('[data-b]'); if (!b || b.disabled) return;
   e.preventDefault(); press(b.dataset.b === 'red' ? 'red' : +b.dataset.b);
 });
 $('pad').addEventListener('keydown', (e) => { const b = e.target.closest('[data-b]'); if (b && !e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(b.dataset.b === 'red' ? 'red' : +b.dataset.b); } });
-$('me').addEventListener('click', (e) => { if (e.target.closest('[data-menu]')) { menu(); $('menu').showModal(); } });
+$('me').addEventListener('click', (e) => { if (e.target.closest('[data-menu]')) { board = false; menu(); $('menu').showModal(); } });
 
+let board = false;
 function menu() {
+  if (board && s.board) { $('menu').innerHTML = `<h2>Family scoreboard</h2><div class="list"><table><tr><th>Name</th><th>Wins</th><th>Best score</th></tr>${s.board.rows.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.wins}</td><td>${money(r.best)}</td></tr>`).join('')}</table>${s.board.fastest ? `<p>Fastest buzz: ${esc(s.board.fastest.name)}, ${(s.board.fastest.ms / 1000).toFixed(2)} seconds</p>` : ''}<button data-do="back">Back</button></div>`; return; }
   const lobby = s.phase === 'lobby', c = s.captain, b = (act, t, cls = '') => `<button class="${cls}" data-do="${act}">${t}</button>`;
   $('menu').innerHTML = `<h2>${c ? 'You’re the captain' : 'Menu'}</h2><div class="list">
   ${c && lobby ? `<p>Game length</p><div class="seg">${['short', 'medium', 'long'].map((l) => `<button data-len="${l}" class="${s.length === l ? 'on' : ''}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div><p>Who picks the category?</p><div class="seg">${[['last', 'Last place'], ['winner', 'Winner'], ['vote', 'Vote']].map(([v, t]) => `<button data-pick="${v}" class="${s.picker === v ? 'on' : ''}">${t}</button>`).join('')}</div>${b('start', 'Start now')}` : ''}
-  ${c && !lobby && s.phase !== 'final' ? b('pause', s.paused ? 'Carry on' : 'Pause') + b('skip', 'Skip this bit') + (s.question?.hasVideo ? b('bin', 'Never show this clip again') : '') : ''}
-  ${s.players.filter((p) => p.id === s.me || (c && (p.kind === 'usb' || !p.connected))).map((p) => `<div class="p"><input aria-label="Name for ${esc(p.name)}" maxlength="14" value="${esc(p.name)}" data-name="${esc(p.id)}">${p.id === s.me ? '' : `<button data-remove="${esc(p.id)}">Remove</button>`}</div>`).join('')}
+  ${c && !lobby && s.phase !== 'final' ? b('pause', s.paused ? 'Carry on' : 'Pause') + b('skip', 'Skip this bit') + (s.question?.hasVideo && !s.question.own ? b('bin', 'Never show this clip again') : '') : ''}
+  ${s.players.filter((p) => p.id === s.me || (c && (p.kind === 'usb' || !p.connected))).map((p) => `<div class="p"><input aria-label="Name for ${esc(p.name)}" maxlength="14" value="${esc(p.name)}" data-name="${esc(p.id)}">${lobby ? `<button data-kidof="${esc(p.id)}" class="${p.kid ? 'on' : 'off'}" aria-pressed="${p.kid}">Child</button>` : ''}${p.id === s.me ? '' : `<button data-remove="${esc(p.id)}">Remove</button>`}</div>`).join('')}
   ${c && !lobby ? b('end', 'End this game', 'warn') : ''}
+  ${s.board?.rows.length ? b('board', 'Family scoreboard') : ''}
   ${b('noise', loud() ? 'Buzzer noise on this phone: on' : 'Buzzer noise on this phone: off')}
   ${b('leave', 'Leave', 'warn')}${b('close', 'Close')}</div>`;
 }
@@ -93,7 +99,9 @@ $('menu').addEventListener('click', (e) => {
   if (t.dataset.len) send({ t: 'control', do: 'length', value: t.dataset.len });
   if (t.dataset.pick) send({ t: 'control', do: 'picker', value: t.dataset.pick });
   if (t.dataset.remove) send({ t: 'control', do: 'remove', id: t.dataset.remove });
+  const k = s.players.find((p) => p.id === t.dataset.kidof); if (k) { if (k.id === s.me) setKid(!k.kid); else send({ t: 'control', do: 'kid', id: k.id, on: !k.kid }); }
   const d = t.dataset.do; if (!d) return;
+  if (d === 'back') { board = false; return menu(); } if (d === 'board') { board = true; return menu(); }
   if (d === 'noise') { store.set('bigred-quiet', loud() ? '1' : '0'); menu(); return; }
   if (d === 'leave') send({ t: 'leave' }); else if (d !== 'close') send({ t: 'control', do: d });
   $('menu').close();

@@ -40,23 +40,24 @@ function draw() {
   $('paused').hidden = !s.paused; document.body.dataset.phase = s.phase; document.body.dataset.round = s.round?.id ?? '';
   bar.innerHTML = s.round && s.phase !== 'intro' ? `<h2>${esc(s.round.name)}</h2><span class="step">${s.phase === 'scores' ? `Round ${s.round.no} of ${s.round.of}` : s.round.id === 'potato' ? `Bomb ${s.step.no} of ${s.step.of}` : s.round.id === 'countdown' ? 'Last one standing wins' : s.round.id === 'pies' ? 'Two pies and you’re out' : ['pick', 'picked', 'bet'].includes(s.phase) ? `Round ${s.round.no} of ${s.round.of}` : `Question ${s.step.no} of ${s.step.of}`}</span>` : '';
   const k = ['read', 'answer', 'buzz', 'solo', 'steal', 'reveal', 'potato', 'passed', 'toss', 'drain'].includes(s.phase) ? `q${s.qn}` : `${s.phase}${s.round?.id ?? ''}${s.step.no}`;
-  if (k !== key) { key = k; film.hidden = true; document.body.append(film); scene.innerHTML = SCENES[k[0] === 'q' ? 'ask' : s.phase]?.() ?? ''; if (k[0] === 'q' && s.question.hasVideo) { scene.querySelector('.screen').append(film); film.hidden = false; } }
+  if (k !== key) { key = k; film.hidden = true; document.body.append(film); boardUp = false; scene.innerHTML = SCENES[k[0] === 'q' ? 'ask' : s.phase]?.() ?? ''; if (k[0] === 'q' && s.question.hasVideo) { scene.querySelector('.screen').append(film); film.hidden = false; } }
   if (k[0] === 'q') askUpdate();
   if (s.phase === 'pick' || s.phase === 'picked') pickUpdate();
   if (s.phase === 'lobby') lobbyUpdate();
   podiums(); music();
 }
 const SCENES = {
-  lobby: () => `<div class="lobby"><div><h1>Big <em>Red</em></h1><ol><li><kbd>Phones:</kbd> scan the code to join</li><li><kbd>Buzzers:</kbd> hit the red button to join, blue and orange change character, green and yellow change your noise</li><li><kbd>Ready?</kbd> Hit red. When everyone’s lit up, we’re off.</li></ol><p class="count"></p></div><div class="ticket">${s.qr ?? ''}<p>${esc(s.url.replace(/^http:\/\//, '').replace(/\/$/, ''))}</p></div></div>`,
+  lobby: () => `<div class="lobby"><div><h1>Big <em>Red</em></h1><div class="swap"><ol><li><kbd>Phones:</kbd> scan the code to join</li><li><kbd>Buzzers:</kbd> hit the red button to join, blue and orange change character, green and yellow change your noise</li><li><kbd>Ready?</kbd> Hit red. When everyone’s lit up, we’re off.</li></ol><div class="board"></div></div><p class="count"></p></div><div class="ticket">${s.qr ?? ''}<p>${esc(s.url.replace(/^http:\/\//, '').replace(/\/$/, ''))}</p></div></div>`,
   intro: () => `<div class="intro"><small>Round ${s.round.no} of ${s.round.of}</small><h1>${esc(s.round.name)}</h1><p>${esc(s.round.how)}</p></div>`,
-  ask: () => `<div class="ask ${s.question.hasVideo ? 'film' : s.question.hasAudio ? 'song' : ''}"><div class="q"><div class="cat">${esc(s.question.category)}</div><h1 class="${s.question.text.length > 95 ? 'long' : s.question.text.length > 24 ? 'mid' : ''}">${esc(s.question.text)}</h1></div>${s.question.hasAudio ? `<div class="tune ${s.question.trick ?? ''}"><div class="record"></div><div class="eq">${'<i></i>'.repeat(14)}</div></div>` : ''}${s.question.hasVideo ? '<div class="screen"></div>' : ''}<div class="status ${s.round?.id === 'potato' ? 'fuse' : ''}"><div class="clock"><i></i></div><p></p></div><div class="opts">${COLOURS.map((c) => `<div class="opt wait c-${c}"><span></span><div class="who"></div></div>`).join('')}</div></div>`,
+  ask: () => `<div class="ask ${s.question.hasVideo || s.question.hasPicture ? 'film' : s.question.hasAudio ? 'song' : ''}"><div class="q"><div class="cat">${esc(s.question.category)}</div><h1 class="${s.question.text.length > 95 ? 'long' : s.question.text.length > 24 ? 'mid' : ''}">${esc(s.question.text)}</h1></div>${s.question.hasAudio ? `<div class="tune ${s.question.trick ?? ''}"><div class="record"></div><div class="eq">${'<i></i>'.repeat(14)}</div></div>` : ''}${s.question.hasVideo ? '<div class="screen"></div>' : s.picture ? `<div class="screen"><img src="${esc(s.picture)}" alt=""></div>` : ''}<div class="status ${s.round?.id === 'potato' ? 'fuse' : ''}"><div class="clock"><i></i></div><p></p></div><div class="opts">${COLOURS.map((c) => `<div class="opt wait c-${c}"><span></span><div class="who"></div></div>`).join('')}</div></div>`,
   pick: () => `<div class="pick"><h1></h1><div class="topics">${COLOURS.map((c, i) => s.choices[i] ? `<div class="topic c-${c}"><b>${esc(s.choices[i])}</b><span class="who"></span></div>` : '').join('')}</div><div class="status"><div class="clock"><i></i></div><p></p></div></div>`,
   picked: () => SCENES.pick(),
   bet: () => `<div class="pick"><small>The category is</small><h1>${esc(s.topic ?? 'Pot Luck')}</h1><div class="topics bets">${COLOURS.map((c, i) => `<div class="topic c-${c}"><b>${money(s.bets[i])}</b></div>`).join('')}</div><div class="status"><div class="clock"><i></i></div><p>Place your bets</p></div></div>`,
   boom: () => `<div class="big boom"><h1>Bang!</h1><p>${s.result?.by ? `${nm(s.result.by)} was holding it${s.result.amount ? ` and loses ${money(-s.result.amount)}` : ''}.` : 'Nobody was holding it.'}</p></div>`,
   scores: () => table('Scores so far'),
-  final: () => { const w = ranked()[0], ties = s.players.filter((p) => p.place === 1); if (ties.length > 1) return `<div class="big"><h1>It’s a draw!</h1><p>${ties.map((p) => esc(p.name)).join(' and ')} on ${money(w.score)} points. Hit red to play again.</p></div>`; return w ? `<div class="big">${face(w.avatar, 'happy')}<h1>${esc(w.name)} wins!</h1><p>${s.players.length > 1 && s.players.some((p) => p.score > w.score) ? 'Outlasted everyone' : `${money(w.score)} points`}. Hit red to play again.</p></div>` : ''; },
+  final: () => { const w = ranked()[0], ties = s.players.filter((p) => p.place === 1); if (ties.length > 1) return `<div class="big"><h1>It’s a draw!</h1><p>${ties.map((p) => esc(p.name)).join(' and ')} on ${money(w.score)} points. Hit red to play again.</p>${fame()}</div>`; return w ? `<div class="big">${face(w.avatar, 'happy')}<h1>${esc(w.name)} wins!</h1><p>${s.players.length > 1 && s.players.some((p) => p.score > w.score) ? 'Outlasted everyone' : `${money(w.score)} points`}. Hit red to play again.</p>${fame()}</div>` : ''; },
 };
+const fame = () => (s.board?.news ?? []).map((n) => `<p class="fame">${esc(n)}</p>`).join('');
 const ranked = () => [...s.players].sort((a, b) => (a.place ?? 0) - (b.place ?? 0) || b.score - a.score);
 function pickUpdate() {
   const done = s.phase === 'picked';
@@ -71,7 +72,14 @@ function pickUpdate() {
 }
 const table = (t) => `<div class="table"><h1>${t}</h1>${ranked().map((p, i) => `<div class="row"><span class="n">${i + 1}</span>${face(p.avatar)}<span>${esc(p.name)}</span><span class="n">${money(p.score)}</span></div>`).join('')}</div>`;
 
+// While everyone's joining, the how-to and the family scoreboard take turns.
+let boardUp = false;
+setInterval(() => { if (s?.phase === 'lobby' && s.board?.rows.length) { boardUp = !boardUp; lobbyUpdate(); } }, 9000);
 function lobbyUpdate() {
+  const b = scene.querySelector('.board'), on = boardUp && !!s.board?.rows.length, B = s.board;
+  b.parentElement.classList.toggle('on', on);
+  // Filled in while it's hidden too, so the panel is always its full size and the code never moves mid-scan.
+  if (B?.rows.length) { const html = `<header><h2>Family scoreboard</h2>${B.champion ? `<p>Champion: ${esc(B.champion)}</p>` : ''}</header>${B.rows.slice(0, 3).map((r) => `<div><b>${esc(r.name)}</b><span>${r.wins} ${r.wins === 1 ? 'win' : 'wins'}</span><span>${money(r.best)}</span></div>`).join('')}<p>${B.fastest ? `Fastest buzz: ${esc(B.fastest.name)}, ${(B.fastest.ms / 1000).toFixed(2)} seconds` : ''}</p>`; if (b.dataset.h !== html) { b.dataset.h = html; b.innerHTML = html; } }
   const n = s.players.length, ready = s.players.filter((p) => p.ready).length;
   scene.querySelector('.count').dataset.go = s.time ? 1 : '';
   if (!s.time) scene.querySelector('.count').textContent = n ? `${ready} of ${n} ready` : 'Waiting for the first contestant';
@@ -88,8 +96,8 @@ function askUpdate() {
   });
   const left = s.players.filter((p) => p.connected && !p.answered && !p.out).length, r = s.result;
   const text = {
-    read: q.hasVideo ? 'Watch…' : q.hasAudio ? 'Listen…' : 'Get ready…',
-    answer: s.round.id === 'intro' ? '<b class="worth">500</b> points' : left === 1 ? 'Waiting for one more' : `Waiting for ${left}`,
+    read: q.hasPicture ? 'Take a good look…' : q.hasVideo ? 'Watch…' : q.hasAudio ? 'Listen…' : 'Get ready…',
+    answer: s.extra ? 'A bit longer for the children' : s.round.id === 'intro' ? '<b class="worth">500</b> points' : left === 1 ? 'Waiting for one more' : `Waiting for ${left}`,
     buzz: 'Hit the red button!',
     solo: `${nm(s.buzzer)}, what’s the answer?`,
     steal: `${nm(s.buzzer)} is right! Who gets robbed?`,
@@ -110,7 +118,7 @@ function podiums() {
     const d = ['reveal', 'boom', 'passed'].includes(s.phase) ? p.delta : 0;
     const mood = d > 0 || (s.phase === 'final' && p === ranked()[0]) ? 'happy' : d < 0 ? 'sad' : 'ok';
     const place = s.phase === 'scores' || s.phase === 'final' ? `<i class="place">${p.place ?? 1 + s.players.filter((o) => o.score > p.score).length}</i>` : '';
-    return `<div data-id="${esc(p.id)}" class="pod ${lit ? 'lit' : ''} ${turn ? 'turn' : ''} ${p.connected ? '' : 'away'} ${p.out ? 'dim' : ''}" style="--t:${TINTS[p.avatar]}">${d ? `<span class="delta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</span>` : ''}${p.id === s.holder && ['potato', 'passed'].includes(s.phase) ? BOMB : ''}<div class="head">${face(p.avatar, mood)}${PIE.repeat(p.hits)}</div><div class="stand" ${p.fuel !== null ? `data-fuel="${p.fuel}" data-run="${p.draining ? 1 : ''}"` : ''}><i class="lamp"></i>${place}<b>${esc(p.name)}</b><div class="score">${s.phase === 'lobby' ? `<small style="font-size:.6em">${esc(p.noise)}</small>` : p.fuel !== null && s.round?.id === 'countdown' && s.phase !== 'intro' ? (p.out ? 'Out' : '<span class="fuel"></span>') : money(p.score)}</div>${v >= 0 ? `<span class="victim c-${COLOURS[v]}">${COLOURS[v]}</span>` : ''}</div></div>`;
+    return `<div data-id="${esc(p.id)}" class="pod ${lit ? 'lit' : ''} ${turn ? 'turn' : ''} ${p.connected ? '' : 'away'} ${p.out ? 'dim' : ''}" style="--t:${TINTS[p.avatar]}">${d ? `<span class="delta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : '−'}${money(Math.abs(d))}</span>` : ''}${p.id === s.holder && ['potato', 'passed'].includes(s.phase) ? BOMB : ''}<div class="head">${face(p.avatar, mood)}${PIE.repeat(p.hits)}</div><div class="stand" ${p.fuel !== null ? `data-fuel="${p.fuel}" data-run="${p.draining ? 1 : ''}"` : ''}><i class="lamp"></i>${place}<b>${esc(p.name)}</b><div class="score">${s.phase === 'lobby' ? `<small style="font-size:.6em">${p.kid ? 'Child' : esc(p.noise)}</small>` : p.fuel !== null && s.round?.id === 'countdown' && s.phase !== 'intro' ? (p.out ? 'Out' : '<span class="fuel"></span>') : money(p.score)}</div>${v >= 0 ? `<span class="victim c-${COLOURS[v]}">${COLOURS[v]}</span>` : ''}</div></div>`;
   }).join('');
   fuel(); if (stage) tags();
 }
@@ -181,7 +189,7 @@ setInterval(() => {
   const left = Math.max(0, s.time.left - (s.paused ? 0 : performance.now() - got)), sec = Math.ceil(left / 1000);
   const c = scene.querySelector('.clock');
   if (c) { c.style.setProperty('--p', `${(left / s.time.total) * 100}%`); c.classList.toggle('low', left < 4000 && s.phase !== 'read'); if (c.dataset.n !== String(sec)) { c.dataset.n = sec; c.classList.remove('beat'); void c.offsetWidth; c.classList.add('beat'); } c.firstChild.textContent = s.phase === 'read' ? '' : sec; }
-  const w = scene.querySelector('.worth'); if (w) w.textContent = 100 + Math.round((left / s.time.total) * 40) * 10;
+  const w = scene.querySelector('.worth'); if (w && !s.extra) w.textContent = 100 + Math.round((left / s.time.total) * 40) * 10;
   $('panic').style.opacity = !s.paused && ['answer', 'solo', 'buzz', 'potato', 'steal', 'toss'].includes(s.phase) && left < 3200 ? 0.35 + 0.65 * (1 - (left % 1000) / 1000) : 0;
   const go = scene.querySelector('.count'); if (go?.dataset.go) go.textContent = `Starting in ${sec}…`;
   if (sec !== lastSec) {
@@ -209,6 +217,8 @@ addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   const act = { enter: 'start', p: 'pause', n: 'skip', b: 'bin', escape: null }[k];
   if (act && !e.repeat) send({ t: 'control', do: act });
+  // 1 to 4 make that wired buzzer a child, for when there's no phone to do it from.
+  const w = /^[1-4]$/.test(k) && s?.phase === 'lobby' && s.players.find((p) => p.kind === 'usb' && p.slot === +k - 1); if (w && !e.repeat) send({ t: 'control', do: 'kid', id: w.id, on: !w.kid });
   if (k === 'f') { if (window.bigRedApp) window.bigRedApp.full(); else document.documentElement.requestFullscreen?.(); }
 });
 
@@ -216,7 +226,10 @@ addEventListener('keydown', (e) => {
 if (window.bigRedApp) {
   const bar = document.createElement('nav'); bar.id = 'appbar';
   for (const [label, go] of [['Setup', 'setup'], ['Phones can’t join?', 'help'], ['Full screen', 'full']]) bar.append(Object.assign(document.createElement('button'), { textContent: label, tabIndex: -1, onclick: (e) => { e.currentTarget.blur(); window.bigRedApp[go](); } }));
-  document.body.append(bar); let gone;
+  document.body.append(bar);
+  const fresh = Object.assign(document.createElement('button'), { id: 'fresh', hidden: true, tabIndex: -1, onclick: () => window.open('https://bigredquiz.com/#download') }); document.body.append(fresh);
+  setInterval(() => { fresh.hidden = !(s?.update && s.phase === 'lobby'); if (s?.update) fresh.textContent = `Big Red ${s.update} is out. Get it`; }, 1000);
+  let gone;
   const peek = () => { document.body.classList.add('mouse'); clearTimeout(gone); gone = setTimeout(() => document.body.classList.remove('mouse'), 4000); };
   addEventListener('pointermove', peek); peek();
 }

@@ -32,3 +32,6 @@ dialog .warn{background:var(--red-deep)}
 .settling .key{filter:grayscale(.75) brightness(.55);transform:scale(.97)}.key{transition:filter .15s,transform .15s}
 body{background:radial-gradient(ellipse at 50% 30%,#6a27ae,var(--stage) 60%,#1f0a3d)}.face{filter:drop-shadow(0 6px 10px #0006)}
 .key{background:linear-gradient(180deg,color-mix(in srgb,var(--c),#fff 28%),var(--c) 45%,color-mix(in srgb,var(--c),#000 18%));box-shadow:inset 0 3px 0 #ffffff55,inset 0 -7px 0 #0000002e,0 5px 0 #0004}
+.kid{align-self:center;background:#ffffff1f;border-radius:12px;padding:11px 18px;min-height:46px;font-weight:800}.kid.on{background:var(--yellow);color:var(--ink)}
+dialog .p button.off{background:#0000001a;color:var(--ink)}dialog .p button.on{background:var(--yellow);color:var(--ink)}
+dialog table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}dialog th,dialog td{text-align:left;padding:8px 4px;border-bottom:2px solid #0000001f}dialog th:not(:first-child),dialog td:not(:first-child){text-align:right}

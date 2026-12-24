@@ -5,7 +5,7 @@ A home quiz show for the telly. The TV shows the studio, everyone's phone is the
 ![Four players in the studio, waiting for one more to be ready](docs/join.jpg)
 
 - A 3D studio with characters, podiums and a different buzzer noise for each player
-- 744 written questions, 194 of them on UK chart history, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
+- 952 written questions, 194 of them on UK chart history, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
 - Plays your own music: who is it, what is it, speeded up, slowed down or backwards
 - Cuts its own short clips from films and shows you already have
 - Works with none of that added, and without the internet. The one exception: the first time someone has a name the host hasn't recorded, it fetches a spare voice (92 MB, once) to say it
@@ -89,8 +89,20 @@ If the server is on another machine, plug them into the one showing the TV page 
 `Enter` start, `P` pause, `N` skip, `B` never show this film clip again, `F` full screen. `/tv?mute` is silent.
 The first phone to join is the captain and has the same controls in its menu.
 
+## Children
+Tap **Playing as a child?** on the phone while everyone's joining. The captain can set it for anybody from the menu, and keys 1 to 4 on the TV's keyboard set it for the wired buzzers. With a child in the game:
+- more of the questions are easy ones, and the bomb always gives a child an easy one
+- children get a few extra seconds after everyone else's time is up
+- Quick Draw counts half their time, and they get longer with the bomb, after buzzing, and on the countdown
+
+## Family photos and videos
+Setup, then **Add photos and videos**, or scan the code there to add them from a phone. Type a question and four answers. Videos are cut to 12 seconds. With three or more, "Our Family" becomes a category. The game keeps its own copies in `data/family`, without the date and place, and never sends them anywhere.
+
+## Scoreboard
+Every finished game counts: wins, best score, the reigning champion and the fastest buzz. It shows on the TV while people join and in the phone menu. Only players who've typed a name count. Remove somebody or start again in Setup.
+
 ## Questions
-- Your own: text files in `data/packs`, one question per line, `Category | Question | Right | Wrong | Wrong | Wrong`. In the app, press **Open it** in Setup. A category needs six questions before it's offered
+- Your own: text files in `data/packs`, one question per line, `Category | Question | Right | Wrong | Wrong | Wrong`, with `| easy` on the end if a child could get it. In the app, press **Open it** in Setup. A category needs six questions before it's offered
 - `packs/*.txt`: the ones that come with the game
 - Open Trivia DB (Setup button): CC BY-SA 4.0, opentdb.com. Some of the recordings in `voice/` read its questions, under the same licence
 - `data/charts.json`: UK chart weeks, if you have them. None come with the game; the Chart Hits category uses its own written questions, and mixes in the chart weeks when there are some.
@@ -98,6 +110,8 @@ The first phone to join is the captain and has the same controls in its menu.
 - Music: Setup, then **Find my music**. Tags are used first, then file names like `Artist - Title`, then folders. A folder called `90s` puts its songs in that decade. In Docker, set `MUSIC_DIR` in `.env`; it is mounted read-only. With no music, the game still asks written questions from `library/songs.txt`
 
 `data/` holds settings, chart data and the list of asked questions, and is never committed.
+Once a day it asks GitHub whether there's a newer version. Nothing about you is sent, and you can turn it off in Setup.
+
 For home use. Keep it off the public internet.
 
 ## Categories

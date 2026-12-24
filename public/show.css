@@ -96,3 +96,8 @@ body:not(.three) .ask.film{grid-template-columns:calc(49*var(--u)) minmax(0,1fr)
 .three[data-phase=scores] #scene h1{position:fixed;top:calc(1.6*var(--u));left:0;right:0;text-align:center;font-size:calc(5.4*var(--u));margin:0}
 /* Two lines at most, or the answers end up over the contestants. */
 .ask.film h1.mid,.ask.song h1.mid{font-size:calc(2.3*var(--u));line-height:1.12}.ask.film .q:has(.mid) .cat,.ask.song .q:has(.mid) .cat{font-size:calc(1.6*var(--u))}
+.swap{display:grid}.swap>*{grid-area:1/1}.swap:not(.on)>.board,.swap.on>ol{visibility:hidden}
+.board{background:#1a0b33c9;border-radius:calc(1.6*var(--u));padding:calc(1*var(--u)) calc(1.8*var(--u));margin-top:calc(1.6*var(--u));font-size:calc(1.8*var(--u))}
+.board:empty{display:none}.board header{display:flex;align-items:baseline;justify-content:space-between;gap:calc(2*var(--u))}.board h2{font-size:calc(2.4*var(--u));color:var(--yellow)}.board div{display:flex;gap:calc(1.4*var(--u));padding:calc(.15*var(--u)) 0}
+.board b{font-weight:800;margin-right:auto}.board span{font-variant-numeric:tabular-nums;min-width:calc(8*var(--u));text-align:right}.board p{color:var(--muted)}
+.big .fame{color:var(--yellow);font:400 calc(3*var(--u))/1.1 Display,sans-serif;margin-top:calc(1*var(--u))}

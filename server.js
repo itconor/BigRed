@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import dgram from 'node:dgram';
+import { pipeline } from 'node:stream/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -18,15 +19,21 @@ import { Host } from './lib/host.js';
 import { Films } from './lib/films.js';
 import { ClipMaker } from './lib/clipmaker.js';
 import { cleanName } from './lib/game.js';
+import { Family } from './lib/family.js';
+import { Scores } from './lib/scores.js';
+import { check } from './lib/updates.js';
 import { readJson, writeJson } from './lib/util.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = process.env.BIGRED_DATA || path.join(ROOT, 'data');
 const PORT = +(process.env.PORT || 8420);
 fs.mkdirSync(DATA, { recursive: true });
+const VERSION = readJson(path.join(ROOT, 'package.json'), {}).version ?? '';
+// Half-finished uploads from last time.
+for (const f of fs.readdirSync(DATA)) if (/^upload-[0-9a-f]+\.part$/.test(f)) fs.rmSync(path.join(DATA, f), { force: true });
 
 const cfgFile = path.join(DATA, 'config.json');
-const cfg = { pin: String(crypto.randomInt(1000, 10000)), url: '', mix: {}, grownUp: false, picker: 'last', ...readJson(cfgFile, {}) };
+const cfg = { pin: String(crypto.randomInt(1000, 10000)), url: '', mix: {}, grownUp: false, picker: 'last', updates: true, ...readJson(cfgFile, {}) };
 cfg.mix = { general: true, charts: true, music: true, films: true, ...cfg.mix };
 cfg.voice = { mode: 'both', localVoice: 'bm_fable', elevenVoice: '', elevenModel: 'eleven_multilingual_v2', names: [], ...cfg.voice };
 const saveCfg = () => writeJson(cfgFile, cfg);
@@ -37,11 +44,13 @@ const book = new Songbook(path.join(ROOT, 'library/songs.txt'));
 const music = new Music(path.join(DATA, 'music.json'), charts, book);
 const films = new Films(path.join(DATA, 'clips'), path.join(ROOT, 'library'));
 films.grownUp = cfg.grownUp === true;
-const questions = new Questions({ packDir: path.join(ROOT, 'packs'), dataDir: DATA, charts, music, films, book });
+const maker = new ClipMaker({ dataDir: DATA, films, playing: () => !['lobby', 'final'].includes(game.phase) && game.players.some((p) => p.connected) });
+const family = new Family(DATA, maker), scores = new Scores(DATA);
+const questions = new Questions({ packDir: path.join(ROOT, 'packs'), dataDir: DATA, charts, music, films, book, family });
 Object.assign(questions.mix, cfg.mix);
 
 // ---- media: the file is only ever known by a random name, so the address gives nothing away ----
-let clip = null; // {token, file, at}
+let clip = null; // {token, file, at}, a sound, film or photo
 let speech = new Map(); // address -> file, for the lines being spoken now
 const voice = new Voice({ dataDir: DATA, cfg: cfg.voice, bundled: path.join(ROOT, 'voice') });
 const host = new Host({ file: path.join(ROOT, 'host/lines.txt'), names: path.join(ROOT, 'host/names.txt'), voice, play: (clips) => {
@@ -53,7 +62,7 @@ const toTv = (m) => { for (const ws of wss.clients) if (ws.role === 'tv' && ws.r
 
 // The next question is always picked early, so its speech is ready when it's needed.
 const ahead = new Map();
-const lane = (w) => `${!!w.audio}${!!w.short}${!!w.music}${w.topic ?? ''}`;
+const lane = (w) => `${!!w.audio}${!!w.short}${!!w.music}${w.easy ?? ''}|${w.topic ?? ''}`;
 function lookAhead(want) {
   if (ahead.has(lane(want))) return;
   const q = questions.draw(want);
@@ -64,7 +73,7 @@ const game = new Game({
   draw: (want) => {
     const k = lane(want), q = ahead.get(k) ?? questions.draw(want);
     ahead.delete(k); setImmediate(lookAhead, { ...want });
-    clip = q?.audio ? { token: crypto.randomBytes(9).toString('base64url'), ...q.audio } : null;
+    clip = q?.audio || q?.picture ? { token: crypto.randomBytes(9).toString('base64url'), ...(q.audio ?? q.picture) } : null;
     return q;
   },
   topics: (want) => { const t = questions.topics(want); for (const topic of t) setImmediate(lookAhead, { ...want, short: false, topic }); return t; },
@@ -72,7 +81,8 @@ const game = new Game({
   host: (event, d) => host.say(event, d),
 });
 game.setPicker(cfg.picker);
-const maker = new ClipMaker({ dataDir: DATA, films, playing: () => !['lobby', 'final'].includes(game.phase) && game.players.some((p) => p.connected) });
+let news = [];
+game.on('finished', (r) => { news = scores.add(r); });
 // In a container the films are always in the same two places.
 for (const [k, d] of [['film', '/films'], ['tv', '/tv']]) if (!maker.found.at && process.env.BIGRED_DOCKER && fs.existsSync(d) && fs.readdirSync(d).length) maker.found.roots[k] = d;
 if (!music.root && process.env.BIGRED_DOCKER && fs.existsSync('/music') && fs.readdirSync('/music').length) music.root = '/music';
@@ -130,11 +140,11 @@ function lights() {
 
 // ---- http ----
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2',
-  '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac', '.ogg': 'audio/ogg', '.opus': 'audio/ogg', '.wav': 'audio/wav', '.mp4': 'video/mp4' };
+  '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.flac': 'audio/flac', '.ogg': 'audio/ogg', '.opus': 'audio/ogg', '.wav': 'audio/wav', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
 const font = (pkg, f) => path.join(ROOT, 'node_modules', '@fontsource', pkg, 'files', f);
 const pub = (f) => path.join(ROOT, 'public', f), three = (f) => path.join(ROOT, 'node_modules/three/build', f);
 const PAGES = {
-  '/': pub('play.html'), '/tv': pub('tv.html'), '/setup': pub('setup.html'), '/welcome': pub('welcome.html'), '/three.js': three('three.module.js'), '/three.core.js': three('three.core.js'),
+  '/': pub('play.html'), '/tv': pub('tv.html'), '/setup': pub('setup.html'), '/welcome': pub('welcome.html'), '/family': pub('family.html'), '/three.js': three('three.module.js'), '/three.core.js': three('three.core.js'),
   ...Object.fromEntries(fs.readdirSync(pub('')).filter((f) => /\.(js|css)$/.test(f)).map((f) => [`/${f}`, pub(f)])),
   ...Object.fromEntries((fs.existsSync(pub('faces')) ? fs.readdirSync(pub('faces')) : []).filter((f) => f.endsWith('.webp')).map((f) => [`/faces/${f}`, pub(`faces/${f}`)])),
 };
@@ -196,7 +206,11 @@ function serveFile(req, res, file, cache = 'no-cache') {
   s.pipe(res);
 }
 
-const setupState = () => ({
+let update = null;   // the newer version, when there is one
+const setupState = (req) => ({
+  version: VERSION, update, updates: cfg.updates, family: family.list(), scores: scores.table(),
+  // Only the game machine itself is shown the PIN, so it can hand it to a phone.
+  ...(local(req) ? { pin: cfg.pin, familyAt: `${playUrl().replace(/\/$/, '')}/family#${cfg.pin}`, familyQr } : {}),
   root: music.root, scan: music.scan, counts: questions.counts(), errors: questions.errors, mix: questions.mix, picker: cfg.picker, grownUp: films.grownUp, films: films.counts(), finder: maker.state(),
   coverage: (({ have, of, other }) => ({ have, of, other }))(music.coverage()),
   usb: { connected: usbOn(), note: usbNote }, url: playUrl(), qr, players: game.players.filter((p) => p.connected).map((p) => p.name), playing: game.phase !== 'lobby', customUrl: cfg.url, trivia, voice: voiceState(),
@@ -213,7 +227,11 @@ let trivia = { running: false, message: '' };
 
 async function api(req, res, url) {
   if (!mayEdit(req)) return json(res, 401, { error: 'pin' });
-  if (req.method === 'GET' && url.pathname === '/api/setup') return json(res, 200, setupState());
+  if (req.method === 'GET' && url.pathname === '/api/setup') return json(res, 200, setupState(req));
+  if (req.method === 'GET' && url.pathname === '/api/family/media') {
+    const f = family.media(url.searchParams.get('id'), url.searchParams.has('thumb')); if (!f) return json(res, 404, { error: 'Not found' });
+    return serveFile(req, res, f, 'no-store');
+  }
   if (req.method === 'GET' && url.pathname === '/api/missing.csv') {
     const q = (s) => `"${String(s).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
     const rows = music.coverage().missing.map((s) => ({ ...s, y: s.year })).sort((a, b) => a.y - b.y || a.artist.localeCompare(b.artist));
@@ -222,6 +240,18 @@ async function api(req, res, url) {
   }
   // Only our own pages can send this header, which stops other websites posting here.
   if (req.method !== 'POST' || req.headers['x-bigred'] !== '1') return json(res, 405, { error: 'Not allowed' });
+  if (url.pathname === '/api/family/upload') {
+    // Straight to disk: phone videos can be huge.
+    fs.mkdirSync(DATA, { recursive: true }); const tmp = path.join(DATA, `upload-${crypto.randomBytes(6).toString('hex')}.part`); let size = 0;
+    try {
+      await pipeline(req, async function* (src) { for await (const c of src) { size += c.length; if (size > 3e9) throw Object.assign(new Error('That file is too big. The most is 3 GB'), { friendly: true }); yield c; } }, fs.createWriteStream(tmp));
+      return json(res, 200, await family.take(tmp, +url.searchParams.get('start')));
+    } catch (e) {
+      if (req.destroyed && !res.writable) return;
+      if (!e.friendly) console.error('Upload:', e.message);
+      return json(res, 400, { error: e.friendly ? e.message : e.code === 'ENOSPC' ? 'The game machine is out of space' : /FFmpeg/.test(e.message) ? e.message : 'That didn’t work. Try again' });
+    } finally { fs.rm(tmp, { force: true }, () => {}); }
+  }
   let raw = '';
   for await (const c of req) { raw += c; if (raw.length > 20_000) return json(res, 413, { error: 'Too big' }); }
   let b; try { b = JSON.parse(raw || '{}'); } catch { return json(res, 400, { error: 'Bad request' }); }
@@ -255,6 +285,11 @@ async function api(req, res, url) {
       if (b.url && !/^https?:\/\/[^\s"'<>]+$/.test(b.url)) return json(res, 400, { error: 'That is not a web address' });
       cfg.url = b.url || ''; saveCfg(); await makeQr(); send(); break;
     case '/api/forget': questions.forget(); break;
+    case '/api/family/save': try { family.save(b); ahead.clear(); } catch (e) { return json(res, 400, { error: e.friendly ? e.message : 'That couldn’t be saved' }); } break;
+    case '/api/family/remove': if (typeof b.id === 'string') { family.remove(b.id); ahead.clear(); } break;
+    case '/api/scores/remove': if (typeof b.name === 'string') scores.remove(b.name); send(); break;
+    case '/api/scores/clear': scores.clear(); send(); break;
+    case '/api/updates': cfg.updates = b.on === true; saveCfg(); if (cfg.updates) lookForUpdate(); else { update = null; send(); } break;
     case '/api/voice': {
       const v = cfg.voice;
       if (['both', 'local', 'off'].includes(b.mode)) v.mode = b.mode;
@@ -292,7 +327,11 @@ async function api(req, res, url) {
       break;
     default: return json(res, 404, { error: 'Not found' });
   }
-  json(res, 200, setupState());
+  json(res, 200, setupState(req));
+}
+async function lookForUpdate() {
+  if (!cfg.updates) return;
+  try { const v = await check(VERSION); if (cfg.updates && v !== update) { update = v; send(); } } catch { /* no internet; try again tomorrow */ }
 }
 
 const server = http.createServer((req, res) => {
@@ -302,7 +341,7 @@ const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
   if (p === '/tv' && !cfg.welcomed && !url.search && local(req) && game.phase === 'lobby') { res.writeHead(302, { Location: '/welcome', 'Cache-Control': 'no-store' }); return res.end(); }
   if (PAGES[p]) {
-    res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss:");
+    res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws: wss:");
     return serveFile(req, res, PAGES[p], /^\/(three|faces)/.test(p) ? 'max-age=604800' : 'no-cache');
   }
   if (FONTS[p]) return serveFile(req, res, FONTS[p], 'max-age=604800');
@@ -316,19 +355,21 @@ const wss = new WebSocketServer({ server, path: '/live', maxPayload: 4096,
   verifyClient: ({ req }) => { try { return !req.headers.origin || new URL(req.headers.origin).host === req.headers.host; } catch { return false; } } });
 // Changes whenever the screens do, so pages left open know to refresh after an update.
 const BUILD = crypto.createHash('sha256').update(fs.readdirSync(path.join(ROOT, 'public')).filter((f) => f.includes('.')).sort().map((f) => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8')).join('')).digest('hex').slice(0, 10);
-let qr = '';
-async function makeQr() { qr = await QRCode.toString(playUrl(), { type: 'svg', margin: 1, color: { dark: '#1a0b33', light: '#ffffff' } }); }
+let qr = '', familyQr = '';
+async function makeQr() { familyQr = await QRCode.toString(`${playUrl().replace(/\/$/, '')}/family#${cfg.pin}`, { type: 'svg', margin: 1, color: { dark: '#1a0b33', light: '#ffffff' } }); qr = await QRCode.toString(playUrl(), { type: 'svg', margin: 1, color: { dark: '#1a0b33', light: '#ffffff' } }); }
 
 const captain = () => game.players.find((p) => p.kind === 'phone' && p.connected)?.id ?? null;
 function send() {
   lights();
-  const cap = captain();
-  const tv = JSON.stringify({ t: 'state', ...game.view(), url: playUrl(), qr: game.phase === 'lobby' ? qr : null, usb: usbOn(),
+  const cap = captain(), board = ['lobby', 'final'].includes(game.phase) ? { ...scores.table(), news: game.phase === 'final' ? news : [] } : null;
+  if (board) board.rows = board.rows.slice(0, 8);
+  const tv = JSON.stringify({ t: 'state', ...game.view(), url: playUrl(), qr: game.phase === 'lobby' ? qr : null, usb: usbOn(), board, update: process.env.BIGRED_APP ? update : null,
+    picture: clip && game.q?.picture ? `/media/${clip.token}` : null,
     clip: clip && game.q?.audio ? { src: `/media/${clip.token}`, at: clip.at, video: !!clip.video, trick: clip.trick ?? null } : null });
   for (const ws of wss.clients) {
     if (ws.readyState !== 1) continue;
     if (ws.role === 'tv') ws.send(tv);
-    else if (ws.role === 'play') ws.send(JSON.stringify({ t: 'state', ...game.view(ws.pid), captain: cap === ws.pid, full: !game.player(ws.pid) && game.players.length >= 8 }));
+    else if (ws.role === 'play') ws.send(JSON.stringify({ t: 'state', ...game.view(ws.pid), captain: cap === ws.pid, board, full: !game.player(ws.pid) && game.players.length >= 8 }));
   }
 }
 // One screen update per burst of changes, always after the state has settled.
@@ -353,10 +394,11 @@ function control(m) {
   else if (m.do === 'end') game.toLobby();
   else if (m.do === 'picker') { game.setPicker(m.value); cfg.picker = game.picker; saveCfg(); }
   // Never show this clip again, and move on.
-  else if (m.do === 'bin') { if (clip?.video && game.q?.audio) { films.bin(clip.file); game.skip(); } }
+  else if (m.do === 'bin') { if (clip?.video && game.q?.audio && !game.q.own) { films.bin(clip.file); game.skip(); } }
   else if (m.do === 'length') game.setLength(m.value);
   else if (m.do === 'rename') game.rename(m.id, m.name);
   else if (m.do === 'remove') game.leave(m.id);
+  else if (m.do === 'kid') game.setKid(m.id, m.on === true);
 }
 wss.on('connection', (ws, req) => {
   ws.alive = true;
@@ -379,9 +421,10 @@ wss.on('connection', (ws, req) => {
       ws.send(JSON.stringify({ t: 'build', v: BUILD }));
       send();
     } else if (ws.role === 'play') {
-      if (m.t === 'join') { if (!game.join({ id: ws.pid, kind: 'phone', name: m.name })) send(); }
+      if (m.t === 'join') { if (!game.join({ id: ws.pid, kind: 'phone', name: m.name, kid: m.kid === true })) send(); }
       else if (m.t === 'press') game.press(ws.pid, m.b, Number.isInteger(m.qn) ? m.qn : null);
       else if (m.t === 'name') game.rename(ws.pid, m.name);
+      else if (m.t === 'kid') game.setKid(ws.pid, m.on === true);
       else if (m.t === 'leave') game.leave(ws.pid);
       else if (m.t === 'control' && captain() === ws.pid) control(m);
     } else if (ws.role === 'bridge') {
@@ -403,6 +446,7 @@ wss.on('connection', (ws, req) => {
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 10_000).unref();
 
 wss.on('error', () => {});   // it repeats the server's own errors, and would stop the line below from running
+server.requestTimeout = 3600_000;   // a long phone video over slow Wi-Fi takes a while
 server.on('error', (e) => { if (e.code === 'EADDRINUSE') tellApp({ t: 'busy' }); console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Is the game already running?` : e.message); process.exit(1); });
 const tellApp = (m) => { if (process.env.BIGRED_APP) process.send?.(m); };
 await findOutside(); await makeQr();
@@ -412,6 +456,7 @@ setInterval(async () => { await findOutside(); if (playUrl() !== told) { told = 
 server.listen(PORT, () => {
   tellApp({ t: 'ready', port: PORT });
   buzzers?.start();
+  setTimeout(lookForUpdate, 5000).unref(); setInterval(lookForUpdate, 24 * 3600_000).unref();
   const c = questions.counts();
   console.log(`\nBig Red is running
   TV:      http://localhost:${PORT}/tv
