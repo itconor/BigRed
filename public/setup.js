@@ -90,7 +90,7 @@ load();
 if (window.bigRedApp) {
   for (const id of ['root', 'ffilm', 'ftv']) {
     const b = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Choose…', className: 'choose' });
-    b.onclick = async () => { const f = await window.bigRedApp.pickFolder(); if (f) $(id).value = f; };
+    b.onclick = async () => { const f = await window.bigRedApp.pickFolder({ root: 'music', ffilm: 'film', ftv: 'tv' }[id]); if (f) $(id).value = f; };
     $(id).closest('label').after(b); $(id).placeholder = 'Choose a folder';
   }
   $('opacks').hidden = false; $('opacks').onclick = () => window.bigRedApp.openPacks();

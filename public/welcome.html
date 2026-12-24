@@ -1,0 +1,33 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Welcome to Big Red</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/welcome.css"></head><body>
+<header><b>Big <em>Red</em></b><ol id="dots" aria-hidden="true"></ol><button id="skip" class="quiet">Skip setup and play</button></header>
+<main>
+<section data-step="hello"><div class="say"><h1>Welcome to <span>Big <em>Red</em></span></h1><p>Let’s get your quiz ready. It takes a couple of minutes, and you can skip anything: the game plays straight away with 550 questions of its own.</p>
+<p class="small">Your music and films stay on this computer. They’re only ever read, never changed.</p></div><div class="cast" id="cast" aria-hidden="true"></div></section>
+
+<section data-step="music" hidden><div class="say"><h1>Got any music?</h1><p>Choose your music folder and the game plays it: who is it, what is it, speeded up, slowed down and backwards.</p>
+<form class="pick" data-for="music"><label>Music folder<input id="fmusic" autocomplete="off" placeholder="D:\Music or /home/me/Music"></label><button>Find my music</button></form></div>
+<div class="card" id="cmusic"></div></section>
+
+<section data-step="films" hidden><div class="say"><h1>Any films or TV shows?</h1><p>The game cuts short clips from films and shows it recognises, then asks you what they are.</p>
+<form class="pick" data-for="film"><label>Films folder<input id="ffilm" autocomplete="off" placeholder="D:\Films or /home/me/Films"></label><button>Find my films</button></form>
+<form class="pick" data-for="tv"><label>TV shows folder<input id="ftv" autocomplete="off" placeholder="D:\TV or /home/me/TV"></label><button>Find my shows</button></form></div>
+<div class="card" id="cfilms"></div></section>
+
+<section data-step="clips" hidden><div class="say"><h1>Make the clips?</h1><p id="cliptext"></p>
+<label class="tick"><input type="checkbox" id="grown"><span>Include films and shows for grown-ups (rated 15)</span></label>
+<label class="tick" id="maybewrap" hidden><input type="checkbox" id="maybe"><span></span></label>
+<details id="maybelist" hidden><summary>See which ones</summary><ul></ul></details></div><div class="card" id="cclips"></div></section>
+
+<section data-step="sound" hidden><div class="say"><h1>Can you hear the host?</h1><p>Sound comes out of the TV or this computer. Turn it up and give it a try.</p><button id="hear">Hear the host</button><p id="heard" role="status"></p></div>
+<div class="card face"><img src="/faces/1-happy.webp" alt=""></div></section>
+
+<section data-step="rules" hidden><div class="say"><h1>Your rules</h1><h2>Who picks the category?</h2><div class="choices" id="picker"><button data-v="last">Whoever’s in last place</button><button data-v="winner">The last round’s winner</button><button data-v="vote">Everyone votes</button></div>
+<h2>More questions</h2><p>Fetch a few hundred more from the free Open Trivia DB. It takes about 20 seconds and needs the internet, just this once.</p><button id="trivia">Get more questions</button><p id="tstat" role="status"></p></div>
+<div class="card face"><img src="/faces/5-happy.webp" alt=""></div></section>
+
+<section data-step="phones" hidden><div class="say"><h1>Now grab your phones</h1><ol class="how"><li>Join the <b>same Wi-Fi</b> as this computer</li><li>Point the camera at the code</li><li>Type your name. You’re in!</li></ol>
+<p id="joined" role="status"></p><p id="usb"></p><button id="help" class="quiet" hidden>Phones can’t join?</button></div><div class="card code"><div id="qr"></div><p id="addr"></p></div></section>
+</main>
+<footer><button id="back" class="quiet">Back</button><p id="busy" role="status"></p><button id="next">Let’s go</button></footer>
+<script type="module" src="/welcome.js"></script></body></html>

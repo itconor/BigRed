@@ -77,6 +77,9 @@ const maker = new ClipMaker({ dataDir: DATA, films, playing: () => !['lobby', 'f
 for (const [k, d] of [['film', '/films'], ['tv', '/tv']]) if (!maker.found.at && process.env.BIGRED_DOCKER && fs.existsSync(d) && fs.readdirSync(d).length) maker.found.roots[k] = d;
 if (!music.root && process.env.BIGRED_DOCKER && fs.existsSync('/music') && fs.readdirSync('/music').length) music.root = '/music';
 
+// The guided setup shows once, on a machine nobody has set up or played on yet.
+if (cfg.welcomed === undefined) { cfg.welcomed = !!(music.root || maker.found.at || cfg.voice.elevenVoice || questions.counts().used); saveCfg(); }
+
 // ---- USB buzzers ----
 let buzzers = null, usbNote = 'USB support is not installed';
 try {
@@ -131,7 +134,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const font = (pkg, f) => path.join(ROOT, 'node_modules', '@fontsource', pkg, 'files', f);
 const pub = (f) => path.join(ROOT, 'public', f), three = (f) => path.join(ROOT, 'node_modules/three/build', f);
 const PAGES = {
-  '/': pub('play.html'), '/tv': pub('tv.html'), '/setup': pub('setup.html'), '/three.js': three('three.module.js'), '/three.core.js': three('three.core.js'),
+  '/': pub('play.html'), '/tv': pub('tv.html'), '/setup': pub('setup.html'), '/welcome': pub('welcome.html'), '/three.js': three('three.module.js'), '/three.core.js': three('three.core.js'),
   ...Object.fromEntries(fs.readdirSync(pub('')).filter((f) => /\.(js|css)$/.test(f)).map((f) => [`/${f}`, pub(f)])),
   ...Object.fromEntries((fs.existsSync(pub('faces')) ? fs.readdirSync(pub('faces')) : []).filter((f) => f.endsWith('.webp')).map((f) => [`/faces/${f}`, pub(`faces/${f}`)])),
 };
@@ -196,7 +199,7 @@ function serveFile(req, res, file, cache = 'no-cache') {
 const setupState = () => ({
   root: music.root, scan: music.scan, counts: questions.counts(), errors: questions.errors, mix: questions.mix, picker: cfg.picker, grownUp: films.grownUp, films: films.counts(), finder: maker.state(),
   coverage: (({ have, of, other }) => ({ have, of, other }))(music.coverage()),
-  usb: { connected: usbOn(), note: usbNote }, url: playUrl(), customUrl: cfg.url, trivia, voice: voiceState(),
+  usb: { connected: usbOn(), note: usbNote }, url: playUrl(), qr, players: game.players.filter((p) => p.connected).map((p) => p.name), playing: game.phase !== 'lobby', customUrl: cfg.url, trivia, voice: voiceState(),
 });
 let account = null;
 // Everything worth making in advance: banter, written questions, regulars' names and the characters.
@@ -275,6 +278,12 @@ async function api(req, res, url) {
       voice.prepare(t, 0); for (let i = 0; i < 100 && !voice.clip(t) && voice.state !== 'failed'; i++) await new Promise((r) => setTimeout(r, 200));
       const c = voice.clip(t); if (!c) return json(res, 503, { error: voice.error ? `The local voice isn’t working: ${voice.error}` : 'The voice is still getting ready. Try again in a minute.' });
       const u = `/voice/${crypto.randomBytes(9).toString('base64url')}`; speech.set(u, c.file); return json(res, 200, { src: u }); }
+    case '/api/voice/hello': {
+      // A recorded line, so trying the sound never has to fetch the spare voice.
+      const c = host.stock().filter((t) => /welcome to big red/i.test(t)).map((t) => voice.clip(t)).filter(Boolean);
+      if (!c.length) return json(res, 503, { error: 'The host is switched off, or has no recordings yet' });
+      const u = `/voice/${crypto.randomBytes(9).toString('base64url')}`; speech.set(u, c[crypto.randomInt(c.length)].file); return json(res, 200, { src: u }); }
+    case '/api/welcomed': cfg.welcomed = true; saveCfg(); break;
     case '/api/packs': questions.loadPacks(); break;
     case '/api/trivia':
       if (trivia.running) return json(res, 409, { error: 'Already fetching' });
@@ -291,6 +300,7 @@ const server = http.createServer((req, res) => {
   const p = url.pathname;
   if (p.startsWith('/api/')) return api(req, res, url).catch((e) => { console.error(e); if (!res.headersSent) json(res, 500, { error: 'Something went wrong' }); });
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+  if (p === '/tv' && !cfg.welcomed && !url.search && local(req) && game.phase === 'lobby') { res.writeHead(302, { Location: '/welcome', 'Cache-Control': 'no-store' }); return res.end(); }
   if (PAGES[p]) {
     res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss:");
     return serveFile(req, res, PAGES[p], /^\/(three|faces)/.test(p) ? 'max-age=604800' : 'no-cache');

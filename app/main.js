@@ -95,6 +95,7 @@ function menu() {
 }
 
 ipcMain.on('setup', openSetup); ipcMain.on('full', full); ipcMain.on('help', help); ipcMain.on('packs', () => shell.openPath(PACKS));
-ipcMain.handle('folder', async (e) => (await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { properties: ['openDirectory'] })).filePaths[0] ?? null);
+ipcMain.handle('folder', async (e, kind) => (await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { properties: ['openDirectory'], defaultPath: app.getPath(kind === 'music' ? 'music' : 'videos'),
+  buttonLabel: 'Use this folder', message: { music: 'Choose your music folder', film: 'Choose your films folder', tv: 'Choose your TV shows folder' }[kind] })).filePaths[0] ?? null);
 app.on('window-all-closed', () => app.quit());
 app.on('before-quit', () => { quitting = true; if (server?.connected) { server.send({ t: 'quit' }); const c = server; setTimeout(() => c.kill(), 1500).unref(); } });

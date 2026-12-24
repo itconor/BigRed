@@ -26,7 +26,7 @@ Download it from the [releases page](https://github.com/itconor/BigRed/releases/
 
 If your Mac asks whether Big Red can find devices on your network or accept connections, say **Allow**. That's how phones join. Still stuck? Press **Phones can't join?** in the app.
 
-To add your music, films and shows, press **Setup**, choose the folders and press the Find buttons. Your files are only ever read.
+The first time it opens, Big Red walks you through choosing your music, film and TV folders, checking the sound and getting phones to join. Skip any of it. To change something later, press **Setup**. Your files are only ever read.
 
 ## How it plays
 ![Conor picks from four categories, on the TV and on the phone](docs/category.jpg)
@@ -67,7 +67,7 @@ This is the way for Linux, or to change how it works.
 | Phones | scan the code on the TV |
 | Setup | `http://localhost:8420/setup` (from another machine it asks for the PIN in the server window) |
 
-Then open Setup, enter your music, film and TV folders, and press the Find buttons. It plays without any of them, using written questions.
+The first time you open the TV address on the machine running the game, it walks you through choosing your folders. After that, use Setup. It plays without any folders, using written questions.
 
 If phones can't connect, let Node.js through the firewall on private networks (port 8420).
 
