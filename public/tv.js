@@ -55,7 +55,7 @@ const SCENES = {
   bet: () => `<div class="pick"><small>The category is</small><h1>${esc(s.topic ?? 'Pot Luck')}</h1><div class="topics bets">${COLOURS.map((c, i) => `<div class="topic c-${c}"><b>${money(s.bets[i])}</b></div>`).join('')}</div><div class="status"><div class="clock"><i></i></div><p>Place your bets</p></div></div>`,
   boom: () => `<div class="big boom"><h1>Bang!</h1><p>${s.result?.by ? `${nm(s.result.by)} was holding it${s.result.amount ? ` and loses ${money(-s.result.amount)}` : ''}.` : 'Nobody was holding it.'}</p></div>`,
   scores: () => table('Scores so far'),
-  final: () => { const w = ranked()[0], ties = s.players.filter((p) => p.place === 1); if (ties.length > 1) return `<div class="big"><h1>It’s a draw!</h1><p>${ties.map((p) => esc(p.name)).join(' and ')} on ${money(w.score)} points. Hit red to play again.</p>${fame()}</div>`; return w ? `<div class="big">${face(w.avatar, 'happy')}<h1>${esc(w.name)} wins!</h1><p>${s.players.length > 1 && s.players.some((p) => p.score > w.score) ? 'Outlasted everyone' : `${money(w.score)} points`}. Hit red to play again.</p>${fame()}</div>` : ''; },
+  final: () => { const w = ranked()[0], ties = s.players.filter((p) => p.place === 1); if (ties.length > 1) return `<div class="big"><h1>It’s a draw!</h1><p>${ties.map((p) => esc(p.name)).join(' and ')} on ${money(w.score)} points. Hit red to play again.</p>${fame()}</div>`; return w ? `<div class="big">${face(w.avatar, 'happy')}<h1>${s.players.length > 1 ? `${esc(w.name)} wins!` : `Well played, ${esc(w.name)}!`}</h1><p>${s.players.length > 1 && s.players.some((p) => p.score > w.score) ? 'Outlasted everyone' : `${money(w.score)} points`}. Hit red to play again.</p>${fame()}</div>` : ''; },
 };
 const fame = () => (s.board?.news ?? []).map((n) => `<p class="fame">${esc(n)}</p>`).join('');
 const ranked = () => [...s.players].sort((a, b) => (a.place ?? 0) - (b.place ?? 0) || b.score - a.score);
@@ -68,7 +68,7 @@ function pickUpdate() {
   });
   scene.querySelector('.status').style.visibility = done ? 'hidden' : '';
   const low = Math.min(...s.players.map((p) => p.score));
-  scene.querySelector('.status p').textContent = !s.chooser ? 'Everybody press a colour' : s.players.every((p) => p.score === low) ? 'All level, so picked at random' : s.picker === 'last' ? 'Last place gets to choose' : 'Last round’s winner chooses';
+  scene.querySelector('.status p').textContent = !s.chooser ? 'Everybody press a colour' : s.players.every((p) => p.score === low) ? s.players.length > 1 ? 'All level, so picked at random' : 'Press a colour' : s.why === 'winner' ? 'Last round’s winner chooses' : 'Last place gets to choose';
 }
 const table = (t) => `<div class="table"><h1>${t}</h1>${ranked().map((p, i) => `<div class="row"><span class="n">${i + 1}</span>${face(p.avatar)}<span>${esc(p.name)}</span><span class="n">${money(p.score)}</span></div>`).join('')}</div>`;
 
@@ -94,10 +94,10 @@ function askUpdate() {
     el.classList.toggle('yes', shown && i === q.correct); el.classList.toggle('no', shown && i !== q.correct);
     el.lastChild.innerHTML = shown ? s.players.filter((p) => p.choice === i).map((p) => face(p.avatar, i === q.correct ? 'happy' : 'sad')).join('') : '';
   });
-  const left = s.players.filter((p) => p.connected && !p.answered && !p.out).length, r = s.result;
+  const left = s.players.filter((p) => p.connected && !p.answered && !p.out).length, r = s.result, alone = s.players.length === 1;
   const text = {
     read: q.hasPicture ? 'Take a good look…' : q.hasVideo ? 'Watch…' : q.hasAudio ? 'Listen…' : 'Get ready…',
-    answer: s.extra ? 'A bit longer for the children' : s.round.id === 'intro' ? '<b class="worth">500</b> points' : left === 1 ? 'Waiting for one more' : `Waiting for ${left}`,
+    answer: s.extra ? 'A bit longer for the children' : s.round.id === 'intro' ? '<b class="worth">500</b> points' : alone ? 'What’s your answer?' : left === 1 ? 'Waiting for one more' : `Waiting for ${left}`,
     buzz: 'Hit the red button!',
     solo: `${nm(s.buzzer)}, what’s the answer?`,
     steal: `${nm(s.buzzer)} is right! Who gets robbed?`,
@@ -105,7 +105,7 @@ function askUpdate() {
     drain: 'Answer to stop your clock!',
     potato: `${nm(s.holder)} has the bomb`,
     passed: r?.kind === 'passed' ? `Right! Over to ${nm(s.holder)}` : `Wrong! ${nm(s.holder)} keeps it`,
-    reveal: r?.kind === 'splat' ? `Splat! ${nm(r.from)} ${r.out ? 'is out!' : 'takes a pie'}` : r?.kind === 'stolen' ? (r.amount ? `${nm(r.by)} takes ${money(r.amount)} from ${nm(r.from)}` : 'Nothing there to steal!') : r?.kind === 'nobody' ? 'Nobody got it' : r?.count === s.players.length && r.count > 1 ? 'Everybody got it!' : `${r?.count} got it right`,
+    reveal: r?.kind === 'splat' ? `Splat! ${nm(r.from)} ${r.out ? 'is out!' : 'takes a pie'}` : r?.kind === 'stolen' ? (r.amount ? `${nm(r.by)} takes ${money(r.amount)} from ${nm(r.from)}` : 'Nothing there to steal!') : alone ? (r?.kind === 'nobody' ? 'Not this time' : 'Right!') : r?.kind === 'nobody' ? 'Nobody got it' : r?.count === s.players.length && r.count > 1 ? 'Everybody got it!' : `${r?.count} got it right`,
   }[s.phase] ?? '';
   const say = scene.querySelector('.status p'), html = text + (shown && q.note ? `<br><span class="note">${esc(q.note)}</span>` : '');
   if (say.dataset.h !== html) { say.dataset.h = html; say.innerHTML = html; }

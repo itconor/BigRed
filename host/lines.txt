@@ -1,13 +1,16 @@
 # What the host says:  event | line
+# Some lines only suit some moments:  event ? what must be true | line
+#   how many are playing: solo, duo, crowd (three or more), group (two or more)
+#   the rest are listed in WHEN, in lib/host.js
 # {name} lines are made for each player. Everything else is generated once and reused.
 # Change or add lines freely, then make the missing ones from the Setup page.
 start | Good evening, and welcome to Big Red! The quiz where knowing things finally pays off.
 start | Phones ready, buzzers ready, snacks ready? Then let's play Big Red!
-start | It's Big Red! Four rounds, one winner, and at least one family argument.
+start ? group fourrounds | It's Big Red! Four rounds, one winner, and at least one family argument.
 start | Welcome to Big Red! Please keep your arms, legs and excuses inside the sofa at all times.
-round:everyone | It's Everyone In. You all answer, and every right answer is worth two hundred and fifty. No rush. Well, a bit of a rush.
+round:everyone ? group | It's Everyone In. You all answer, and every right answer is worth two hundred and fifty. No rush. Well, a bit of a rush.
 round:intro | It's Beat the Intro! Every song starts at five hundred points and drops by the second. Know it? Hit it!
-round:quick | This is Quick Draw. Everybody answers, but the fastest right answers score the most. Dither at your peril.
+round:quick ? group | This is Quick Draw. Everybody answers, but the fastest right answers score the most. Dither at your peril.
 round:robbery | Time for Daylight Robbery. Hit the red button first, get it right, and you can steal from anyone you like. Get it wrong, and it'll cost you.
 round:potato | And now, Hot Potato! Answer right to pass the bomb along. Whoever's holding it when it goes off is going to regret it.
 round:pies | It's Pie in the Face! First right answer gets to throw one. Two pies and you're out. Last one clean takes a thousand.
@@ -16,7 +19,7 @@ round:countdown | This is it. Beat the Clock! Your points are now time, and it's
 pick:first | You're up first. Pick a category.
 pick:last | You're in last place, so you get to choose.
 pick:last | Bottom of the table! Go on, pick something you're good at.
-pick:last | You need all the help you can get. Choose a category.
+pick:last ? crowd | You need all the help you can get. Choose a category.
 pick:winner | You won the last round, so you choose.
 pick:vote | Everybody vote! What'll it be?
 topic:70s Films | Seventies films it is.
@@ -72,21 +75,21 @@ splat | Splat! And that was the good cream, too.
 splat:out | Two pies! You're out. Go and get a towel.
 splat:out | Splat! And that's you finished.
 right:all | Everybody got it! That was clearly far too easy.
-right:all | All of you? I'm impressed. Suspicious, but impressed.
+right:all ? crowd | All of you? I'm impressed. Suspicious, but impressed.
 right:all | Full marks all round. Don't get used to it.
-right:some | Some of you knew that. Some of you were brave.
+right:some ? wrong | Some of you knew that. Some of you were brave.
 right:some | Well done if you got it. If not, act natural.
-right:some | A bit of a split in the room there.
+right:some ? wrong | A bit of a split in the room there.
 right:some | Points for some, character building for the rest.
-right:some | Nicely done. Mostly.
-right:one | Just the one of you! Look at you, all clever.
-right:one | One person knew that. One!
+right:some ? most | Nicely done. Mostly.
+right:one ? crowd | Just the one of you! Look at you, all clever.
+right:one ? crowd | One person knew that. One!
 right:one | Only one right answer. Somebody's been reading.
-nobody | Nobody? Not a single one of you?
+nobody ? crowd | Nobody? Not a single one of you?
 nobody | Oh dear. I'll pretend I didn't see that.
-nobody | None of you got it. I've seen better guesses from a goldfish.
-nobody | Silence. Beautiful, clueless silence.
-nobody | Well, that went over everyone's head.
+nobody ? crowd wrong | None of you got it. I've seen better guesses from a goldfish.
+nobody ? silence | Silence. Beautiful, clueless silence.
+nobody ? group | Well, that went over everyone's head.
 stolen | Ooh, that's daylight robbery!
 stolen | Taken! And not even a thank you.
 stolen | That's going to be awkward at breakfast.
@@ -94,13 +97,13 @@ stolen | Gone! Just like that. No shame whatsoever.
 stolen:none | There was nothing there to steal! That's just sad.
 stolen:none | You've robbed an empty house, there.
 buzzwrong | No! That's not it. Anybody else?
-buzzwrong | Wrong! That'll cost you. Who wants a go?
+buzzwrong ? lost | Wrong! That'll cost you. Who wants a go?
 buzzwrong | Oh, so confident. So wrong. Next!
 boom | Bang! Well, that was messy.
 boom | And there it goes! Someone get a cloth.
 boom | Kaboom! That's going to need a hoover.
 scores | Let's have a look at the scores.
-scores | Here's how it stands. Try not to gloat.
+scores ? group | Here's how it stands. Try not to gloat.
 scores | Scores on the doors, please!
 final | That's it! It's all over! And tonight's winner is
 final | The buzzers are down, the scores are in, and the winner of Big Red is
@@ -144,5 +147,54 @@ song:which | Which of these songs is theirs?
 song:which | One of these is theirs. Which one?
 song:first | Which of these came out first?
 song:first | Four songs. Which one is the oldest?
-extra|A little longer for the young ones.
-extra|Grown-ups, hands off. Children, keep going.
+extra ? children | A little longer for the young ones.
+extra ? children grownups | Grown-ups, hands off. Children, keep going.
+# Playing alone
+start ? solo | Good evening, and welcome to Big Red! Just you tonight? Then you've no one else to blame.
+round:everyone ? solo | Every right answer is worth two hundred and fifty. Nobody's racing you, so take a breath.
+round:quick ? solo | Quick Draw! With nobody else here, every right answer is worth the full four hundred.
+pick:solo | Your quiz, your choice. Pick a category.
+pick:solo | Go on, what do you fancy next?
+pick:solo | Nobody to argue with. Choose away.
+right:solo | Correct!
+right:solo | That's the one.
+right:solo | Spot on.
+right:solo | Yes! And nobody here to see it.
+right:solo ? quick | That was quick. You didn't even blink.
+right:solo ? quick | Straight in there. Lovely.
+right:solo ? late | Right, with no time to spare.
+right:solo ? three | That's three in a row. You're warming up.
+right:solo ? five | Five in a row! Have you seen the questions?
+right:solo ? atlast | There it is! I was starting to worry.
+right:solo ? allin | The big bet, and you got it! Nerves of steel.
+nobody ? solo wrong | No, that's not it.
+nobody ? solo wrong | Not this time.
+nobody ? solo wrong | Good guess. Wrong, but good.
+nobody ? solo quick wrong | Quick, but wrong. Take your time.
+nobody ? solo silence | Time's up! You were allowed to guess.
+nobody ? solo three | That's three wrong in a row. The next one's yours, I can feel it.
+nobody ? solo allin lost | Ouch! That was the big bet, too.
+scores ? solo | Let's see how you're getting on.
+scores ? solo clean | A perfect round! Not one wrong.
+scores ? solo blank | Not one right that round. We'll say no more about it.
+final:solo | That's it, all done! Let's see how you did.
+final:solo ? brilliant | And that's the end! You hardly put a foot wrong. Brilliant.
+final:solo ? poor | That's the end! Not your finest hour, but nobody saw. Go again?
+# Two players
+right:all ? duo | You both got it!
+right:one ? duo | One of you knew it. The other one's gone very quiet.
+nobody ? duo | Neither of you? Oh dear.
+# When something's going on
+pick:level | It's all level, so I've picked you. Choose a category.
+right:all ? three | That's three in a row you've all got. I'll have to make these harder.
+right:one ? again | The same person again! Is anyone else playing?
+nobody ? group again | Nobody again! Are you all still awake?
+buzzlate | Too slow! You have to actually answer. Who else wants it?
+buzzlate | You buzzed, and then nothing. Anybody else?
+scores ? newleader | We've got a new leader!
+scores ? group tight | Ooh, it's close at the top!
+scores ? tied | It's a tie at the top!
+scores ? runaway | Somebody's running away with this. Catch them!
+scores ? group nil | Nobody's scored a thing. It can only get better.
+scores ? lastround | One round to go!
+extra ? child | A little longer for our youngest player.
