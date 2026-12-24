@@ -41,6 +41,12 @@ topic:Music | Music! Let's see who's been listening.
 topic:Name That Tune | Name That Tune! Ears open.
 topic:Chart Hits | Chart hits! Pop pickers, this is for you.
 topic:Northern Ireland | Northern Ireland! No excuses, now.
+topic:NI Sport | Northern Ireland sport! Come on, our wee country.
+topic:The 80s | The eighties! Shoulder pads on.
+topic:The 90s | The nineties! Rewind the tape.
+topic:The 2000s | The noughties! Text me the answer.
+topic:The 2010s | The twenty tens! Selfies at the ready.
+topic:The 2020s | The twenty twenties! You were there for this one.
 topic:Geography | Geography! Where in the world?
 topic:Food and Drink | Food and drink! Try not to dribble.
 topic:Science | Science! Goggles on.

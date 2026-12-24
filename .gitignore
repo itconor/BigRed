@@ -19,3 +19,6 @@ minipc/server.txt
 *.key
 *.pem
 /dist/
+
+# Questions just for one house
+packs/private-*.txt

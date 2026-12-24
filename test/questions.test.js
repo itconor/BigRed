@@ -88,6 +88,11 @@ test('categories: four different ones, a mix, and each only asks its own questio
     for (const topic of t) { const x = q.draw({ audio: true, topic }); if (topic !== 'Pot Luck') assert.equal(x.category, topic); }
   }
 });
+test('pack questions in a music category get asked, alongside the song list', async () => {
+  const { Songbook } = await import('../lib/songbook.js'); const { q } = filmRig(CLIPS); q.book = new Songbook(path.join(root, 'library/songs.txt')); const n = { p: 0, s: 0 };
+  for (let i = 0; i < 80; i++) { const x = q.draw({ audio: true, topic: 'Northern Irish Music' }); assert.equal(x.category, 'Northern Irish Music'); n[x.id[0]]++; }
+  assert.ok(n.p > 10 && n.s > 10, JSON.stringify(n));
+});
 test('every category and every spoken question type has something for the host to say', () => {
   const lines = parseLines(fs.readFileSync(path.join(root, 'host/lines.txt'), 'utf8')); const cats = new Set();
   for (const f of ['films.txt', 'shows.txt']) for (const l of fs.readFileSync(path.join(root, 'library', f), 'utf8').split('\n')) if (l && !l.startsWith('#')) l.split('|')[1].split(',').forEach((c) => cats.add(c));
