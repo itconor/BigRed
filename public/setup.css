@@ -5,3 +5,4 @@ button{background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;fon
 .tick{display:flex;gap:10px;align-items:center;padding:7px 0}.tick input{width:22px;height:22px;accent-color:var(--red)}.row{display:flex;flex-wrap:wrap;gap:0 10px}
 a{color:var(--red-deep)}#qerr,#msg.bad,.bad{color:var(--red-deep)}:focus-visible{outline-color:var(--blue)}code{background:#0000000f;padding:1px 5px;border-radius:4px}
 summary{font-weight:800;cursor:pointer;padding:8px 0}details ul{max-height:220px;overflow:auto;margin:8px 0;padding-left:20px}[hidden]{display:none!important}
+.choose{margin-right:10px}

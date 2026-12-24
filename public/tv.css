@@ -95,3 +95,9 @@ body.shake #scene,body.shake #podiums{animation:shake .6s}
 #lost{font-size:calc(3*var(--u))}
 #wake{position:fixed;top:calc(1.6*var(--u));left:50%;transform:translateX(-50%);z-index:10;background:var(--red);color:#fff;font-weight:800;padding:calc(1*var(--u)) calc(2*var(--u));border-radius:calc(1*var(--u))}
 @media (prefers-reduced-motion:reduce){#beams,.record{animation:none}body.shake *{animation:none}}
+
+/* Only in the desktop app, and only while the mouse is moving. */
+#appbar{position:fixed;top:14px;right:14px;z-index:11;display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s}
+.mouse #appbar{opacity:1;pointer-events:auto}
+#appbar button{background:#1a0b33d9;color:#fff;font:600 15px/1 Text,sans-serif;padding:11px 15px;border-radius:9px}
+#appbar button:hover{background:var(--red)}

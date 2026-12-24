@@ -47,7 +47,7 @@ function draw() {
   podiums(); music();
 }
 const SCENES = {
-  lobby: () => `<div class="lobby"><div><h1>Big <em>Red</em></h1><ol><li><kbd>Phones:</kbd> scan the code to join</li><li><kbd>Buzzers:</kbd> hit the red button to join, blue and orange change character, green and yellow change your noise</li><li><kbd>Ready?</kbd> Hit red. When everyone’s lit up, we’re off.</li></ol><p class="count"></p></div><div class="ticket">${s.qr ?? ''}<p>${esc(s.url)}</p></div></div>`,
+  lobby: () => `<div class="lobby"><div><h1>Big <em>Red</em></h1><ol><li><kbd>Phones:</kbd> scan the code to join</li><li><kbd>Buzzers:</kbd> hit the red button to join, blue and orange change character, green and yellow change your noise</li><li><kbd>Ready?</kbd> Hit red. When everyone’s lit up, we’re off.</li></ol><p class="count"></p></div><div class="ticket">${s.qr ?? ''}<p>${esc(s.url.replace(/^http:\/\//, '').replace(/\/$/, ''))}</p></div></div>`,
   intro: () => `<div class="intro"><small>Round ${s.round.no} of ${s.round.of}</small><h1>${esc(s.round.name)}</h1><p>${esc(s.round.how)}</p></div>`,
   ask: () => `<div class="ask ${s.question.hasVideo ? 'film' : s.question.hasAudio ? 'song' : ''}"><div class="q"><div class="cat">${esc(s.question.category)}</div><h1 class="${s.question.text.length > 95 ? 'long' : s.question.text.length > 24 ? 'mid' : ''}">${esc(s.question.text)}</h1></div>${s.question.hasAudio ? `<div class="tune ${s.question.trick ?? ''}"><div class="record"></div><div class="eq">${'<i></i>'.repeat(14)}</div></div>` : ''}${s.question.hasVideo ? '<div class="screen"></div>' : ''}<div class="status ${s.round?.id === 'potato' ? 'fuse' : ''}"><div class="clock"><i></i></div><p></p></div><div class="opts">${COLOURS.map((c) => `<div class="opt wait c-${c}"><span></span><div class="who"></div></div>`).join('')}</div></div>`,
   pick: () => `<div class="pick"><h1></h1><div class="topics">${COLOURS.map((c, i) => s.choices[i] ? `<div class="topic c-${c}"><b>${esc(s.choices[i])}</b><span class="who"></span></div>` : '').join('')}</div><div class="status"><div class="clock"><i></i></div><p></p></div></div>`,
@@ -209,8 +209,17 @@ addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
   const act = { enter: 'start', p: 'pause', n: 'skip', b: 'bin', escape: null }[k];
   if (act && !e.repeat) send({ t: 'control', do: act });
-  if (k === 'f') document.documentElement.requestFullscreen?.();
+  if (k === 'f') { if (window.bigRedApp) window.bigRedApp.full(); else document.documentElement.requestFullscreen?.(); }
 });
+
+// ---- the desktop app: a few buttons where a mouse is handy ----
+if (window.bigRedApp) {
+  const bar = document.createElement('nav'); bar.id = 'appbar';
+  for (const [label, go] of [['Setup', 'setup'], ['Phones can’t join?', 'help'], ['Full screen', 'full']]) bar.append(Object.assign(document.createElement('button'), { textContent: label, tabIndex: -1, onclick: (e) => { e.currentTarget.blur(); window.bigRedApp[go](); } }));
+  document.body.append(bar); let gone;
+  const peek = () => { document.body.classList.add('mouse'); clearTimeout(gone); gone = setTimeout(() => document.body.classList.remove('mouse'), 4000); };
+  addEventListener('pointermove', peek); peek();
+}
 
 // ---- buzzers read by this browser, for when the server is another machine ----
 const held = new Set();

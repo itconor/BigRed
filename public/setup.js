@@ -85,3 +85,13 @@ $('csv').onclick = async () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'songs-to-find.csv'; a.click();
 };
 load();
+
+// The desktop app can show a normal folder window instead of asking for a typed path.
+if (window.bigRedApp) {
+  for (const id of ['root', 'ffilm', 'ftv']) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Choose…', className: 'choose' });
+    b.onclick = async () => { const f = await window.bigRedApp.pickFolder(); if (f) $(id).value = f; };
+    $(id).closest('label').after(b); $(id).placeholder = 'Choose a folder';
+  }
+  $('opacks').hidden = false; $('opacks').onclick = () => window.bigRedApp.openPacks();
+}

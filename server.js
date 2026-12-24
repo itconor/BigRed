@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
+import dgram from 'node:dgram';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -140,8 +141,18 @@ const FONTS = {
   '/font/text-800.woff2': font('figtree', 'figtree-latin-800-normal.woff2'),
 };
 
+// The address this computer uses to reach the outside, which is the one phones can see. Nothing is sent.
+let outside = '';
+const findOutside = () => new Promise((done) => {
+  const u = dgram.createSocket('udp4'), end = (a) => { outside = a; u.close(); done(); };
+  u.on('error', () => end('')); u.connect(53, '192.0.2.1', () => end(u.address().address));
+});
+// Virtual machines and VPNs add addresses of their own that no phone can reach.
+const VIRTUAL = /virtual|vmware|vbox|vethernet|hyper-v|wsl|docker|^br-|bridge|utun|tailscale|zerotier|wireguard|vpn|^tun|^tap/i;
 function lanAddress() {
-  const all = Object.values(os.networkInterfaces()).flat().filter((a) => a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.'));
+  const nets = Object.entries(os.networkInterfaces()), pickFrom = (list) => list.flatMap(([, a]) => a).filter((a) => a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.'));
+  const real = pickFrom(nets.filter(([name]) => !VIRTUAL.test(name))), all = real.length ? real : pickFrom(nets);
+  if (all.some((a) => a.address === outside)) return outside;
   const rank = (a) => (a.address.startsWith('192.168.') ? 0 : a.address.startsWith('10.') ? 1 : /^172\.(1[6-9]|2\d|3[01])\./.test(a.address) ? 2 : 3);
   return all.sort((a, b) => rank(a) - rank(b))[0]?.address ?? 'localhost';
 }
@@ -381,9 +392,14 @@ wss.on('connection', (ws, req) => {
 });
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 10_000).unref();
 
-server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Is the game already running?` : e.message); process.exit(1); });
-await makeQr();
+server.on('error', (e) => { if (e.code === 'EADDRINUSE') tellApp({ t: 'busy' }); console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Is the game already running?` : e.message); process.exit(1); });
+const tellApp = (m) => { if (process.env.BIGRED_APP) process.send?.(m); };
+await findOutside(); await makeQr();
+// Wi-Fi can come up late or change, and the code on the TV has to follow it.
+let told = playUrl();
+setInterval(async () => { await findOutside(); if (playUrl() !== told) { told = playUrl(); await makeQr(); send(); } }, 5000).unref();
 server.listen(PORT, () => {
+  tellApp({ t: 'ready', port: PORT });
   buzzers?.start();
   const c = questions.counts();
   console.log(`\nBig Red is running
@@ -393,5 +409,11 @@ server.listen(PORT, () => {
   ${c.own + c.opentdb} questions, ${c.weeks} chart weeks, ${c.tracks} songs\n`);
   for (const e of questions.errors) console.log('Question pack problem:', e);
 });
-for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { buzzers?.setLeds([false, false, false, false]); buzzers?.stop(); voice.stop(); maker.stop(); process.exit(0); });
+const quit = () => { buzzers?.setLeds([false, false, false, false]); buzzers?.stop(); voice.stop(); maker.stop(); process.exit(0); };
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, quit);
+// The desktop app runs this file. When the app closes, or dies, so does the game.
+if (process.env.BIGRED_APP) {
+  process.on('disconnect', quit);
+  process.on('message', (m) => { if (m?.t === 'quit') quit(); else if (m?.t === 'url') tellApp({ t: 'url', url: playUrl() }); });
+}
 export { CHARACTERS };

@@ -1,0 +1,18 @@
+{
+  "name": "bigred-app",
+  "productName": "Big Red",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A home quiz show for the TV",
+  "author": "itconor",
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "stage": "node stage.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
