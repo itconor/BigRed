@@ -1,8 +1,59 @@
 # Big Red
 
-A home quiz show for the telly. Up to eight players on phones, USB quiz buzzers, or both at once.
+A home quiz show for the telly. The TV shows the studio, everyone's phone is their buzzer, and a host reads out the questions. For one to eight players, with phones, USB quiz buzzers, or both at once.
 
-## Run it
+![Four players in the studio, waiting for one more to be ready](docs/join.jpg)
+
+- A 3D studio with characters, podiums and a different buzzer noise for each player
+- Over 550 written questions, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
+- Plays your own music: who is it, what is it, speeded up, slowed down or backwards
+- Cuts its own short clips from films and shows you already have
+- Works with none of that added, and with no internet once it's installed
+- No accounts, no adverts, and nothing about you is sent anywhere
+
+## Get the app
+Download it from the [releases page](https://github.com/itconor/BigRed/releases/latest).
+
+| | Download | Then |
+|---|---|---|
+| **Windows** 10 or 11 | `Big-Red-…-Windows-Setup.exe` | Open it and follow the steps. Windows may say "Windows protected your PC", because the installer isn't signed: press **More info**, then **Run anyway**. |
+| **Mac** (macOS 13 or newer, Apple or Intel) | `Big-Red-…-Mac.dmg` | Open it and drag Big Red to Applications. |
+
+### Play
+1. Open Big Red and move the window to your TV. Press **Full screen** (move the mouse to see the buttons). `Esc` comes back out.
+2. Everyone scans the code with their phone's camera. Phones need to be on the **same Wi-Fi** as the computer. There's nothing to install on them.
+3. Pick a character and a noise, then hit the big red button. When everybody is lit up, it starts.
+
+If your Mac asks whether Big Red can find devices on your network or accept connections, say **Allow**. That's how phones join. Still stuck? Press **Phones can't join?** in the app.
+
+To add your music, films and shows, press **Setup**, choose the folders and press the Find buttons. Your files are only ever read.
+
+## How it plays
+![Conor picks from four categories, on the TV and on the phone](docs/category.jpg)
+
+Every few questions somebody picks from four categories: whoever is last, the last round's winner, or a vote.
+
+| Round | |
+|---|---|
+| **Everyone In** | Everybody answers. Every right answer is worth 250. |
+| **Quick Draw** | Everybody answers, and the fastest right answers score the most. |
+| **Beat the Intro** | Every song is worth 500, and dropping. Answer before the points run out. |
+| **Daylight Robbery** | Hit the red button first, get it right, then pick someone to rob. |
+| **Hot Potato** | Answer right to pass the bomb on. Don’t be holding it when it goes off. |
+| **Pie in the Face** | First right answer throws a pie. Two pies and you’re out. Last one clean gets 1,000. |
+| **High Rollers** | See the category, place your bet. Right wins it, wrong loses it. |
+| **Beat the Clock** | Your points are now time, and it’s running out. Answer to stop your clock. Last one standing wins. |
+
+| | |
+|---|---|
+| ![A song question with a spinning record](docs/song.jpg) | ![Granny has the bomb](docs/bomb.jpg) |
+| ![Bang! Granny loses 300](docs/bang.jpg) | ![Podiums rise to show the scores](docs/scores.jpg) |
+
+![The winner's celebration](docs/winner.jpg)
+
+## Run it without the app
+This is the way for Linux, or to change how it works.
+
 1. Install [Node.js](https://nodejs.org) 20 or newer.
 2. Download this folder and start it. The first start fetches everything else, including FFmpeg for the film clips, so it needs the internet:
 
@@ -39,7 +90,8 @@ If the server is on another machine, plug them into the one showing the TV page 
 The first phone to join is the captain and has the same controls in its menu.
 
 ## Questions
-- `packs/*.txt`: your own, one per line, `Category | Question | Right | Wrong | Wrong | Wrong`
+- Your own: text files in `data/packs`, one question per line, `Category | Question | Right | Wrong | Wrong | Wrong`. In the app, press **Open it** in Setup. A category needs six questions before it's offered
+- `packs/*.txt`: the ones that come with the game
 - Open Trivia DB (Setup button): CC BY-SA 4.0, opentdb.com. Some of the recordings in `voice/` read its questions, under the same licence
 - `data/charts.json`: UK chart weeks, if you have them. None come with the game.
 - Film and TV clips: see below
@@ -70,11 +122,20 @@ To use an ElevenLabs voice of your own: Setup, add your key and pick a voice, li
 Some voices gasp at the end of every line; `python3 tools/trim-voice.py` cuts that off new clips and keeps the originals in `data/voice/untrimmed`.
 Clips are kept in `data/voice`; copy the `data` folder to move them (it also holds your key, in `data/elevenlabs.json`).
 
+## Building the app
+In `app/`, after `npm install`. Build somewhere that isn't synced to a cloud drive.
+
+```
+node stage.mjs win32 x64 /tmp/bigred
+STAGE=/tmp/bigred/win32-x64 OUT=/tmp/bigred/out npx electron-builder --win --x64 -c electron-builder.mjs
+```
+For a Mac: `./make-mac.sh /tmp/bigred <output folder>`. Notarising uses the Apple account signed in to Xcode.
+
 ## Tests
 `npm test`
 
 ## Licence
-The code and the question packs are [MIT](LICENSE). The recordings in `voice/` are not: see [voice/README.md](voice/README.md). FFmpeg is a separate program under the GPL, fetched from the [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static) project when you install; it isn't part of this repository.
+The code and the question packs are [MIT](LICENSE). The recordings in `voice/` are not: see [voice/README.md](voice/README.md). FFmpeg is a separate program under the GPL, from the [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static) project. It isn't part of this repository, but it is inside the Mac and Windows apps, with its licence (Help, then Licences). [Source code](https://ffmpeg.org/download.html).
 
 ## The look
 
