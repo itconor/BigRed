@@ -52,6 +52,12 @@ const NOISE = [
   () => { for (const a of [0, 0.27]) { tone(430, a, 0.15, { type: 'sawtooth', vol: 0.65, to: 175 }); noise(a, 0.12, 0.6, 1900, 500); } },
 ];
 FX.clap = () => { for (let i = 0; i < 70; i++) { const a = Math.random() ** 1.3 * 2.1; noise(a, 0.045, 0.16 * (1 - a / 2.6), 5200, 1400); } };
+// A drum roll that builds until the winner is named.
+let roll = null;
+export function stopRoll() { clearInterval(roll); roll = null; }
+FX.drumroll = () => { stopRoll(); const from = ctx.currentTime; tone(65, 0, 0.9, { type: 'sine', vol: 0.9, to: 38 });
+  roll = setInterval(() => { const t = ctx.currentTime - from; if (t > 10) return stopRoll(); const v = 0.1 + Math.min(0.24, t * 0.045); for (let i = 0; i < 3; i++) { noise(i * 0.045, 0.06, v * (0.8 + Math.random() * 0.4), 2300, 500); tone(118 + Math.random() * 10, i * 0.045, 0.05, { type: 'triangle', vol: v * 0.8, to: 80 }); } }, 135); };
+FX.rocket = () => { tone(420, 0, 0.45, { type: 'sine', vol: 0.12, to: 1500 }); noise(0.45, 0.5, 0.45, 3200, 160); tone(120, 0.45, 0.3, { type: 'sine', vol: 0.4, to: 45 }); };
 FX.whoosh = () => { noise(0, 0.42, 0.5, 400, 6500); };
 FX.coins = () => { for (let i = 0; i < 9; i++) tone(1500 + Math.random() * 1400, i * 0.07, 0.12, { type: 'triangle', vol: 0.3 }); };
 export function play(name) { if (!awake()) return; if (name.startsWith('noise:')) NOISE[+name.slice(6)]?.(); else FX[name]?.(); }

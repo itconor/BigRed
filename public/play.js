@@ -43,7 +43,7 @@ function view() {
     case 'toss': return mine ? `<p>Who gets the pie?</p>${keys(s.victims.map((v) => s.players.find((o) => o.id === v)?.name ?? ''))}` : mid('Duck!', `${nm(s.buzzer)} has a pie.`, 'sad');
     case 'drain': return p.out ? mid('Out of time', 'Watch the rest from here.', 'sad') : keys(s.question.options, s.mine);
     case 'answer': return p.out ? mid('Covered in pie', 'You’re out until the next round.', 'sad') : s.extra && !p.kid && s.mine === null ? mid('Time’s up', 'The children get a bit longer.') : keys(s.question.options, s.mine);
-    case 'buzz': return p.out ? mid('You’ve had your go', 'Someone else gets a chance.', 'sad') : dome('Buzz!');
+    case 'buzz': return p.out ? mid('You’ve had your go', 'Someone else gets a chance.', 'sad') : `${s.question.options ? '' : '<p>Know it? You’ll get the answers when you buzz</p>'}${dome('Buzz!')}`;
     case 'solo': return mine ? keys(s.question.options) : mid(`${nm(s.buzzer)} buzzed`, 'Fingers crossed they’re wrong.');
     case 'steal': return mine ? `<p>Who do you want to rob?</p>${keys(s.victims.map((v) => { const x = s.players.find((o) => o.id === v); return `${x?.name}: ${money(x?.score ?? 0)}`; }))}` : mid('Hide your points!', `${nm(s.buzzer)} is choosing who to rob.`, 'sad');
     case 'potato': return s.holder === p.id ? keys(s.question.options) : mid(`${nm(s.holder)} has the bomb`, 'You could be next.');
@@ -53,7 +53,8 @@ function view() {
       if (s.round.id === 'countdown') return p.out ? mid('Out of time', '', 'sad') : s.mine === s.question.correct ? mid('Right!', `${(p.fuel / 1000).toFixed(1)} seconds left`, 'happy') : mid('Wrong!', `${(p.fuel / 1000).toFixed(1)} seconds left`, 'sad');
       return p.delta > 0 ? mid(`+${money(p.delta)}`, '', 'happy') : p.delta < 0 ? mid(`−${money(-p.delta)}`, s.result?.from === p.id ? `${nm(s.result.by)} robbed you!` : '', 'sad') : mid('No points', `It was ${esc(s.question.options[s.question.correct])}.`, 'sad');
     case 'scores': { const r = 1 + s.players.filter((o) => o.score > p.score).length; return mid(s.players.length > 1 ? `You’re ${ord(r)}` : 'So far', `${money(p.score)} points`, r === 1 ? 'happy' : 'ok'); }
-    case 'final': { const r = p.place ?? 1; return `<h1>${r === 1 ? (s.players.filter((o) => o.place === 1).length > 1 ? 'It’s a draw!' : s.players.length > 1 ? 'You win!' : 'Well played!') : `You came ${ord(r)}`}</h1>${dome('Play again')}`; }
+    case 'final': if (s.drum) return mid('And the winner is…', 'Eyes on the TV');
+      { const r = p.place ?? 1; return `<h1>${r === 1 ? (s.players.filter((o) => o.place === 1).length > 1 ? 'It’s a draw!' : s.players.length > 1 ? 'You win!' : 'Well played!') : `You came ${ord(r)}`}</h1>${dome('Play again')}`; }
   }
   return '';
 }

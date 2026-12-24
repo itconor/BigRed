@@ -109,7 +109,7 @@ function tie(b, c) { put(b, 'cone', mat(c), [0, 0.09, 0.36], [0.07, 0.44, 0.03])
 const POSES = { // [shoulder forward, shoulder out, elbow] for left then right
   rest: [[-0.45, -0.18, -1.0], [-0.45, 0.18, -1.0]], cheer: [[-0.15, -2.55, -0.35], [-0.15, 2.55, -0.35]], slam: [[-0.45, -0.2, -1.0], [-1.25, -0.28, -0.12]],
   sad: [[0.05, -0.12, -0.15], [0.05, 0.12, -0.15]], hold: [[-1.3, 0.3, -0.75], [-1.3, -0.3, -0.75]], point: [[-0.4, -0.35, -1.2], [-1.62, 0.12, -0.05]], think: [[-0.45, -0.18, -1.2], [-1.05, -0.35, -2.15]],
-  clap: [[-1.15, 0.38, -0.9], [-1.15, -0.38, -0.9]], throw: [[-0.6, -0.5, -0.8], [-3.0, 0.2, -0.4]], fall: [[-0.4, -2.75, 0], [-0.4, 2.75, 0]], scared: [[-2.2, 0.3, -1.7], [-2.2, -0.3, -1.7]], mic: [[-0.8, -0.05, -1.95], [-0.5, 0.55, -1.0]],
+  clap: [[-1.15, 0.38, -0.9], [-1.15, -0.38, -0.9]], throw: [[-0.6, -0.5, -0.8], [-3.0, 0.2, -0.4]], fall: [[-0.4, -2.75, 0], [-0.4, 2.75, 0]], scared: [[-2.2, 0.3, -1.7], [-2.2, -0.3, -1.7]], dance: [[-0.3, -2.2, -0.9], [-0.3, 2.2, -0.9]], mic: [[-0.8, -0.05, -1.95], [-0.5, 0.55, -1.0]],
 };
 function limb(parent, side, sleeve, hand, y, x) {
   const s = group(parent, side * x, y, 0); s.rotation.order = 'ZXY';
@@ -124,12 +124,13 @@ class Puppet {
     const P = POSES[this.pose] ?? POSES.rest, k = 1 - Math.exp(-dt * (this.pose === 'slam' ? 26 : 11)), b = Math.sin(t * 2.3 + this.seed);
     [this.armL, this.armR].forEach((a, i) => {
       let [f, o, e] = P[i];
-      if (this.pose === 'cheer') { f += Math.sin(t * 11 + i * 1.4 + this.seed) * 0.22; } else if (this.pose === 'clap') { o += (i ? 1 : -1) * Math.abs(Math.sin(t * 10 + this.seed)) * 0.34; } else if (this.pose === 'scared') f += Math.sin(t * 34) * 0.05; else f += b * 0.03;
+      if (this.pose === 'cheer') { f += Math.sin(t * 11 + i * 1.4 + this.seed) * 0.22; } else if (this.pose === 'dance') { const w = Math.sin(t * 6 + this.seed); f += w * 0.5 * (i ? 1 : -1); e += w * 0.7 * (i ? 1 : -1); } else if (this.pose === 'clap') { o += (i ? 1 : -1) * Math.abs(Math.sin(t * 10 + this.seed)) * 0.34; } else if (this.pose === 'scared') f += Math.sin(t * 34) * 0.05; else f += b * 0.03;
       a.s.rotation.x += (f - a.s.rotation.x) * k; a.s.rotation.z += (o - a.s.rotation.z) * k; a.e.rotation.x += (e - a.e.rotation.x) * k;
     });
     const nod = this.pose === 'sad' ? 0.36 : this.pose === 'cheer' ? -0.16 : 0;
     this.head.rotation.x += (nod + b * 0.02 - this.head.rotation.x) * k * 0.7; this.head.rotation.y += (this.look - this.head.rotation.y) * k * 0.6; this.head.rotation.z += (Math.sin(t * 1.3 + this.seed) * 0.045 - this.head.rotation.z) * k;
-    const jump = this.pose === 'cheer' ? Math.abs(Math.sin(t * 6.5 + this.seed)) * 0.17 : 0;
+    this.torso.rotation.z += ((this.pose === 'dance' ? Math.sin(t * 6 + this.seed) * 0.17 : 0) - this.torso.rotation.z) * k;
+    const jump = this.pose === 'dance' ? Math.abs(Math.sin(t * 6 + this.seed)) * 0.26 : this.pose === 'cheer' ? Math.abs(Math.sin(t * 6.5 + this.seed)) * 0.17 : 0;
     this.torso.position.y = this.base + jump + b * 0.012; this.body.scale.y = 1 + b * 0.012;
     if (t > this.blinkAt) { const q = (t - this.blinkAt) / 0.14; const open = q > 1 ? 1 : Math.abs(q * 2 - 1); this.eyes.forEach((e) => { e.scale.y = e.size * Math.max(0.08, open); }); if (q > 1) this.blinkAt = t + 1.5 + Math.random() * 4; }
     if (this.talking) this.setMouth(Math.sin(t * 21) + Math.sin(t * 13.7) > -0.2 ? 'open' : 'ok'); else this.setMouth(this.pose === 'scared' ? 'open' : this.mood);
@@ -169,5 +170,11 @@ export function bomb() {
   const g = new THREE.Group(), b = new THREE.Group(); g.add(b); g.shell = put(b, 'ball', new THREE.MeshStandardMaterial({ color: '#1c1826', roughness: 0.25, metalness: 0.35, emissive: '#ff2200', emissiveIntensity: 0 }), [0, 0, 0], 0.36);
   put(b, 'cyl', mat('#3b3548', { metalness: 0.4 }), [0.12, 0.35, 0], [0.11, 0.12, 0.11], [0, 0, -0.35]); g.fuse = put(b, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0.14, 0.4, 0), new THREE.Vector3(0.2, 0.56, 0), new THREE.Vector3(0.34, 0.6, 0.03), new THREE.Vector3(0.42, 0.72, 0)]), 14, 0.026, 8), mat('#e8c27a'));
   put(b, 'low', flat('#ffffff'), [-0.13, 0.17, 0.27], [0.06, 0.09, 0.03]); g.tip = new THREE.Vector3(0.42, 0.73, 0); g.inner = b; return g;
+}
+export function crown() {
+  const g = new THREE.Group(), gold = mat('#ffc629', { metalness: 0.75, roughness: 0.22, emissive: '#8a5200', emissiveIntensity: 0.55 });
+  put(g, new THREE.CylinderGeometry(0.34, 0.3, 0.16, 32, 1, true), mat('#ffc629', { metalness: 0.75, roughness: 0.22, emissive: '#8a5200', emissiveIntensity: 0.55, side: THREE.DoubleSide })); put(g, 'ring', gold, [0, -0.08, 0], [0.3, 0.3, 0.3], [Math.PI / 2, 0, 0]);
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; put(g, 'cone', gold, [Math.sin(a) * 0.345, 0.2, Math.cos(a) * 0.345], [0.1, 0.26, 0.05], [0, a, 0]); put(g, 'low', mat('#fff6e6', { roughness: 0.2 }), [Math.sin(a) * 0.35, 0.34, Math.cos(a) * 0.35], 0.04); put(g, 'low', mat(['#f2263a', '#2b78ff', '#17b862'][i % 3], { roughness: 0.15, emissive: ['#7a0010', '#0a2a80', '#045a26'][i % 3], emissiveIntensity: 0.6 }), [Math.sin(a + 0.39) * 0.325, 0, Math.cos(a + 0.39) * 0.325], 0.045); }
+  return g;
 }
 export function pie() { const g = new THREE.Group(); put(g, 'cyl', mat('#c98a45'), [0, 0, 0], [0.27, 0.09, 0.27]); put(g, 'dome', mat('#fff4dc'), [0, 0.03, 0], [0.25, 0.17, 0.25]); put(g, 'low', mat('#d8203c'), [0, 0.2, 0], 0.06); return g; }

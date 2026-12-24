@@ -59,7 +59,7 @@ test('robbery: wrong buzz costs, others get a go, thief takes from the chosen vi
   const { g, clock, score } = setup(3, 'robbery');
   g.player('p0').score = 1000; g.player('p1').score = 250; clock.run(T.read);
   tap(g, clock, 'p0', 'red'); tap(g, clock, 'p1', 'red'); assert.equal(g.buzzer, 'p0');
-  tap(g, clock, 'p0', 0); assert.equal(score(0), 800); assert.equal(g.phase, 'buzz');
+  tap(g, clock, 'p0', 0); assert.equal(score(0), 700); assert.equal(g.phase, 'buzz');
   tap(g, clock, 'p0', 'red'); assert.equal(g.phase, 'buzz');
   tap(g, clock, 'p2', 'red'); tap(g, clock, 'p2', 2); assert.equal(g.phase, 'steal');
   assert.deepEqual(g.victims, ['p0', 'p1']);
@@ -115,7 +115,7 @@ test('200 random games always reach the end, unless everybody leaves', () => {
 test('skip always gets to the end, bombs included', () => {
   const { g } = setup(4); g.start(); let n = 0;
   while (g.phase !== 'final' && n++ < 250) g.skip();
-  assert.equal(g.phase, 'final'); assert.equal(g.timers.size, 0);
+  g.skip(); assert.equal(g.phase, 'final'); assert.equal(g.timers.size, 0);
   g.skip(); assert.equal(g.phase, 'lobby');
 });
 
@@ -254,4 +254,28 @@ test('a game everybody walked out of does not count, but one that ends on nothin
     if (!stay) for (const id of ['p0', 'p1']) g.setConnected(id, false);
     g._final(); assert.equal(n, stay ? 1 : 0); assert.equal(g.phase, 'final');
   }
+});
+
+test('robbery: answers stay hidden until somebody buzzes, or nobody dares', () => {
+  const a = setup(3, 'robbery'); a.clock.run(T.read); assert.equal(a.g.phase, 'buzz');
+  assert.equal(a.g.view().question.options, null); assert.equal(a.g.view('p1').question.options, null);
+  a.g.press('p0', 'red'); assert.equal(a.g.view('p1').question.options.length, 4);       // up for everyone once somebody commits
+  a.clock.run(T.solo); assert.equal(a.g.phase, 'buzz'); assert.equal(a.g.view().question.options.length, 4);
+  const b = setup(3, 'robbery'); b.clock.run(T.read); b.clock.run(T.buzzBlind); assert.equal(b.g.phase, 'buzz'); assert.equal(b.g.view().question.options.length, 4);
+  b.clock.run(T.buzz); assert.equal(b.g.phase, 'reveal');
+});
+test('robbery: buzzing before the answers show is worth more', () => {
+  const a = setup(2, 'robbery'); a.clock.run(T.read); tap(a.g, a.clock, 'p0', 'red'); tap(a.g, a.clock, 'p0', 2); assert.equal(a.score(0), 250);
+  const b = setup(2, 'robbery'); b.clock.run(T.read); b.clock.run(T.buzzBlind); tap(b.g, b.clock, 'p0', 'red'); tap(b.g, b.clock, 'p0', 2); assert.equal(b.score(0), 100);
+});
+test('robbery: a question that needs its answers shows them straight away', () => {
+  const { g, clock } = setup(2, 'robbery'); g.q.text = 'Which of these came out first?'; clock.run(T.read); assert.equal(g.view().question.options.length, 4);
+});
+test('the winner is kept secret until the drum roll ends', () => {
+  const { g, clock } = setup(3, 'robbery'); const heard = []; g.on('sound', (n) => heard.push(n));
+  g.player('p1').score = 900; g._final(); assert.equal(g.phase, 'final'); assert.ok(g.view().drum); assert.ok(g.view('p1').players.every((p) => p.place === null));
+  clock.run(T.finalLock); assert.equal(g.view().drum, false); assert.equal(g.view().players[1].place, 1); assert.deepEqual(heard, ['drumroll', 'final']);
+  g.press('p0', 'red'); assert.equal(g.phase, 'final'); clock.run(T.finalLock); g.press('p0', 'red'); assert.equal(g.phase, 'lobby');
+  const one = setup(1, 'everyone'); one.g._final(); assert.equal(one.g.view().drum, false);
+  const sk = setup(2, 'robbery'); sk.g._final(); sk.g.skip(); assert.equal(sk.g.phase, 'final'); assert.equal(sk.g.view().drum, false); sk.g.skip(); assert.equal(sk.g.phase, 'lobby');
 });

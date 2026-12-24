@@ -1,7 +1,7 @@
 // The studio: a 3D set behind the questions, with the contestants, the host, the bomb and the pies.
 // It only ever draws what the game says; if a browser can't manage it, tv.js carries on without it.
 import * as THREE from '/three.js';
-import { contestant, host as makeHost, bomb as makeBomb, pie as makePie, put, mat } from '/cast.js';
+import { contestant, host as makeHost, bomb as makeBomb, pie as makePie, crown as makeCrown, put, mat } from '/cast.js';
 import { TINTS } from '/shared.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, k) => a + (b - a) * k, ease = (x) => 1 - (1 - x) ** 3, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -10,14 +10,14 @@ const LOOKS = { // wall colours and pattern for each round: 0 rays, 1 equaliser,
   pies: ['#8a1660', '#ffd9a8', 4], stakes: ['#0c4a24', '#ffd21f', 5], countdown: ['#3a0a5e', '#ff2a3f', 3], final: ['#6a3a00', '#ffd21f', 0],
 };
 
-export function makeStage(canvas, { talking = () => false, musicOn = () => false } = {}) {
+export function makeStage(canvas, { talking = () => false, musicOn = () => false, sound = () => {} } = {}) {
   const gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.12;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#12061f'); scene.fog = new THREE.Fog('#1a0a30', 20, 38);
   const cam = new THREE.PerspectiveCamera(28, 16 / 9, 0.1, 80);
 
   // ---- light ----
-  scene.add(new THREE.HemisphereLight('#c9b6ff', '#3a1450', 1.15));
+  const sky = new THREE.HemisphereLight('#c9b6ff', '#3a1450', 1.15); scene.add(sky);
   const key = new THREE.DirectionalLight('#fff0dc', 2.5); key.position.set(-4, 9, 9); key.castShadow = true; key.shadow.mapSize.set(1536, 1536); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.03;
   Object.assign(key.shadow.camera, { left: -9, right: 9, top: 7, bottom: -3, near: 1, far: 28 }); scene.add(key);
   const rimA = new THREE.PointLight('#ff3fa4', 60, 16), rimB = new THREE.PointLight('#27b7ff', 60, 16); rimA.position.set(-6, 5, -4); rimB.position.set(6, 5, -4); scene.add(rimA, rimB);
@@ -54,6 +54,10 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
   const N = 420, bits = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.11, 0.07), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }), N), bit = Array.from({ length: N }, () => ({ life: 0 })); bits.frustumCulled = false; scene.add(bits);
   const puffs = Array.from({ length: 46 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffMap(), transparent: true, depthWrite: false, opacity: 0 })); m.visible = false; scene.add(m); return { m, life: 0 }; });
   const coins = Array.from({ length: 16 }, () => { const m = put(scene, 'cyl', mat('#ffc629', { metalness: 0.75, roughness: 0.25, emissive: '#7a4a00', emissiveIntensity: 0.4 }), [0, -9, 0], [0.15, 0.035, 0.15]); m.visible = false; return m; });
+  // Fireworks behind the winners: a rocket goes up, then a ball of sparks.
+  const F = 480, fire = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 6, 5), new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), F), sparks = Array.from({ length: F }, () => ({ life: 0 })); fire.frustumCulled = false; fire.visible = false; fire.setColorAt(0, new THREE.Color('#fff')); scene.add(fire); let nextSpark = 0;
+  function burst(p, colour) { const c = new THREE.Color(colour), white = new THREE.Color('#fff'); for (let i = 0; i < 80; i++) { const y = 1 - (2 * (i + 0.5)) / 80, a = i * 2.39996, r = Math.sqrt(1 - y * y), v = 3.6 + Math.random() * 1.2, life = 1.1 + Math.random() * 0.7; fire.setColorAt(nextSpark, i % 6 ? c : white); Object.assign(sparks[nextSpark], { p: p.clone(), v: V(Math.cos(a) * r * v, y * v, Math.sin(a) * r * v * 0.5), life, full: life }); nextSpark = (nextSpark + 1) % F; } fire.instanceColor.needsUpdate = true; }
+  function rocket(x, y) { const from = V(x * 0.8, 0.2, -3.2), to = V(x, y, -3.2); run(0.45, (q) => { if (Math.random() < 0.8) puff(from.clone().lerp(to, ease(q)), { c: '#ffd36a', size: 0.16, grow: 0.1, life: 0.35, glow: true, v: V(0, -0.6, 0) }); }, () => burst(to, ['#ff3b5c', '#39d5ff', '#ffd21f', '#5dff9b', '#ff7ae0'][Math.floor(Math.random() * 5)])); }
   const colours = ['#f2263a', '#2b78ff', '#ff8213', '#17b862', '#ffcf1a', '#ff5fc0', '#ffffff'].map((c) => new THREE.Color(c)), dummy = new THREE.Object3D(); let nextBit = 0, nextPuff = 0;
   function confetti(n, at, spread, up) { for (let i = 0; i < n; i++) { const b = bit[nextBit]; bits.setColorAt(nextBit, colours[i % colours.length]); nextBit = (nextBit + 1) % N; Object.assign(b, { p: at.clone().add(V((Math.random() - 0.5) * spread, Math.random(), (Math.random() - 0.5) * 2)), v: V((Math.random() - 0.5) * 3.4, up * (0.5 + Math.random() * 0.7), (Math.random() - 0.3) * 2.4), r: Math.random() * 6, w: 4 + Math.random() * 8, life: 5 + Math.random() * 3 }); } bits.instanceColor.needsUpdate = true; }
   function puff(at, o) { const p = puffs[nextPuff]; nextPuff = (nextPuff + 1) % puffs.length; Object.assign(p, { life: o.life, full: o.life, v: o.v, grow: o.grow, size: o.size, o: o.o ?? 0.9 }); p.m.position.copy(at); p.m.material.color.set(o.c); p.m.material.blending = o.glow ? THREE.AdditiveBlending : THREE.NormalBlending; p.m.visible = true; }
@@ -61,6 +65,7 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
   // ---- people ----
   const host = makeHost(); host.root.position.set(-9, 0, 3); scene.add(host.root);
   const bomb = makeBomb(); bomb.visible = false; scene.add(bomb);
+  const crowns = Array.from({ length: 8 }, () => { const m = makeCrown(); m.visible = false; scene.add(m); return { m, id: null, drop: 0 }; });
   const spark = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffMap(), blending: THREE.AdditiveBlending, depthWrite: false, color: '#ffd36a' })); spark.visible = false; scene.add(spark);
   const cast = new Map(); let order = [], s = null, prev = null, shot = 'wide', focus = null, shake = 0, now = 0, tasks = [], look = LOOKS.lobby, beat = 0, bombAt = null;
   const after = (sec, fn) => tasks.push({ at: now + sec, fn });
@@ -77,7 +82,7 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
     const c = { id: p.id, root, lift, desk, button, avatar: -1, x: 0, drop: 1, fall: 0, height: 0, glow: 0, away: 1 };
     root.position.y = 0.12; cast.set(p.id, c); return c;
   }
-  function dress(c, i) { if (c.avatar === i) return; if (c.who) c.lift.remove(c.who.root); c.avatar = i; c.who = contestant(i); c.who.root.position.z = -0.5; c.lift.add(c.who.root); c.desk.children[0].material = mat(TINTS[i], { roughness: 0.35 }); c.spin = 1; }
+  function dress(c, i) { if (c.avatar === i) return; if (c.who) c.lift.remove(c.who.root); c.avatar = i; c.lid = undefined; c.who = contestant(i); c.who.root.position.z = -0.5; c.lift.add(c.who.root); c.desk.children[0].material = mat(TINTS[i], { roughness: 0.35 }); c.spin = 1; }
   const at = (id, y = 0) => { const c = cast.get(id); return c ? V(c.x, 0.12 + c.lift.position.y + y, -0.1) : V(0, y, 0); };
   const arc = (a, b, h) => (q) => V(lerp(a.x, b.x, q), lerp(a.y, b.y, q) + Math.sin(q * Math.PI) * h, lerp(a.z, b.z, q) + Math.sin(q * Math.PI) * 0.7);
 
@@ -89,14 +94,14 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
     const n = Math.max(1, order.length), gap = Math.min(n <= 4 ? 2.05 : 1.9, 11 / n); order.forEach((c, i) => { c.tx = (i - (n - 1) / 2) * gap; if (c.placed === undefined) { c.placed = 1; c.x = c.tx; } });
     riser.scale.x = strip.scale.x = Math.max(4, n * gap + 0.7);
     look = LOOKS[P === 'final' ? 'final' : s.round?.id ?? 'lobby'] ?? LOOKS.lobby;
-    shot = P === 'lobby' ? 'lobby' : P === 'pick' && s.chooser ? 'chooser' : P === 'intro' || P === 'pick' || P === 'picked' || P === 'bet' ? 'host' : P === 'scores' ? 'scores' : P === 'boom' ? 'close' : P === 'final' ? 'winner' : s.question?.hasVideo || s.question?.hasAudio || s.round?.id === 'countdown' ? 'clip' : 'ask';
-    const win = P === 'final' ? s.players.find((p) => p.place === 1) ?? s.players[0] : null;
+    shot = P === 'lobby' ? 'lobby' : P === 'pick' && s.chooser ? 'chooser' : P === 'intro' || P === 'pick' || P === 'picked' || P === 'bet' ? 'host' : P === 'scores' ? 'scores' : P === 'boom' ? 'close' : s.drum ? 'hush' : P === 'final' ? 'winner' : s.question?.hasVideo || s.question?.hasAudio || s.round?.id === 'countdown' ? 'clip' : 'ask';
+    const win = P === 'final' && !s.drum ? s.players.find((p) => p.place === 1) ?? s.players[0] : null;
     focus = P === 'boom' ? s.result?.by : win?.id ?? (['solo', 'steal', 'toss'].includes(P) ? s.buzzer : ['potato', 'passed'].includes(P) ? s.holder : P === 'pick' ? s.chooser : null);
-    const top = Math.max(1, ...s.players.map((p) => p.score)), changed = was !== P || prev?.qn !== s.qn;
+    const top = Math.max(1, ...s.players.map((p) => p.score)), changed = was !== P || prev?.qn !== s.qn || prev?.drum !== s.drum, party = P === 'final' && !s.drum && s.players.length > 1;
     for (const p of s.players) {
       const c = cast.get(p.id), w = c.who, before = prev?.players.find((o) => o.id === p.id);
       c.away = p.connected ? 1 : 0.25; c.on = P === 'lobby' ? p.ready : p.answered && ['answer', 'bet', 'drain', 'pick'].includes(P) || (['buzz', 'solo', 'steal', 'toss'].includes(P) && p.id === s.buzzer);
-      c.want = P === 'scores' ? 0.1 + 1.9 * (p.score / top) : 0; c.fuel = p.fuel !== null && s.round?.id === 'countdown' && P !== 'intro' ? { ms: p.fuel, run: p.draining && !s.paused, at: performance.now() } : null;
+      c.want = P === 'scores' ? 0.1 + 1.9 * (p.score / top) : party ? [0, 1.15, 0.6, 0.3][p.place] ?? 0 : 0; c.fuel = p.fuel !== null && s.round?.id === 'countdown' && P !== 'intro' ? { ms: p.fuel, run: p.draining && !s.paused, at: performance.now() } : null;
       c.falling = s.round?.id === 'countdown' && p.out && P !== 'intro'; w.pie.forEach((x, i) => { if (i >= p.hits) x.visible = false; else if (P !== 'reveal' || s.result?.kind !== 'splat' || s.result.from !== p.id) x.visible = true; });
       if (P !== 'boom' && !(was === 'boom' && P === 'potato')) w.soot.visible = P === 'potato' || P === 'passed' ? w.soot.visible : false;
       let pose = 'rest', mood = 'ok'; const r = s.result, d = p.delta;
@@ -107,7 +112,7 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
       else if (P === 'potato' || P === 'passed') { pose = p.id === s.holder ? 'hold' : 'scared'; mood = p.id === s.holder ? 'sad' : 'ok'; if (P === 'passed' && r?.kind === 'passed' && r.by === p.id) { pose = 'cheer'; mood = 'happy'; } else if (p.id !== s.holder) pose = 'rest'; }
       else if (P === 'steal' || P === 'toss') { pose = p.id === s.buzzer ? 'point' : 'scared'; mood = p.id === s.buzzer ? 'happy' : 'sad'; }
       else if (P === 'solo') pose = p.id === s.buzzer ? 'think' : 'rest';
-      else if (P === 'final') { pose = p.place === 1 ? 'cheer' : 'clap'; mood = 'happy'; }
+      else if (P === 'final') { pose = s.drum ? 'scared' : p.place === 1 ? (party ? 'dance' : 'cheer') : 'clap'; mood = s.drum ? 'ok' : 'happy'; }
       else if (P === 'scores') { const r1 = p.score === top && top > 0; pose = r1 ? 'cheer' : 'clap'; mood = r1 ? 'happy' : 'ok'; }
       else if (P === 'answer' || P === 'drain') pose = p.answered ? 'rest' : 'think';
       if (c.falling) { pose = 'fall'; mood = 'sad'; }
@@ -116,7 +121,8 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
       c.was = c.on; c.pose = pose; w.mood = mood;
       if (!before && prev) c.drop = 1;
     }
-    if (was !== P || prev?.qn !== s.qn) scenes(P, was);
+    if (changed) scenes(P, was);
+    if (P !== 'final') for (const k of crowns) k.id = null;
     // The bomb: in the holder's hands, and it flies when it's passed.
     const armed = ['potato', 'passed'].includes(P);
     if (armed && s.holder && s.holder !== bombAt) { const from = bombAt ? at(bombAt, 1.75) : V(at(s.holder).x, 7, 0), to = s.holder; bombAt = to; bomb.flying = true; const a = from; run(from.y > 5 ? 0.9 : 0.62, (q) => { bomb.position.copy(arc(a, hands(to), from.y > 5 ? 0 : 1.5)(from.y > 5 ? q * q : q)); bomb.inner.rotation.z = q * 9; }, () => { bomb.flying = false; bomb.inner.rotation.z = 0; }); }
@@ -129,7 +135,15 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
     if (P === 'reveal' && s.result?.kind === 'stolen' && s.result.amount) coins.forEach((m, i) => after(i * 0.05, () => { const a = at(s.result?.from, 1.5), b = at(s.result?.by, 1.7), f = arc(a, b, 1.3 + Math.random() * 0.7); m.visible = true; run(0.75, (q) => { m.position.copy(f(q)); m.rotation.set(q * 14, i, q * 9); }, () => { m.visible = false; }); }));
     if (P === 'reveal') for (const p of s.players) if (p.delta > 0) confetti(16, at(p.id, 2.6), 0.6, 3);
     if (P === 'boom') explode(s.result?.by);
-    if (P === 'final') { for (let i = 0; i < 6; i++) after(i * 0.7, () => { confetti(60, V(-5 + Math.random() * 10, 6.5, 0), 6, 1.2); }); }
+    if (P === 'final' && !s.drum) {
+      const on = (fn) => () => { if (s.phase === 'final' && !s.drum) fn(); }, many = s.players.length > 1;
+      flash.position.set(at(focus).x, 3, 3); flash.intensity = many ? 55 : 0; wonAt = now;
+      if (many) s.players.filter((p) => p.place === 1).forEach((p, i) => { crowns[i].id = p.id; crowns[i].drop = 1; });
+      // Cannons from both sides, then showers and fireworks for as long as people are looking.
+      const first = at(focus).x; for (const side of many ? [-1, 1] : []) confetti(80, V(first + side * 3, 0.6, 1), 0.8, 8);
+      for (let i = 0; i < 6; i++) after(0.5 + i * 0.7, on(() => confetti(50, V(-5 + Math.random() * 10, 6.5, 0), 6, 1.2)));
+      if (many) { for (let i = 0; i < 26; i++) after(0.6 + i * (i < 10 ? 0.42 : 0.95), on(() => { rocket(-5.5 + Math.random() * 11, 4.4 + Math.random() * 2.2); if (i % 3 === 0) sound('rocket'); })); for (let i = 0; i < 5; i++) after(2.4 + i * 2.6, on(() => { for (const p of s.players) if (p.place === 1) { const c = cast.get(p.id); if (c) c.spin = 1; } })); }
+    }
     if (P === 'lobby' && was) bits.count = N;
   }
   function throwPie(by, from) {
@@ -146,7 +160,7 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
   }
 
   // ---- camera ----
-  const pos = V(0, 5, 20), aim = V(0, 3, 0), goal = V(0, 0, 0), goalAim = V(0, 0, 0); let cut = true, lastShot = '';
+  const pos = V(0, 5, 20), aim = V(0, 3, 0), goal = V(0, 0, 0), goalAim = V(0, 0, 0); let cut = true, lastShot = '', wonAt = 0;
   function camera(t, dt) {
     const x = focus && cast.get(focus) ? cast.get(focus).x : 0, sway = Math.sin(t * 0.32), wide = cam.aspect < 1.7 ? 1.7 / cam.aspect : 1; let k = 2.6;
     if (shot === 'ask') { goal.set(sway * 0.25 + x * 0.05, 3.5, 15.6 * wide); goalAim.set(sway * 0.06 + x * 0.03, 3.86, 0); }
@@ -156,7 +170,10 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
     else if (shot === 'host') { goal.set(2.1 + sway * 0.35, 2.5, 10.4 * wide); goalAim.set(1.9, 2.15, 2.4); k = 3.4; }
     else if (shot === 'scores') { goal.set(sway * 0.8, 3.7, 14.5 * wide); goalAim.set(0, 2.75, 0); }
     else if (shot === 'close') { goal.set(x * 0.75 + sway * 0.2, 2.2, 7.6); goalAim.set(x * 0.97, 3.05, 0); k = 6; }
-    else { goal.set(x + sway * 0.8, 2.5, 8.6); goalAim.set(x, 2.95, 0); k = 1.8; }
+    else if (shot === 'hush') { goal.set(sway * 0.4, 2.9, 12.6 * wide); goalAim.set(0, 2.7, 0); k = 0.5; }
+    else if ((s.players?.length ?? 1) < 2) { goal.set(x + sway * 0.8, 2.5, 8.6); goalAim.set(x, 2.95, 0); k = 1.8; }
+    else if (t - wonAt < 3.4) { goal.set(x + Math.sin((t - wonAt) * 0.5) * 1.6, 3.0, 10.4 * wide); goalAim.set(x, 4.3, 0); k = 3; }
+    else { goal.set(x * 0.3 + Math.sin(t * 0.3) * 2.2, 3.4, 15.4 * wide); goalAim.set(x * 0.25, 3.85, 0); k = 0.9; }
     if (shot !== lastShot) { cut = lastShot !== '' && !(['ask', 'clip'].includes(shot) && ['lobby', 'ask', 'clip'].includes(lastShot)); lastShot = shot; if (cut) { pos.copy(goal).add(V(shot === 'close' ? 0 : 1.2, 0.5, shot === 'close' ? 1.4 : 1.6)); aim.copy(goalAim); } }
     pos.lerp(goal, 1 - Math.exp(-dt * k)); aim.lerp(goalAim, 1 - Math.exp(-dt * k)); cam.position.copy(pos);
     if (shake > 0) { cam.position.add(V(Math.sin(t * 71) * shake * 0.22, Math.sin(t * 83) * shake * 0.2, 0)); shake = Math.max(0, shake - dt * 1.4); } cam.lookAt(aim);
@@ -171,9 +188,10 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
     const paused = s.paused;
     wallU.t.value = paused ? wallU.t.value : t; ca.set(look[0]); cb.set(look[1]); wallU.a.value.lerp(ca, dt * 3); wallU.b.value.lerp(cb, dt * 3); wallU.m.value = musicOn() && look[2] !== 2 ? 1 : look[2]; beat = musicOn() ? 0.5 + 0.5 * Math.abs(Math.sin(t * 6.2)) : 0.3; wallU.beat.value = beat;
     const clock = s.time ? 1 - clamp((s.time.left - (performance.now() - s.got)) / s.time.total) : 0; wallU.pulse.value = lerp(wallU.pulse.value, s.phase === 'potato' ? clock : 0, dt * 4);
-    wallU.dim.value = lerp(wallU.dim.value, asking() ? 0.42 : shot === 'host' || shot === 'chooser' ? 0.7 : 0.95, dt * 3); strip.material.color.copy(wallU.b.value);
+    wallU.dim.value = lerp(wallU.dim.value, shot === 'hush' ? 0.1 : asking() ? 0.42 : shot === 'host' || shot === 'chooser' ? 0.7 : 0.95, dt * 3); strip.material.color.copy(wallU.b.value);
     const step = Math.floor(t * 9); if (step !== bulbStep) { bulbStep = step; const im = bulbs[0]; for (let i = 0; i < im.count; i++) im.setColorAt(i, (i + step) % 4 < 2 ? lit : dark); im.instanceColor.needsUpdate = true; }
-    beams.forEach((b, i) => { b.rotation.z = Math.sin(t * 0.7 + i * 1.3) * 0.42; b.rotation.x = -0.12 + Math.sin(t * 0.5 + i) * 0.16; b.material.uniforms.o.value = asking() ? 0.1 : 0.26; });
+    { const d = shot === 'hush' ? 0.12 : 1, q = dt * (shot === 'hush' ? 3 : 9); sky.intensity = lerp(sky.intensity, 1.15 * d, q); key.intensity = lerp(key.intensity, 2.5 * d, q); }
+    const wild = shot === 'winner' && s.players.length > 1; beams.forEach((b, i) => { b.rotation.z = Math.sin(t * (wild ? 2.1 : 0.7) + i * 1.3) * (wild ? 0.6 : 0.42); b.rotation.x = -0.12 + Math.sin(t * 0.5 + i) * 0.16; b.material.uniforms.o.value = shot === 'hush' ? 0.04 : asking() ? 0.1 : wild ? 0.42 : 0.26; });
     camera(t, dt);
     // Host: centre stage between questions, off to the side while people think.
     const hx = shot === 'host' ? 0.0 : shot === 'lobby' ? -9 : -10; const away = Math.abs(host.root.position.x - hx) > 0.05; host.root.position.x = shot === 'host' && host.root.position.x < -5 ? hx : lerp(host.root.position.x, hx, dt * 5); host.root.position.z = 3.1; host.root.rotation.y = 0.16; host.root.visible = shot === 'host' || (away && host.root.position.x > -7 && !asking() && shot !== 'chooser'); riser.visible = strip.visible = shot !== 'host';
@@ -181,7 +199,7 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
     for (const c of order) {
       c.x = lerp(c.x, c.tx, 1 - Math.exp(-dt * 7)); c.root.position.x = c.x; c.drop = Math.max(0, c.drop - dt * 1.9);
       let y = c.want ?? 0; if (c.fuel) y = Math.min(0.75, ((c.fuel.ms - (c.fuel.run ? performance.now() - c.fuel.at : 0)) / 32000) * 0.8) - 0.12;
-      c.height = lerp(c.height, y, 1 - Math.exp(-dt * (s.phase === 'scores' ? 2.2 : 8))); c.lift.position.y = c.height;
+      c.height = lerp(c.height, y, 1 - Math.exp(-dt * (s.phase === 'scores' || s.phase === 'final' ? 2.2 : 8))); c.lift.position.y = c.height;
       c.fall = c.falling ? Math.min(6, c.fall + dt * (1.5 + c.fall * 6)) : Math.max(0, c.fall - dt * 12);
       const w = c.who; c.jolt = Math.max(0, (c.jolt ?? 0) - dt * 2.4); c.spin = Math.max(0, (c.spin ?? 0) - dt * 2.4); const d = c.drop; w.root.position.y = (d > 0 ? 7 * d * d - Math.sin(clamp(1 - d) * Math.PI) * 0.1 : 0) - c.fall; w.root.position.z = -0.5 - Math.sin(c.jolt * 5) * 0.12 * c.jolt; w.root.rotation.y = ease(1 - c.spin) * Math.PI * 2 + (focus && focus !== c.id && asking() ? clamp((cast.get(focus)?.x ?? 0) - c.x, -1, 1) * 0.32 : 0); w.root.visible = c.fall < 5.5;
       c.root.visible = shot !== 'host' && !(shot === 'chooser' && focus !== c.id);
@@ -192,7 +210,14 @@ export function makeStage(canvas, { talking = () => false, musicOn = () => false
       const p = 1 + Math.sin(t * (6 + heat * 16)) * 0.05 * (1 + heat); bomb.scale.setScalar(p * 1.12); bomb.shell.material.emissiveIntensity = Math.max(0, Math.sin(t * (5 + heat * 14))) ** 3 * (0.12 + heat * 0.75);
       tmp.copy(bomb.tip); bomb.inner.localToWorld(tmp); spark.position.copy(tmp).setZ(tmp.z + 0.1); spark.scale.setScalar(0.35 + Math.random() * 0.4); spark.material.rotation = Math.random() * 6; if (Math.random() < 0.5) puff(tmp, { c: '#ffc04a', size: 0.09, grow: 0.05, life: 0.4, glow: true, v: V((Math.random() - 0.5) * 2, Math.random() * 1.6, 0.6) });
     }
-    const f = focus && cast.get(focus); spot.intensity = lerp(spot.intensity, f ? 75 : 0, dt * 6); if (f) { spot.target.position.set(f.x, 1.4, 0); spot.position.x = f.x * 0.6; }
+    for (const k of crowns) {
+      const c = k.id && cast.get(k.id); k.m.visible = !!c; if (!c) continue; k.drop = Math.max(0, k.drop - dt * 0.62);
+      const head = c.who.head, lid = c.lid ??= (() => { const b = new THREE.Box3().setFromObject(head), o = head.getWorldPosition(V(0, 0, 0)); return b.max.y - o.y; })();
+      head.getWorldPosition(tmp); const q = k.drop; k.m.position.set(tmp.x, tmp.y + lid + 0.2 + Math.sin(t * 2.4) * 0.03 + q * q * 5.5, tmp.z); k.m.rotation.set(0.12, t * (1.1 + q * 9), 0); k.m.scale.setScalar(1.15);
+    }
+    if (shot === 'hush' && order.length) { const n = order.length, x = Math.sin(t * 1.9) * Math.max(0.6, order[n - 1].x) + Math.sin(t * 3.1) * 0.5; spot.target.position.set(x, 1.4, 0); spot.position.x = x * 0.6; spot.intensity = lerp(spot.intensity, 120, dt * 5); }
+    let lit2 = false; sparks.forEach((b, i) => { if (b.life > 0) { lit2 = true; b.life -= dt; b.v.y -= dt * 2.2; b.v.multiplyScalar(1 - dt * 1.7); b.p.addScaledVector(b.v, dt); dummy.position.copy(b.p); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(Math.max(0.001, 1.5 * (b.life / b.full))); } else { dummy.position.set(0, -50, 0); dummy.scale.setScalar(0.001); } dummy.updateMatrix(); fire.setMatrixAt(i, dummy.matrix); }); fire.visible = lit2; fire.instanceMatrix.needsUpdate = true;
+    const f = focus && cast.get(focus); if (shot !== 'hush') spot.intensity = lerp(spot.intensity, f ? 75 : 0, dt * 6); if (f) { spot.target.position.set(f.x, 1.4, 0); spot.position.x = f.x * 0.6; }
     flash.intensity = Math.max(0, flash.intensity - dt * 130);
     let any = false; bit.forEach((b, i) => { if (b.life > 0) { any = true; b.life -= dt; b.v.y -= dt * 4.4; b.v.multiplyScalar(1 - dt * 1.3); b.p.addScaledVector(b.v, dt); if (b.p.y < 0.03) { b.p.y = 0.03; b.v.set(0, 0, 0); } b.r += dt * (b.p.y > 0.05 ? b.w : 0); dummy.position.copy(b.p); dummy.rotation.set(b.r, b.r * 0.7, b.r * 0.3); dummy.scale.setScalar(Math.min(1, b.life)); } else { dummy.position.set(0, -50, 0); dummy.scale.setScalar(0.001); } dummy.updateMatrix(); bits.setMatrixAt(i, dummy.matrix); }); bits.visible = any; bits.instanceMatrix.needsUpdate = true;
     for (const p of puffs) if (p.life > 0) { p.life -= dt; const q = 1 - p.life / p.full; p.m.position.addScaledVector(p.v, dt); p.m.scale.setScalar(p.size + p.grow * ease(clamp(q))); p.m.material.opacity = p.o * (1 - q); if (p.life <= 0) p.m.visible = false; }
