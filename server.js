@@ -392,6 +392,7 @@ wss.on('connection', (ws, req) => {
 });
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 10_000).unref();
 
+wss.on('error', () => {});   // it repeats the server's own errors, and would stop the line below from running
 server.on('error', (e) => { if (e.code === 'EADDRINUSE') tellApp({ t: 'busy' }); console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Is the game already running?` : e.message); process.exit(1); });
 const tellApp = (m) => { if (process.env.BIGRED_APP) process.send?.(m); };
 await findOutside(); await makeQr();

@@ -42,7 +42,9 @@ EOF
 echo "Sending to Apple"
 xcodebuild -exportArchive -archivePath "$arc" -exportOptionsPlist "$work/export.plist" -exportPath "$work/upload" -allowProvisioningUpdates -quiet
 # The approval can be collected without signing in, which matters because Xcode's sign-in expires.
-mkdir "$work/disk"; ditto "$app" "$work/disk/Big Red.app"
+# Xcode signs its own copy again before sending it, and the approval is for that copy only.
+sent="$(find "$arc/Submissions" -maxdepth 2 -name 'Big Red.app' | head -1)"; [ -n "$sent" ] || { echo "Xcode did not keep the copy it sent"; exit 1; }
+mkdir "$work/disk"; ditto "$sent" "$work/disk/Big Red.app"
 for i in $(seq 1 135); do
   xcrun stapler staple "$work/disk/Big Red.app" >/dev/null 2>&1 && break
   [ "$i" -eq 135 ] && { echo "No approval after 45 minutes. Apple emails the account if it said no."; exit 1; }; sleep 20
