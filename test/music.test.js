@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { Songbook, songKey } from '../lib/songbook.js';
-import { Music, fromName, cleanTitle } from '../lib/music.js';
+import { apostrophes, Music, fromName, cleanTitle } from '../lib/music.js';
 import { Charts } from '../lib/charts.js';
 import { Questions } from '../lib/questions.js';
 import { sameArtist } from '../lib/util.js';
@@ -57,6 +57,11 @@ test('questions about your own songs are fair', () => {
   }
   assert.deepEqual(Object.keys(seen).sort(), ['also', 'artist', 'back', 'fast', 'slow', 'title', 'year'].map((x) => `tune:${x}`));
   for (let i = 0; i < 100; i++) { const q = m.draw(new Set(), Math.random, 'Christmas Songs', true); assert.ok(!q.audio.trick); assert.match(q.note, /Christmas|Xmas|Stay Another/); }
+});
+test('names off the disk are tidied up', () => {
+  assert.equal(apostrophes('don t stop me now'), "don't stop me now"); assert.equal(apostrophes('toca s miracle'), "toca's miracle"); assert.equal(apostrophes("don't s"), "don't s"); assert.equal(apostrophes('vitamin c'), 'vitamin c');
+  const m = music([]); m._take([['Jonas Blue/Dakota', 'fast car'], ['AC/DC', 'Some Album Track'], ['Mark Ronson/Bruno Mars', 'Uptown Funk'], ['phil collins', 'we wait and we wonder'], ['queen', 'don t stop me now']].map(([artist, title], i) => ({ file: `/m/${i}.mp3`, artist, title, dur: 200 })));
+  assert.deepEqual(m.tracks.map((t) => `${t.name.artist}|${t.name.title}|${t.known}`), ['Jonas Blue|Fast Car|false', 'AC/DC|Some Album Track|false', 'Mark Ronson and Bruno Mars|Uptown Funk|true', 'Phil Collins|We Wait And We Wonder|false', "Queen|Don't Stop Me Now|true"]);
 });
 test('a decade folder sorts songs the game has never heard of', () => {
   const m = music([]); m._take([['/m/90s/a.mp3', 1], ['/m/10s/b.mp3', 2], ['/m/Hits/1980s Pop/Disc 1/c.mp3', 3], ['/m/00s/d.mp3', 4], ['/m/Top 50 songs/e.mp3', 5], ['/m/x/f.mp3', 6]].map(([file, n]) => ({ file, artist: `Nobody ${n}`, title: `Nothing ${n}` })));

@@ -18,6 +18,7 @@ import { Voice, LOCAL_VOICES } from './lib/voice.js';
 import { Host } from './lib/host.js';
 import { Films } from './lib/films.js';
 import { ClipMaker } from './lib/clipmaker.js';
+import { Plex, isPlex } from './lib/plex.js';
 import { cleanName } from './lib/game.js';
 import { Family } from './lib/family.js';
 import { Scores } from './lib/scores.js';
@@ -44,7 +45,8 @@ const book = new Songbook(path.join(ROOT, 'library/songs.txt'));
 const music = new Music(path.join(DATA, 'music.json'), charts, book);
 const films = new Films(path.join(DATA, 'clips'), path.join(ROOT, 'library'));
 films.grownUp = cfg.grownUp === true;
-const maker = new ClipMaker({ dataDir: DATA, films, playing: () => !['lobby', 'final'].includes(game.phase) && game.players.some((p) => p.connected) });
+const plex = new Plex({ file: path.join(DATA, 'plex.json'), version: VERSION });
+const maker = new ClipMaker({ dataDir: DATA, films, plex, port: PORT, playing: () => !['lobby', 'final'].includes(game.phase) && game.players.some((p) => p.connected) });
 const family = new Family(DATA, maker), scores = new Scores(DATA);
 const questions = new Questions({ packDir: path.join(ROOT, 'packs'), dataDir: DATA, charts, music, films, book, family });
 Object.assign(questions.mix, cfg.mix);
@@ -211,10 +213,31 @@ const setupState = (req) => ({
   version: VERSION, update, updates: cfg.updates, family: family.list(), scores: scores.table(),
   // Only the game machine itself is shown the PIN, so it can hand it to a phone.
   ...(local(req) ? { pin: cfg.pin, familyAt: `${playUrl().replace(/\/$/, '')}/family#${cfg.pin}`, familyQr } : {}),
-  root: music.root, scan: music.scan, counts: questions.counts(), errors: questions.errors, mix: questions.mix, picker: cfg.picker, grownUp: films.grownUp, films: films.counts(), finder: maker.state(),
+  plex: { ...plex.state(), looking: plexing }, root: music.root, scan: music.scan, counts: questions.counts(), errors: questions.errors, mix: questions.mix, picker: cfg.picker, grownUp: films.grownUp, films: films.counts(), finder: maker.state(),
   coverage: (({ have, of, other }) => ({ have, of, other }))(music.coverage()),
   usb: { connected: usbOn(), note: usbNote }, url: playUrl(), qr, players: game.players.filter((p) => p.connected).map((p) => p.name), playing: game.phase !== 'lobby', customUrl: cfg.url, trivia, voice: voiceState(),
 });
+// ---- Plex ----
+let plexing = false;
+const plexBusy = () => plexing || music.scan.running || maker.scan.running || maker.batch.running;
+async function plexScan() {
+  if (plexing) return;
+  plexing = true; try { await lookInPlex(); } finally { plexing = false; }
+}
+async function lookInPlex() {
+  while (music.scan.running || maker.scan.running || maker.batch.running) await new Promise((r) => setTimeout(r, 1000));
+  if (!plex.on) return;
+  await plex.readLibs().catch(() => {});   // if it can't be reached, the searches below say so
+  if (plex.libs('music').length) await music.rescanPlex(plex); else if (music.plex.length) music.dropPlex();
+  ahead.clear(); console.log(music.scan.error ? `Plex music: ${music.scan.error}` : `Plex music: ${music.plex.length} songs`);
+  if (!plex.libs('film').length && !plex.libs('tv').length) maker.dropPlex();
+  else { await maker.rescan(maker.found.roots); console.log(maker.scan.error ? `Films: ${maker.scan.error}` : `Films: found ${maker.found.got.length} of our titles`); }
+}
+const plexDown = (v) => { music.setAway(v); ahead.clear(); console.log(v ? 'Plex: can’t be reached' : 'Plex: connected'); };
+plex.addListener('ready', () => { plexScan().catch((e) => console.error('Plex:', e.message)); }).addListener('away', plexDown).addListener('gone', () => { music.dropPlex(); maker.dropPlex(); ahead.clear(); });
+if (plex.away) music.setAway(true);
+plex.check().catch(() => {}); setInterval(() => plex.check().catch(() => {}), 30_000).unref();
+
 let account = null;
 // Everything worth making in advance: banter, written questions, regulars' names and the characters.
 const everyLine = () => [...host.stock(), ...questions.written().map((q) => q.text), ...[...cfg.voice.names, ...CHARACTERS].flatMap((n) => host.forName(n))];
@@ -272,10 +295,23 @@ async function api(req, res, url) {
         if (r && !path.isAbsolute(r)) return json(res, 400, { error: 'Enter the full path of the folder, such as D:\\Films or /home/me/Films' });
         roots[k] = r;
       }
-      if (!roots.film && !roots.tv) return json(res, 400, { error: 'Enter a folder first' });
+      if (!roots.film && !roots.tv && !(plex.on && plex.libs('film').length + plex.libs('tv').length)) return json(res, 400, { error: 'Enter a folder first' });
       if (maker.scan.running || maker.batch.running) return json(res, 409, { error: 'Still busy with the last one' });
       maker.rescan(roots).then(() => console.log(maker.scan.error ? `Films: ${maker.scan.error}` : `Films: found ${maker.found.got.length} of our titles`));
       break; }
+    case '/api/plex/start': case '/api/plex/find': case '/api/plex/server':
+      if (plexBusy() && url.pathname.endsWith('server')) return json(res, 409, { error: 'Still busy with the last one' });
+      try { if (url.pathname.endsWith('start')) await plex.begin(); else if (url.pathname.endsWith('find')) await plex.findServers(); else await plex.choose(b.id); }
+      catch (e) { return json(res, 400, { error: plex.why(e) }); } break;
+    case '/api/plex/cancel': plex.cancel(); break;
+    case '/api/plex/library': if (typeof b.key === 'string') plex.tick(b.key, b.on === true); break;
+    case '/api/plex/scan':
+      if (!plex.on) return json(res, 400, { error: 'Connect Plex first' });
+      if (plexBusy()) return json(res, 409, { error: 'Still busy with the last one' });
+      plexScan().catch((e) => console.error('Plex:', e.message)); break;
+    case '/api/plex/signout':
+      if (plexBusy()) return json(res, 409, { error: 'Wait until it has finished looking, or stop the clips first' });
+      await plex.signOut(); break;
     case '/api/films/make':
       if (maker.scan.running || maker.batch.running) return json(res, 409, { error: 'Still busy with the last one' });
       maker.make(b.maybe === true).then(() => console.log('Film clips:', maker.batch.message)); break;
@@ -345,7 +381,8 @@ const server = http.createServer((req, res) => {
     return serveFile(req, res, PAGES[p], /^\/(three|faces)/.test(p) ? 'max-age=604800' : 'no-cache');
   }
   if (FONTS[p]) return serveFile(req, res, FONTS[p], 'max-age=604800');
-  if (p.startsWith('/media/') && clip && p.slice(7) === clip.token) return serveFile(req, res, clip.file, 'no-store');
+  if (p.startsWith('/media/') && clip && p.slice(7) === clip.token) return isPlex(clip.file) ? plex.serve(req, res, clip.file, TYPES[path.extname(clip.file).toLowerCase()]) : serveFile(req, res, clip.file, 'no-store');
+  if (p.startsWith('/plex/') && local(req) && plex.local(p)) return plex.serve(req, res, plex.local(p));
   if (speech.has(p)) return serveFile(req, res, speech.get(p), 'no-store');
   res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found');
 });

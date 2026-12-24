@@ -12,6 +12,7 @@ function show(d) {
   const m = d.coverage;
   $('mscan').disabled = s.running; $('mstat').className = s.error ? 'bad' : '';
   $('mstat').textContent = s.running ? `Looking: ${n(s.done)} of ${n(s.found)} files` : s.error ? `${s.error}.` : c.tracks ? `You have ${n(m.have)} of our ${n(m.of)} well-known songs${m.other ? `, plus ${n(m.other)} others the game can still play` : ''}.${s.skipped ? ` ${n(s.skipped)} files were left out: too short, karaoke, or no way to tell what they are.` : ''}${c.tracks < 8 ? ' It needs at least 8 to start playing music.' : ''}` : 'No music added yet.';
+  showPlex(d);
   $('cov').textContent = 'Name files “Artist - Title” if they have no tags.'; $('csv').disabled = m.have === m.of;
   $('qstat').textContent = `${n(c.own)} built in, ${n(c.opentdb)} from Open Trivia DB, ${n(c.songs)} songs, ${n(c.weeks)} chart weeks. ${n(c.used)} already asked.`;
   $('qerr').textContent = d.errors.join(' · '); $('tstat').textContent = d.trivia.message; $('trivia').disabled = d.trivia.running;
@@ -44,13 +45,27 @@ function show(d) {
   if (first) {
     $('vnamesv').value = v.names; $('root').value = d.root; $('urlv').value = d.customUrl; $('ffilm').value = d.finder.roots.film; $('ftv').value = d.finder.roots.tv; first = false; }
 }
+function showPlex(d) {
+  const p = d.plex, from = d.finder, on = !!p.server;
+  $('pstat').className = p.error || p.away ? 'bad' : '';
+  $('pstat').textContent = p.error ? `${p.error}.` : p.busy ? 'Looking for your server…' : p.away ? `${p.server.name} can’t be reached just now, so its songs are left out. They’ll come back by themselves.` : on ? `Connected to ${p.server.name}.${p.looking ? ' Looking through it now.' : ''}` : p.signedIn ? 'Signed in. Choose your server.' : '';
+  $('pintro').hidden = p.signedIn; $('pcode').hidden = !p.code; $('pcode').querySelector('.code').textContent = p.code;
+  $('pgo').hidden = p.signedIn || !!p.code; $('pfind').hidden = !p.signedIn || (on && !p.away); $('pfind').disabled = p.busy; $('pscan').hidden = !on; $('pout').hidden = !p.signedIn;
+  $('pscan').disabled = $('pout').disabled = p.looking || d.scan.running || from.scan.running || from.batch.running;
+  $('pon').hidden = !p.signedIn || !(on || p.servers.length);
+  const k = JSON.stringify([p.servers, p.server, p.libs]); if ($('pon').dataset.k === k) return; $('pon').dataset.k = k;
+  $('pserverw').hidden = p.servers.length < 2 && on;
+  $('pserver').replaceChildren(...(on ? [] : [new Option('Choose your server', '')]), ...p.servers.map((s) => new Option(s.name, s.id))); $('pserver').value = p.server?.id ?? '';
+  $('plibs').hidden = !p.libs.length;
+  $('plibs').replaceChildren($('plibs').firstElementChild, ...p.libs.map((l) => { const w = Object.assign(document.createElement('label'), { className: 'tick' }), i = Object.assign(document.createElement('input'), { type: 'checkbox', checked: l.on }); i.onchange = () => act('/api/plex/library', { key: l.key, on: i.checked }, 'Saved. Press “Look through Plex” to use the change.'); w.append(i, ` ${l.title} (${{ music: 'music', film: 'films', tv: 'TV' }[l.kind]})`); return w; }));
+}
 let maybes = '';
 function showFinder(f) {
   const s = f.scan, B = f.batch, on = s.running || B.running;
   $('fscan').disabled = on; $('fmake').hidden = B.running || !f.scanned; $('fstop').hidden = !B.running;
   $('ffound').className = s.error ? 'bad' : '';
   $('ffound').textContent = s.running ? `Looking: ${n(s.seen)} videos so far` : s.error ? `${s.error}.` : !f.scanned ? ''
-    : `You have ${[f.roots.film && `${n(f.film.got)} of our ${n(f.film.of)} films`, f.roots.tv && `${n(f.tv.got)} of our ${n(f.tv.of)} shows`].filter(Boolean).join(' and ')}.${f.other ? ` ${n(f.other)} other titles aren’t on our list, so they’re left out.` : ''}${f.either.length ? ` ${n(f.either.length)} could be one of two films, such as ${f.either[0]}: add the year to the name to use ${f.either.length === 1 ? 'it' : 'them'}.` : ''}`;
+    : `You have ${[(f.roots.film || f.film.got) && `${n(f.film.got)} of our ${n(f.film.of)} films`, (f.roots.tv || f.tv.got) && `${n(f.tv.got)} of our ${n(f.tv.of)} shows`].filter(Boolean).join(' and ') || 'none of the films we know'}.${f.other ? ` ${n(f.other)} other titles aren’t on our list, so they’re left out.` : ''}${f.either.length ? ` ${n(f.either.length)} could be one of two films, such as ${f.either[0]}: add the year to the name to use ${f.either.length === 1 ? 'it' : 'them'}.` : ''}`;
   const names = JSON.stringify(f.maybe);
   if (names !== maybes) {
     maybes = names; $('fuse').checked = false; $('fmaybe').querySelector('summary').textContent = `${n(f.maybe.length)} more with no year in the name`;
@@ -66,6 +81,10 @@ const say = (t, bad = false) => { $('msg').textContent = t; $('msg').className =
 const act = (path, body, done) => call(path, body).then((d) => { show(d); say(done); }, (e) => { if (e.message !== 'pin') say(e.message, true); });
 const load = () => call('/api/setup').then((d) => { show(d); busy ??= setInterval(load, 2000); }, () => {});
 $('pin').onsubmit = (e) => { e.preventDefault(); pin = $('pinv').value; sessionStorage.setItem('pin', pin); load(); };
+$('pgo').onclick = () => act('/api/plex/start', {}, ''); $('pcancel').onclick = () => act('/api/plex/cancel', {}, '');
+$('pfind').onclick = () => act('/api/plex/find', {}, ''); $('pscan').onclick = () => act('/api/plex/scan', {}, 'Looking through Plex.');
+$('pserver').onchange = (e) => { if (e.target.value) act('/api/plex/server', { id: e.target.value }, 'Connected.'); };
+$('pout').onclick = () => { if (confirm('Sign out of Plex? Its songs leave the game. Film clips already made stay.')) act('/api/plex/signout', {}, 'Signed out of Plex.'); };
 $('scan').onsubmit = (e) => { e.preventDefault(); act('/api/scan', { root: $('root').value }, 'Looking for music.'); };
 $('url').onsubmit = (e) => { e.preventDefault(); act('/api/url', { url: $('urlv').value.trim() }, 'Address saved.'); };
 $('find').onsubmit = (e) => { e.preventDefault(); act('/api/films/scan', { film: $('ffilm').value, tv: $('ftv').value }, 'Looking for films.'); };

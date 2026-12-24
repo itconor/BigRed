@@ -10,3 +10,4 @@ summary{font-weight:800;cursor:pointer;padding:8px 0}details ul{max-height:220px
 table{border-collapse:collapse;width:100%;margin:10px 0;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid #0000002e}td button{margin:0;padding:6px 12px}
 fieldset{border:0;padding:0;margin-top:12px}legend{font-weight:800;padding:0}#look{margin-top:12px}#look img,#look video{display:block;max-width:100%;max-height:46vh;border-radius:12px;background:#000}
 #list{list-style:none;padding:0}#list li{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid #0000002e}#list img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#0002}#list p{margin:2px 0}#list button{padding:8px 14px;margin-right:8px}
+.code{font:400 64px/1.1 Display,Impact,sans-serif;letter-spacing:.12em;margin:10px 0}.fine{font-size:14px;opacity:.75}

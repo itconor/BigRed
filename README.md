@@ -8,6 +8,7 @@ A home quiz show for the telly. The TV shows the studio, everyone's phone is the
 - 952 written questions, 194 of them on UK chart history, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
 - Plays your own music: who is it, what is it, speeded up, slowed down or backwards
 - Cuts its own short clips from films and shows you already have
+- Works with Plex: connect your own server at home and use the music, films and TV on it
 - Works with none of that added, and without the internet. The one exception: the first time someone has a name the host hasn't recorded, it fetches a spare voice (92 MB, once) to say it
 - No accounts and no adverts. Your names and files stay on your computer, unless you choose to add your own ElevenLabs key
 
@@ -116,6 +117,15 @@ For home use. Keep it off the public internet.
 
 ## Categories
 Every three questions somebody picks from four categories. Setup (or the captain's menu, before a game) decides who: last place, the last round's winner, or a vote.
+
+## Plex
+Got a Plex server at home? In Setup, press **Connect Plex** and type the code it shows at [plex.tv/link](https://plex.tv/link). Then choose which libraries to use. You can use folders as well.
+
+- The game only reads from Plex. It works with a server on the same home network, and doesn't use anything Plex streams itself.
+- Songs play straight from your server. Film and TV clips are cut once and kept on the game machine, so they carry on working without it.
+- The game never sees your password. The sign-in is kept in `data/plex.json`; **Sign out of Plex** removes it, or remove "Big Red quiz" from your Plex account's authorised devices.
+
+Works with Plex. Plex is a trademark of Plex, Inc., which hasn't made or endorsed this game.
 
 ## Film and TV clips
 The game cuts its own short clips from films and shows you already have. No clips come with it: you're responsible for the films you use, and the clips are for your own home, not for sharing.

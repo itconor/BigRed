@@ -5,6 +5,10 @@
 <section data-step="hello"><div class="say"><h1>Welcome to <span>Big <em>Red</em></span></h1><p>Let’s get your quiz ready. It takes a couple of minutes, and you can skip anything: the game plays straight away with hundreds of questions of its own.</p>
 <p class="small">Your music and films stay on this computer. They’re only ever read, never changed.</p></div><div class="cast" id="cast" aria-hidden="true"></div></section>
 
+<section data-step="plex" hidden><div class="say"><h1>Got a Plex server?</h1><p>Connect it and the game can use its music, films and TV shows. No Plex? Choose folders next.</p>
+<button id="pgo">Connect Plex</button><div id="pone" class="choices"></div><p class="small">You sign in on Plex’s own site, so the game never sees your password. Plex is a trademark of Plex, Inc., which hasn’t made or endorsed this game.</p></div>
+<div class="card" id="cplex"></div></section>
+
 <section data-step="music" hidden><div class="say"><h1>Got any music?</h1><p>Choose your music folder and the game plays it: who is it, what is it, speeded up, slowed down and backwards.</p>
 <form class="pick" data-for="music"><label>Music folder<input id="fmusic" autocomplete="off" placeholder="D:\Music or /home/me/Music"></label><button>Find my music</button></form></div>
 <div class="card" id="cmusic"></div></section>
