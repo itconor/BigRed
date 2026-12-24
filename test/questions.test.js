@@ -106,3 +106,11 @@ test('every written song question has a stock line, so none needs its own record
   for (let i = 0; i < 500; i++) { const q = book.draw(new Set()); assert.ok(lines[q.say]?.length, q.say); kinds.add(q.say); }
   assert.equal(kinds.size, 4);
 });
+test('Chart Hits works from written questions alone, and follows the charts switch', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bigred-')); fs.mkdirSync(path.join(d, 'packs'));
+  fs.writeFileSync(path.join(d, 'packs/c.txt'), Array.from({ length: 8 }, (_, i) => `Chart Hits | Written ${i}? | r${i} | a | b | c`).join('\n'));
+  const q = new Questions({ packDir: '/none', dataDir: d, charts: new Charts('/x'), music: { tracks: [], draw: () => null, topics: () => ({}) } });
+  assert.ok(q.topics({ audio: false }).includes('Chart Hits'));
+  for (let i = 0; i < 20; i++) assert.match(q.draw({ audio: false, topic: 'Chart Hits' }).text, /^Written/);
+  q.mix = { ...q.mix, charts: false }; assert.ok(!q.topics({ audio: false }).includes('Chart Hits'));
+});

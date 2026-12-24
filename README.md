@@ -5,7 +5,7 @@ A home quiz show for the telly. The TV shows the studio, everyone's phone is the
 ![Four players in the studio, waiting for one more to be ready](docs/join.jpg)
 
 - A 3D studio with characters, podiums and a different buzzer noise for each player
-- 550 written questions, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
+- 744 written questions, 194 of them on UK chart history, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
 - Plays your own music: who is it, what is it, speeded up, slowed down or backwards
 - Cuts its own short clips from films and shows you already have
 - Works with none of that added, and without the internet. The one exception: the first time someone has a name the host hasn't recorded, it fetches a spare voice (92 MB, once) to say it
@@ -93,7 +93,7 @@ The first phone to join is the captain and has the same controls in its menu.
 - Your own: text files in `data/packs`, one question per line, `Category | Question | Right | Wrong | Wrong | Wrong`. In the app, press **Open it** in Setup. A category needs six questions before it's offered
 - `packs/*.txt`: the ones that come with the game
 - Open Trivia DB (Setup button): CC BY-SA 4.0, opentdb.com. Some of the recordings in `voice/` read its questions, under the same licence
-- `data/charts.json`: UK chart weeks, if you have them. None come with the game.
+- `data/charts.json`: UK chart weeks, if you have them. None come with the game; the Chart Hits category uses its own written questions, and mixes in the chart weeks when there are some.
 - Film and TV clips: see below
 - Music: Setup, then **Find my music**. Tags are used first, then file names like `Artist - Title`, then folders. A folder called `90s` puts its songs in that decade. In Docker, set `MUSIC_DIR` in `.env`; it is mounted read-only. With no music, the game still asks written questions from `library/songs.txt`
 
