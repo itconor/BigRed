@@ -64,3 +64,16 @@ test('clips are made, kept to the family list, and only once', { skip: spawnSync
   await m.rescan({ film: '/no/such/place', tv: '' }); assert.match(m.scan.error, /not found/); assert.equal(m.state().film.got, 3);
   fs.rmSync(d, { recursive: true });
 });
+test('film details are read from what FFmpeg prints, picking out pictures, commentary and HDR', async () => {
+  const { describe } = await import('../lib/clipmaker.js');
+  const d = describe(`  Duration: 01:47:03.52, start: 0.000000, bitrate: 9000 kb/s
+  Stream #0:0[0x1](eng): Video: hevc (Main 10), yuv420p10le(tv, bt2020nc/bt2020/smpte2084), 3840x2160, 24 fps (default)
+  Stream #0:1(fre): Audio: ac3, 48000 Hz, 5.1(side), fltp, 640 kb/s (default)
+  Stream #0:2(eng): Audio: aac (LC), 48000 Hz, stereo, fltp (comment)
+  Stream #0:3: Audio: aac (LC), 48000 Hz, stereo, fltp
+  Stream #0:4(eng): Subtitle: subrip
+  Stream #0:5: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 600x900, 90k tbr (attached pic)`);
+  assert.ok(Math.abs(d.dur - 6423.52) < 0.01); assert.equal(d.streams.length, 5);
+  assert.deepEqual(d.streams.map((s) => [s.index, s.type, s.lang, s.hdr, s.picture, s.comment]), [[0, 'video', 'eng', true, false, false], [1, 'audio', 'fre', false, false, false], [2, 'audio', 'eng', false, false, true], [3, 'audio', 'und', false, false, false], [5, 'video', 'und', false, true, false]]);
+  assert.ok(Number.isNaN(describe('No such file').dur));
+});

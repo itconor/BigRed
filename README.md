@@ -4,8 +4,7 @@ A home quiz show for the telly. Up to eight players on phones, USB quiz buzzers,
 
 ## Run it
 1. Install [Node.js](https://nodejs.org) 20 or newer.
-2. For film and TV clips, install FFmpeg too. Windows: `winget install Gyan.FFmpeg`. Debian or Ubuntu: `sudo apt install ffmpeg`. Mac: `brew install ffmpeg`. Everything else works without it.
-3. Download this folder and start it:
+2. Download this folder and start it. The first start fetches everything else, including FFmpeg for the film clips, so it needs the internet:
 
 - **Windows:** double-click `start-windows.bat`
 - **Linux:** `./start-linux.sh`
@@ -55,7 +54,7 @@ Every three questions somebody picks from four categories. Setup (or the captain
 ## Film and TV clips
 The game cuts its own short clips from films and shows you already have. No clips come with it: you're responsible for the films you use, and the clips are for your own home, not for sharing.
 
-1. Install [FFmpeg](https://ffmpeg.org) on the game machine. (Docker: it's included. Set `FILMS_DIR` and `TV_DIR` in `.env`, then use `/films` and `/tv` below.)
+1. In Docker only: set `FILMS_DIR` and `TV_DIR` in `.env`, then use `/films` and `/tv` below.
 2. In Setup, enter your folders and press **Find my films**. File names can be messy (`Grease.1978.1080p.mkv`), but the year matters: names without one are listed for you to check.
 3. Press **Make clips**. It works quietly in the background and waits while a game is on.
 
@@ -75,7 +74,7 @@ Clips are kept in `data/voice`; copy the `data` folder to move them (it also hol
 `npm test`
 
 ## Licence
-The code and the question packs are [MIT](LICENSE). The recordings in `voice/` are not: see [voice/README.md](voice/README.md).
+The code and the question packs are [MIT](LICENSE). The recordings in `voice/` are not: see [voice/README.md](voice/README.md). FFmpeg is a separate program under the GPL, fetched from the [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static) project when you install; it isn't part of this repository.
 
 ## The look
 
