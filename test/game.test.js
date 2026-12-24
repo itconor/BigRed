@@ -247,3 +247,11 @@ test('a finished game reports who played, and characters without a name stay out
   g.plan = ['robbery']; g._endRound(); assert.equal(g.phase, 'final');
   assert.equal(r.players.find((p) => p.name === 'Anna').place, 1); assert.equal(r.players.filter((p) => p.name === null).length, 1); assert.equal(r.fastest.ms, 420);
 });
+test('a game everybody walked out of does not count, and nor does one with no points', () => {
+  for (const [points, stay] of [[500, false], [0, true], [500, true]]) {
+    const clock = new Clock(), g = new Game({ draw: Q, clock, rnd: () => 0.5 }); let n = 0; g.on('finished', () => { n++; });
+    for (const id of ['p0', 'p1']) g.join({ id, kind: 'phone', name: id }); g.start(); g.player('p0').score = points;
+    if (!stay) for (const id of ['p0', 'p1']) g.setConnected(id, false);
+    g._final(); assert.equal(n, points && stay ? 1 : 0); assert.equal(g.phase, 'final');
+  }
+});
