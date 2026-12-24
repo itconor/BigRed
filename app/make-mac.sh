@@ -41,12 +41,13 @@ cat > "$work/export.plist" <<EOF
 EOF
 echo "Sending to Apple"
 xcodebuild -exportArchive -archivePath "$arc" -exportOptionsPlist "$work/export.plist" -exportPath "$work/upload" -allowProvisioningUpdates -quiet
-for i in $(seq 1 90); do
-  if r="$(xcodebuild -exportNotarizedApp -archivePath "$arc" -exportPath "$work/notarized" 2>&1)"; then break; fi
-  if grep -qiE 'invalid|rejected' <<< "$r"; then echo "$r"; exit 1; fi
-  [ "$i" -eq 90 ] && { echo "Apple did not finish within 30 minutes"; exit 1; }; sleep 20
+# The approval can be collected without signing in, which matters because Xcode's sign-in expires.
+mkdir "$work/disk"; ditto "$app" "$work/disk/Big Red.app"
+for i in $(seq 1 135); do
+  xcrun stapler staple "$work/disk/Big Red.app" >/dev/null 2>&1 && break
+  [ "$i" -eq 135 ] && { echo "No approval after 45 minutes. Apple emails the account if it said no."; exit 1; }; sleep 20
 done
-xcrun stapler validate "$work/notarized/Big Red.app"; spctl -a -t exec -vv "$work/notarized/Big Red.app"
-mkdir "$work/disk"; ditto "$work/notarized/Big Red.app" "$work/disk/Big Red.app"; ln -s /Applications "$work/disk/Applications"
+xcrun stapler validate "$work/disk/Big Red.app"; spctl -a -t exec -vv "$work/disk/Big Red.app"
+ln -s /Applications "$work/disk/Applications"
 hdiutil create -volname "Big Red" -srcfolder "$work/disk" -format ULFO "$out/Big-Red-$ver-Mac.dmg" -quiet
 hdiutil verify "$out/Big-Red-$ver-Mac.dmg" -quiet; echo "Wrote $out/Big-Red-$ver-Mac.dmg"
