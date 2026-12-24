@@ -145,7 +145,9 @@ function lanAddress() {
   const rank = (a) => (a.address.startsWith('192.168.') ? 0 : a.address.startsWith('10.') ? 1 : /^172\.(1[6-9]|2\d|3[01])\./.test(a.address) ? 2 : 3);
   return all.sort((a, b) => rank(a) - rank(b))[0]?.address ?? 'localhost';
 }
-const playUrl = () => cfg.url || process.env.BIGRED_URL || `http://${lanAddress()}:${PORT}/`;
+// In Docker the game can't see its own address, so it uses the one the TV reached it by.
+let seenAt = '';
+const playUrl = () => cfg.url || process.env.BIGRED_URL || seenAt || `http://${lanAddress()}:${PORT}/`;
 
 const local = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
   && !req.headers['x-forwarded-for'] && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? '');
@@ -335,7 +337,7 @@ function control(m) {
   else if (m.do === 'rename') game.rename(m.id, m.name);
   else if (m.do === 'remove') game.leave(m.id);
 }
-wss.on('connection', (ws) => {
+wss.on('connection', (ws, req) => {
   ws.alive = true;
   ws.on('pong', () => { ws.alive = true; });
   ws.on('error', () => {});
@@ -343,7 +345,11 @@ wss.on('connection', (ws) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     if (m.t === 'hello' && !ws.role) {
-      if (m.role === 'tv') ws.role = 'tv';
+      if (m.role === 'tv') {
+        ws.role = 'tv';
+        const at = req.headers.host ?? '';
+        if (process.env.BIGRED_DOCKER && !seenAt && /^[\w.-]+(:\d+)?$/.test(at) && !/^(localhost|127\.)/.test(at)) { seenAt = `http://${at}/`; makeQr().then(send); }
+      }
       else if (m.role === 'bridge') { ws.role = 'bridge'; ws.usb = false; }
       else if (m.role === 'play' && typeof m.key === 'string' && m.key.length >= 16) {
         ws.role = 'play'; ws.pid = pidOf(m.key);

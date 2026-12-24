@@ -1,7 +1,12 @@
 #!/bin/sh
-# The machine the game runs on:
-SERVER=${1:-192.168.0.78:8420}
+# Give the game's address once, such as 192.168.1.50:8420. It's kept in server.txt.
 cd "$(dirname "$0")" || exit 1
+SERVER=${1:-$(cat server.txt 2>/dev/null)}
+if [ -z "$SERVER" ]; then
+  printf 'Address of the game, such as 192.168.1.50:8420: '; read -r SERVER
+  [ -n "$SERVER" ] || exit 1
+fi
+echo "$SERVER" > server.txt
 [ -d node_modules ] || npm install
 node buzzers.js "$SERVER" &
 BUZZ=$!

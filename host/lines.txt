@@ -128,3 +128,12 @@ topic:2020s Music | Brand new music. Ask a teenager.
 topic:Christmas Songs | Christmas songs! You've heard these in every shop since October.
 topic:Northern Irish Music | Music from Northern Ireland! No pressure, then.
 topic:Songs from the Screen | Songs from films. Sing along if you must.
+song:who | Who sang this one?
+song:who | Who made this song famous?
+song:who | You know the title. Who's it by?
+song:year | What year did this song come out?
+song:year | When was this one released?
+song:which | Which of these songs is theirs?
+song:which | One of these is theirs. Which one?
+song:first | Which of these came out first?
+song:first | Four songs. Which one is the oldest?

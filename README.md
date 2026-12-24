@@ -3,7 +3,9 @@
 A home quiz show for the telly. Up to eight players on phones, USB quiz buzzers, or both at once.
 
 ## Run it
-Needs [Node.js](https://nodejs.org) 20 or newer.
+1. Install [Node.js](https://nodejs.org) 20 or newer.
+2. For film and TV clips, install FFmpeg too. Windows: `winget install Gyan.FFmpeg`. Debian or Ubuntu: `sudo apt install ffmpeg`. Mac: `brew install ffmpeg`. Everything else works without it.
+3. Download this folder and start it:
 
 - **Windows:** double-click `start-windows.bat`
 - **Linux:** `./start-linux.sh`
@@ -15,13 +17,15 @@ Needs [Node.js](https://nodejs.org) 20 or newer.
 | Phones | scan the code on the TV |
 | Setup | `http://localhost:8420/setup` (from another machine it asks for the PIN in the server window) |
 
+Then open Setup, enter your music, film and TV folders, and press the Find buttons. It plays without any of them, using written questions.
+
 If phones can't connect, let Node.js through the firewall on private networks (port 8420).
 
 ## Running on a server (Docker)
 The game runs on the server; the mini PC by the TV shows it and has the buzzers.
 
-1. On the server: copy this folder, `cp .env.example .env`, edit it, then `docker compose up -d --build`.
-2. On the mini PC: copy `minipc/` and `lib/` (side by side), set the server address at the top of `minipc/start-windows.bat` or `start-linux.sh`, and run it. It opens the TV screen and passes on the buzzers, lights included.
+1. On the server: copy this folder, `cp .env.example .env`, put your folders in it, then `docker compose up -d --build`. In Setup the folders are called `/music`, `/films` and `/tv`.
+2. On the mini PC: copy `minipc/` and `lib/` (side by side) and run `minipc/start-windows.bat` or `start-linux.sh`. The first time, it asks for the server's address. It opens the TV screen and passes on the buzzers, lights included.
 3. The setup PIN: `docker compose logs bigred`.
 
 `data/` on the server holds everything worth keeping. Speech made elsewhere can be copied into `data/voice`.
@@ -38,7 +42,7 @@ The first phone to join is the captain and has the same controls in its menu.
 ## Questions
 - `packs/*.txt`: your own, one per line, `Category | Question | Right | Wrong | Wrong | Wrong`
 - Open Trivia DB (Setup button): CC BY-SA 4.0, opentdb.com. Some of the recordings in `voice/` read its questions, under the same licence
-- `data/charts.json`: UK chart weeks exported from The Dial. Private: don't publish it.
+- `data/charts.json`: UK chart weeks, if you have them. None come with the game.
 - Film and TV clips: see below
 - Music: Setup, then **Find my music**. Tags are used first, then file names like `Artist - Title`, then folders. A folder called `90s` puts its songs in that decade. In Docker, set `MUSIC_DIR` in `.env`; it is mounted read-only. With no music, the game still asks written questions from `library/songs.txt`
 
@@ -69,6 +73,9 @@ Clips are kept in `data/voice`; copy the `data` folder to move them (it also hol
 
 ## Tests
 `npm test`
+
+## Licence
+The code and the question packs are [MIT](LICENSE). The recordings in `voice/` are not: see [voice/README.md](voice/README.md).
 
 ## The look
 

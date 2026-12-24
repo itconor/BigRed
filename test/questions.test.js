@@ -95,3 +95,9 @@ test('every category and every spoken question type has something for the host t
   for (const c of cats) assert.ok(lines[`topic:${c}`], `no line for ${c}`);
   for (const k of ['clip:film', 'clip:tv', 'clip:year', 'pick:first', 'pick:last', 'pick:winner', 'pick:vote', 'bet', 'toss', 'splat', 'splat:out', 'round:pies', 'round:stakes', 'round:countdown']) assert.ok(lines[k], k);
 });
+test('every written song question has a stock line, so none needs its own recording', async () => {
+  const { Songbook } = await import('../lib/songbook.js'), { parseLines } = await import('../lib/host.js');
+  const book = new Songbook(path.join(root, 'library/songs.txt')), lines = parseLines(fs.readFileSync(path.join(root, 'host/lines.txt'), 'utf8')), kinds = new Set();
+  for (let i = 0; i < 500; i++) { const q = book.draw(new Set()); assert.ok(lines[q.say]?.length, q.say); kinds.add(q.say); }
+  assert.equal(kinds.size, 4);
+});

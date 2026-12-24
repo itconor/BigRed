@@ -13,8 +13,9 @@ COPY packs packs
 COPY host host
 COPY library library
 COPY voice voice
-RUN mkdir data && chown node:node data
-USER node
+COPY deploy/docker-start.sh ./
 EXPOSE 8420
 HEALTHCHECK --interval=30s --timeout=4s --start-period=20s CMD node -e "fetch('http://127.0.0.1:8420/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+# Sorts out who owns data/, then runs the game as an ordinary user.
+ENTRYPOINT ["sh", "/app/docker-start.sh"]
 CMD ["node", "server.js"]

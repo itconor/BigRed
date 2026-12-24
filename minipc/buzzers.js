@@ -1,5 +1,5 @@
 // Passes USB buzzer presses to the game server, and the server's light changes back.
-//   node buzzers.js 192.168.0.78:8420
+//   node buzzers.js 192.168.1.50:8420
 import HID from 'node-hid';
 import WebSocket from 'ws';
 import { Buzzers } from '../lib/buzzers.js';

@@ -4,6 +4,7 @@ music/
 /films/
 /tv/
 .env
+minipc/server.txt
 .DS_Store
 
 # Never publish clips, voice recordings or keys, wherever they end up
