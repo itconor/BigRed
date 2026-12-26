@@ -1,7 +1,7 @@
 {
   "name": "bigred-app",
   "productName": "Big Red",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "private": true,
   "description": "A home quiz show for the TV",
   "author": "itconor",
