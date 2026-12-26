@@ -114,3 +114,33 @@ test('Chart Hits works from written questions alone, and follows the charts swit
   for (let i = 0; i < 20; i++) assert.match(q.draw({ audio: false, topic: 'Chart Hits' }).text, /^Written/);
   q.mix = { ...q.mix, charts: false }; assert.ok(!q.topics({ audio: false }).includes('Chart Hits'));
 });
+const packOf = (lines) => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bigred-')); fs.mkdirSync(path.join(d, 'packs')); fs.writeFileSync(path.join(d, 'packs/a.txt'), lines.join('\n'));
+  return new Questions({ packDir: path.join(d, 'packs'), dataDir: d, charts: new Charts('/x'), music: { tracks: [], draw: () => null } });
+};
+const ask = (q, easy) => q._take([() => q._written('C', easy)]);
+test('when a category runs out, the ones just asked are the last to come back', () => {
+  const q = packOf(Array.from({ length: 12 }, (_, i) => `C | Q${i} | 1 | 2 | 3 | 4`)), asked = [];
+  for (let i = 0; i < 200; i++) { const x = ask(q).id; assert.ok(!asked.slice(-5).includes(x), `asked again after ${asked.length - asked.lastIndexOf(x)}`); asked.push(x); }
+});
+test('children get a harder question before an easy one they have already had', () => {
+  const q = packOf(Array.from({ length: 12 }, (_, i) => `C | Q${i} | 1 | 2 | 3 | 4${i < 3 ? ' | easy' : ''}`));
+  assert.equal(new Set(Array.from({ length: 12 }, () => ask(q, 'some').id)).size, 12);
+  const r = packOf(Array.from({ length: 12 }, (_, i) => `C | Q${i} | 1 | 2 | 3 | 4${i < 3 ? ' | easy' : ''}`));
+  for (let i = 0; i < 30; i++) assert.match(ask(r, 'all').id, /Q[012]$/);
+});
+test('a film is not shown again while there are others, and a song is left alone for a while', async () => {
+  const { Films } = await import('../lib/films.js'); const { Songbook } = await import('../lib/songbook.js');
+  const f = new Films(fs.mkdtempSync(path.join(os.tmpdir(), 'bigred-')), path.join(root, 'library')); f.load = () => {};
+  f.clips = f.titles.film.filter((t) => t.cert !== 'A').slice(0, 20).flatMap((t) => [1, 2, 3].map((n) => ({ ...t, kind: 'film', file: `${t.folder}${n}.mp4` })));
+  const used = new Set(), titles = []; for (let i = 0; i < 20; i++) { const q = f.draw(used); used.add(q.id); titles.push(q.note); }
+  assert.equal(new Set(titles).size, 20);
+  const b = new Songbook(path.join(root, 'library/songs.txt')), had = new Set(), notes = []; for (let i = 0; i < 60; i++) { const q = b.draw(had); had.add(q.id); notes.push(q.note); }
+  assert.equal(new Set(notes).size, 60);
+});
+test('every category has enough questions to last, and nothing is asked twice in different packs', () => {
+  const all = fs.readdirSync(path.join(root, 'packs')).flatMap((f) => parsePack(fs.readFileSync(path.join(root, 'packs', f), 'utf8'), f)), n = {}, plain = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const q of all) n[q.category] = (n[q.category] ?? 0) + 1;
+  for (const [c, k] of Object.entries(n)) assert.ok(k >= 25, `${c} only has ${k}`);
+  assert.equal(new Set(all.map((q) => plain(q.text + q.right))).size, all.length);
+});

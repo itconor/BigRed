@@ -5,7 +5,7 @@ A home quiz show for the telly. The TV shows the studio, everyone's phone is the
 ![Four players in the studio, waiting for one more to be ready](docs/join.jpg)
 
 - A 3D studio with characters, podiums and a different buzzer noise for each player
-- 952 written questions, 194 of them on UK chart history, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
+- 2,034 written questions, 194 of them on UK chart history, plus over 1,000 songs and 1,300 films and shows it knows how to ask about
 - Plays your own music: who is it, what is it, speeded up, slowed down or backwards
 - Cuts its own short clips from films and shows you already have
 - Works with Plex: connect your own server at home and use the music, films and TV on it

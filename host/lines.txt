@@ -57,6 +57,11 @@ topic:Sport | Sport! From the comfort of your sofa.
 topic:Games and Gadgets | Games and gadgets!
 topic:Animals | Animals! Wild choice.
 topic:History | History! Ask your granny.
+topic:Words and Sayings | Words and sayings! Mind your language.
+topic:The Human Body | The human body! You've all brought one with you.
+topic:Books and Stories | Books and stories! Are you sitting comfortably?
+topic:Around Ireland | Around Ireland! Mind the sheep.
+topic:Famous Faces | Famous faces! None of them are here tonight.
 topic:Our Family|Our Family! This could get personal.
 topic:Pot Luck | Pot luck! Anything could happen.
 clip:film | Which film is this?

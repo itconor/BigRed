@@ -37,15 +37,11 @@ Telly | What was the name of the robot dog in Doctor Who? | K-9 | R2-D2 | Metal 
 Telly | Which crystal-hunting game show had Aztec, Futuristic, Industrial and Medieval zones? | The Crystal Maze | Knightmare | Fun House | Fort Boyard
 Films | Which film features the line "I'll be back"? | The Terminator | Predator | RoboCop | Rambo
 Films | Who directed Jaws? | Steven Spielberg | George Lucas | Ridley Scott | James Cameron
-Films | What is the name of the snowman in Frozen? | Olaf | Sven | Kristoff | Hans | easy
 Films | In Toy Story, what is the name of the boy who owns Woody? | Andy | Sid | Bonnie | Al | easy
-Films | What car is turned into a time machine in Back to the Future? | DeLorean | Ferrari | Corvette | Mustang
 Films | Who played Jack in the 1997 film Titanic? | Leonardo DiCaprio | Brad Pitt | Matt Damon | Johnny Depp
-Films | What is the name of Harry Potter's owl? | Hedwig | Errol | Scabbers | Crookshanks | easy
 Films | Which film series features Dominic Toretto? | Fast & Furious | Mission: Impossible | Transformers | Die Hard
 Films | What kind of fish is Nemo? | Clownfish | Goldfish | Angelfish | Blue tang | easy
 Films | In which film does Macaulay Culkin defend his house from burglars? | Home Alone | Richie Rich | My Girl | Uncle Buck | easy
-Films | Who played the Joker in The Dark Knight? | Heath Ledger | Jack Nicholson | Joaquin Phoenix | Jared Leto
 Films | What is the name of the ogre who lives in a swamp? | Shrek | Fiona | Farquaad | Gru | easy
 Films | In The Matrix, which colour pill does Neo take? | Red | Blue | Green | Yellow
 Films | Which James Bond film shares its title with an Adele song? | Skyfall | Spectre | Goldfinger | Moonraker
