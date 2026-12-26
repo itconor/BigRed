@@ -336,7 +336,7 @@ NI Sport | Who scored when Northern Ireland beat Spain at the 1982 World Cup? | 
 NI Sport | Which Belfast clubs play in the Big Two derby? | Linfield and Glentoran | Cliftonville and Crusaders | Glenavon and Portadown | Ards and Bangor
 NI Sport | What do Ulster Rugby fans still call their Belfast ground? | Ravenhill | Casement Park | The Oval | Solitude
 NI Sport | What did Mary Peters win gold in at the 1972 Olympics? | Pentathlon | Shot put | High jump | Long jump
-NI Sport | Which Coalisland-born player won the World Snooker Championship in 1985? | Dennis Taylor | Alex Higgins | Mark Allen | Joe Swail
+NI Sport | Which player, born in Coalisland, won the World Snooker Championship in 1985? | Dennis Taylor | Alex Higgins | Mark Allen | Joe Swail
 NI Sport | Which Belfast snooker player was called the Hurricane? | Alex Higgins | Dennis Taylor | Mark Allen | Joe Swail
 NI Sport | Which Northern Ireland jockey rode more than 4,000 winners over jumps? | A.P. McCoy | Ruby Walsh | Barry Geraghty | Richard Dunwoody
 NI Sport | Which racing driver from Conlig came second in the 1999 Formula 1 championship? | Eddie Irvine | John Watson | Paddy Hopkirk | Kris Meeke

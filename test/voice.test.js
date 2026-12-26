@@ -135,3 +135,8 @@ test('every name on the recorded list, and every other spelling of one, has all 
   assert.deepEqual([...new Set(gone)], []);
   assert.equal(h.spoken('Zoë'), 'Zoe'); assert.equal(h.spoken('steven'), 'Stephen');
 });
+test('every written question has been recorded in the host\'s own voice', async () => {
+  const { parsePack } = await import('../lib/questions.js'), dir = path.join(import.meta.dirname, '..');
+  const texts = fs.readdirSync(path.join(dir, 'packs')).flatMap((f) => parsePack(fs.readFileSync(path.join(dir, 'packs', f), 'utf8'), f)).map((q) => q.text);
+  assert.deepEqual(texts.filter((t) => !fs.existsSync(path.join(dir, 'voice', `${keyOf(t)}.mp3`))), []);
+});
