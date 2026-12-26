@@ -126,3 +126,12 @@ test('the recordings that come with the game are used, after your own voice and 
   r.v.cfg.elevenVoice = 'v1'; assert.deepEqual(r.v.missing(['A', 'B']), ['A', 'B']); assert.equal(r.v.clip('A').ms, 1000);
   r.eleven('A'); assert.equal(r.v.clip('A').ms, 2000);
 });
+test('every name on the recorded list, and every other spelling of one, has all its recordings', () => {
+  const root = path.join(import.meta.dirname, '..'), h = new Host({ file, names: path.join(root, 'host/names.txt'), voice: rig().v, play() {} });
+  const real = new Host({ file: path.join(root, 'host/lines.txt'), names: path.join(root, 'host/names.txt'), voice: rig().v, play() {} });
+  const list = fs.readFileSync(path.join(root, 'host/recorded.txt'), 'utf8').split('\n').filter((l) => !l.startsWith('#')).join(' ').split(',').map((n) => n.trim()).filter(Boolean);
+  assert.ok(list.length > 1000); assert.equal(new Set(list).size, list.length);
+  const gone = [...list, ...Object.keys(h.sayAs)].flatMap((n) => real.forName(n)).filter((l) => !fs.existsSync(path.join(root, 'voice', `${keyOf(l)}.mp3`)));
+  assert.deepEqual([...new Set(gone)], []);
+  assert.equal(h.spoken('Zoë'), 'Zoe'); assert.equal(h.spoken('steven'), 'Stephen');
+});

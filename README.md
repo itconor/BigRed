@@ -140,7 +140,7 @@ If the films are on another machine, `tools/make-clips.py --host user@server --f
 
 ## The host
 Lines are in `host/lines.txt`, and names that need help being said right are in `host/names.txt`. The local voice (Kokoro, Apache 2.0) downloads about 92 MB the first time, then works offline.
-The host's lines come with the game, in `voice/`: every built-in line and question, plus 150 common names. They were made with ElevenLabs. Anything else, such as another name, is made by the local voice.
+The host's lines come with the game, in `voice/`: every built-in line and question, plus about 1100 names, listed in `host/recorded.txt`. They were made with ElevenLabs. Anything else, such as another name, is made by the local voice.
 
 To use an ElevenLabs voice of your own: Setup, add your key and pick a voice, list the names of people who play, then make the missing lines.
 Some voices gasp at the end of every line; `python3 tools/trim-voice.py` cuts that off new clips and keeps the originals in `data/voice/untrimmed`.

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import WebSocket from 'ws';
 import { Bucket, visitor, rude } from '../online/limits.js';
+import { keyOf } from '../lib/voice.js';
 
 const root = path.join(import.meta.dirname, '..');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -53,7 +54,7 @@ test('two games at once never see each other', async (t) => {
   assert.deepEqual([ta, tb].map((x) => x.s.players.map((p) => p.name)), [['Alice'], ['Bob']]);
   pa.send({ t: 'control', do: 'start' });
   await until(() => ta.s.phase !== 'lobby', 15000);
-  await wait(300); assert.equal(tb.s.phase, 'lobby'); assert.ok(ta.say.length); assert.equal(tb.say.length, 0);
+  await wait(300); assert.equal(tb.s.phase, 'lobby'); assert.ok(ta.say.length); assert.deepEqual(tb.say, [`/voice/${keyOf('Welcome, Bob!')}.mp3`]);
   const clip = await s.get(ta.say[0], '1.1.1.1', { range: 'bytes=0-1' }); assert.equal(clip.status, 206); assert.match(clip.headers.get('cache-control'), /immutable/);
   // The answer is never sent before it's shown.
   assert.ok(!JSON.stringify(pa.s).includes('"correct":0') || pa.s.question?.correct !== null);
